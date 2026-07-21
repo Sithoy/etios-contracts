@@ -37,10 +37,12 @@ export interface CommerceProduct {
   is_active: boolean;
   category_id: string | null;
   category_name: string | null;
+  category_slug: string | null;
   brand_id: string | null;
   brand_name: string | null;
   subcategory_id: string | null;
   subcategory_name: string | null;
+  subcategory_slug: string | null;
   starting_price: string | null;
   variants: CommerceVariant[];
 }
@@ -66,10 +68,23 @@ export interface CommerceOrderCreate {
 
 export function createCommerceClient(config: EtiosClientConfig) {
   return {
-    listProducts: (query?: { search?: string; category?: string }): Promise<EtiosResult<CommerceProduct[]>> => {
+    listProducts: (query?: {
+      search?: string;
+      category?: string;
+      subcategory?: string;
+      brand?: string;
+      type?: string;
+      featured?: boolean;
+      in_stock?: boolean;
+      active_only?: boolean;
+      sort?: string;
+    }): Promise<EtiosResult<CommerceProduct[]>> => {
       const params = new URLSearchParams();
-      if (query?.search) params.set("search", query.search);
-      if (query?.category) params.set("category", query.category);
+      for (const [key, value] of Object.entries(query ?? {})) {
+        if (value !== undefined && value !== null && value !== "") {
+          params.set(key, String(value));
+        }
+      }
       const suffix = params.size ? `?${params}` : "";
       return etiosFetch<CommerceProduct[]>(config, `/api/commerce/products${suffix}`);
     },
