@@ -97,4 +97,4 @@ export function createCommerceClient(config: EtiosClientConfig) {
   };
 }
 
-export * from "./schema.d.ts";
+export type * from "./schema.d.ts";
