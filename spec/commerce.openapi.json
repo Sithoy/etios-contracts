@@ -1,0 +1,7464 @@
+{
+  "openapi": "3.1.0",
+  "servers": [],
+  "info": {
+    "title": "ETIOS Commerce API",
+    "version": "1.0.0",
+    "description": "Commerce product engine: catalog, inventory, customers, orders, payments, delivery."
+  },
+  "paths": {
+    "/api/commerce/brands": {
+      "get": {
+        "operationId": "apps_commerce_api_list_brands",
+        "summary": "List Brands",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BrandListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_brand",
+        "summary": "Create Brand",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/brands/{brand_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_brand",
+        "summary": "Update Brand",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Brand Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_brand",
+        "summary": "Delete Brand",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Brand Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/categories": {
+      "get": {
+        "operationId": "apps_commerce_api_list_categories",
+        "summary": "List Categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_category",
+        "summary": "Create Category",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/categories/by-id/{category_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_category_by_id",
+        "summary": "Update Category By Id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Category Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_category_by_id",
+        "summary": "Delete Category By Id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Category Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/categories/{slug}": {
+      "get": {
+        "operationId": "apps_commerce_api_get_category",
+        "summary": "Get Category",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "put": {
+        "operationId": "apps_commerce_api_update_category",
+        "summary": "Update Category",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_category",
+        "summary": "Delete Category",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/customers": {
+      "get": {
+        "operationId": "apps_commerce_api_list_customers",
+        "summary": "List Customers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CustomerListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/dashboard": {
+      "get": {
+        "operationId": "apps_commerce_api_dashboard",
+        "summary": "Dashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/deliveries/deliveries": {
+      "get": {
+        "operationId": "apps_commerce_delivery_api_list_deliveries",
+        "summary": "List Deliveries",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeliveryAssignmentSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "security": [
+          {
+            "DriverAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_delivery_api_create_delivery_assignment",
+        "summary": "Create Delivery Assignment",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryAssignmentSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryAssignmentCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/deliveries/deliveries/{assignment_id}": {
+      "get": {
+        "operationId": "apps_commerce_delivery_api_get_delivery_assignment",
+        "summary": "Get Delivery Assignment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryAssignmentSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "security": [
+          {
+            "DriverAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/deliveries/deliveries/{assignment_id}/location": {
+      "post": {
+        "operationId": "apps_commerce_delivery_api_update_delivery_location",
+        "summary": "Update Delivery Location",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryAssignmentSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryLocationUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "DriverAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/deliveries/deliveries/{assignment_id}/status": {
+      "patch": {
+        "operationId": "apps_commerce_delivery_api_update_delivery_status",
+        "summary": "Update Delivery Status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryAssignmentSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryStatusUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "DriverAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/deliveries/drivers": {
+      "get": {
+        "operationId": "apps_commerce_delivery_api_list_drivers",
+        "summary": "List Drivers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DriverSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_delivery_api_create_driver",
+        "summary": "Create Driver",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriverCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/deliveries/vehicles": {
+      "get": {
+        "operationId": "apps_commerce_delivery_api_list_vehicles",
+        "summary": "List Vehicles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VehicleSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_delivery_api_create_vehicle",
+        "summary": "Create Vehicle",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "deliveries"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/delivery-zones": {
+      "get": {
+        "operationId": "apps_commerce_api_list_delivery_zones",
+        "summary": "List Delivery Zones",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeliveryZoneSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_delivery_zone",
+        "summary": "Create Delivery Zone",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryZoneSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryZoneCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/delivery-zones/{zone_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_delivery_zone",
+        "summary": "Update Delivery Zone",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "zone_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Zone Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryZoneSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryZoneUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_delivery_zone",
+        "summary": "Delete Delivery Zone",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "zone_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Zone Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/driver/dashboard": {
+      "get": {
+        "operationId": "apps_commerce_api_driver_dashboard",
+        "summary": "Driver Dashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriverDashboardOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "DriverAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/drivers": {
+      "get": {
+        "operationId": "apps_commerce_api_list_drivers_for_orders",
+        "summary": "List Drivers For Orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DriverListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/favorites": {
+      "get": {
+        "operationId": "apps_commerce_api_list_favorites",
+        "summary": "List Favorites",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "CustomerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_add_favorite",
+        "summary": "Add Favorite",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoriteCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "CustomerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_remove_favorite",
+        "summary": "Remove Favorite",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "CustomerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/inventory/adjust": {
+      "post": {
+        "operationId": "apps_commerce_api_adjust_inventory",
+        "summary": "Adjust Inventory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductVariantSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockAdjustmentSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/manufacturers": {
+      "get": {
+        "operationId": "apps_commerce_api_list_manufacturers",
+        "summary": "List Manufacturers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ManufacturerListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_manufacturer",
+        "summary": "Create Manufacturer",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManufacturerSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManufacturerCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/manufacturers/{manufacturer_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_manufacturer",
+        "summary": "Update Manufacturer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manufacturer_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Manufacturer Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManufacturerSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManufacturerUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_manufacturer",
+        "summary": "Delete Manufacturer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manufacturer_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Manufacturer Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/modules": {
+      "get": {
+        "operationId": "apps_commerce_api_list_enabled_modules",
+        "summary": "List Enabled Modules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return slugs of platform modules enabled for the current tenant.\nUsed by the storefront/admin to decide which UI sections to render.",
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/mpesa/{transaction_reference}/status": {
+      "get": {
+        "operationId": "apps_commerce_api_check_mpesa_status",
+        "summary": "Check Mpesa Status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transaction_reference",
+            "schema": {
+              "title": "Transaction Reference",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MpesaTransactionOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/commerce/orders": {
+      "post": {
+        "operationId": "apps_commerce_api_create_order",
+        "summary": "Create Order",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreateSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "get": {
+        "operationId": "apps_commerce_api_list_orders",
+        "summary": "List Orders",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "payment_status",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Payment Status"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "delivery_type",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery Type"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "from_date",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Date"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "to_date",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Date"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 1000,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/orders/by-id/{order_id}": {
+      "patch": {
+        "operationId": "apps_commerce_api_update_order",
+        "summary": "Update Order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/orders/my": {
+      "get": {
+        "operationId": "apps_commerce_api_list_my_orders",
+        "summary": "List My Orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "CustomerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/orders/track": {
+      "get": {
+        "operationId": "apps_commerce_api_track_order",
+        "summary": "Track Order",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "order_number",
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "contact",
+            "schema": {
+              "title": "Contact",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/commerce/orders/{order_number}": {
+      "get": {
+        "operationId": "apps_commerce_api_get_order",
+        "summary": "Get Order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/orders/{order_number}/audit": {
+      "get": {
+        "operationId": "apps_commerce_api_list_order_audit_logs",
+        "summary": "List Order Audit Logs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderAuditLogSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/orders/{order_number}/pay/mpesa": {
+      "post": {
+        "operationId": "apps_commerce_api_initiate_mpesa_payment",
+        "summary": "Initiate Mpesa Payment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MpesaTransactionOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MpesaInitiateSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/commerce/orders/{order_number}/whatsapp": {
+      "get": {
+        "operationId": "apps_commerce_api_get_order_whatsapp_link",
+        "summary": "Get Order Whatsapp Link",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "default": "customer_status",
+              "title": "Type",
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderWhatsAppOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/payments/confirm": {
+      "post": {
+        "operationId": "apps_commerce_api_confirm_payment",
+        "summary": "Confirm Payment",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentConfirmSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/permissions": {
+      "get": {
+        "operationId": "apps_commerce_api_list_tenant_permissions",
+        "summary": "List Tenant Permissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PermissionOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/product-filter-counts": {
+      "get": {
+        "operationId": "apps_commerce_api_product_filter_counts",
+        "summary": "Product Filter Counts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "subcategory",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subcategory"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "brand",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "in_stock",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "In Stock"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/commerce/products": {
+      "post": {
+        "operationId": "apps_commerce_api_create_product",
+        "summary": "Create Product",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "apps_commerce_api_list_products",
+        "summary": "List Products",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "subcategory",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subcategory"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "brand",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "active_only",
+            "schema": {
+              "default": true,
+              "title": "Active Only",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "featured",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Featured"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "in_stock",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "In Stock"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sort"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/commerce/products/by-slug/{slug}": {
+      "get": {
+        "operationId": "apps_commerce_api_get_product",
+        "summary": "Get Product",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/commerce/products/{product_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_product",
+        "summary": "Update Product",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_product",
+        "summary": "Delete Product",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "apps_commerce_api_get_product_by_id",
+        "summary": "Get Product By Id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/commerce/products/{product_id}/variants": {
+      "post": {
+        "operationId": "apps_commerce_api_create_variant",
+        "summary": "Create Variant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductVariantSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductVariantCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/products/{product_id}/variants/{variant_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_variant",
+        "summary": "Update Variant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "variant_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Variant Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductVariantSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductVariantUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_variant",
+        "summary": "Delete Variant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "variant_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Variant Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/reports": {
+      "get": {
+        "operationId": "apps_commerce_api_reports",
+        "summary": "Reports",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from_date",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Date"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "to_date",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Date"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/roles": {
+      "get": {
+        "operationId": "apps_commerce_api_list_tenant_roles",
+        "summary": "List Tenant Roles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TenantRoleOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_tenant_role",
+        "summary": "Create Tenant Role",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantRoleOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantRoleCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/roles/{role_id}": {
+      "patch": {
+        "operationId": "apps_commerce_api_update_tenant_role",
+        "summary": "Update Tenant Role",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Role Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantRoleOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantRoleUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_tenant_role",
+        "summary": "Delete Tenant Role",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Role Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/settings": {
+      "get": {
+        "operationId": "apps_commerce_api_list_settings",
+        "summary": "List Settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "put": {
+        "operationId": "apps_commerce_api_update_settings",
+        "summary": "Update Settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/storefront": {
+      "get": {
+        "operationId": "apps_commerce_api_get_storefront",
+        "summary": "Get Storefront",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "put": {
+        "operationId": "apps_commerce_api_update_storefront",
+        "summary": "Update Storefront",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StorefrontUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/subcategories": {
+      "get": {
+        "operationId": "apps_commerce_api_list_subcategories",
+        "summary": "List Subcategories",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SubcategoryListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_subcategory",
+        "summary": "Create Subcategory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubcategorySchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubcategoryCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/subcategories/{subcategory_id}": {
+      "put": {
+        "operationId": "apps_commerce_api_update_subcategory",
+        "summary": "Update Subcategory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subcategory_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Subcategory Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubcategorySchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubcategoryUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_subcategory",
+        "summary": "Delete Subcategory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subcategory_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Subcategory Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/upload": {
+      "post": {
+        "operationId": "apps_commerce_api_upload_file",
+        "summary": "Upload File",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "title": "File",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "title": "FileParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/users": {
+      "get": {
+        "operationId": "apps_commerce_api_list_tenant_users",
+        "summary": "List Tenant Users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TenantUserListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "apps_commerce_api_create_tenant_user",
+        "summary": "Create Tenant User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantUserListSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantUserCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/users/{user_id}": {
+      "patch": {
+        "operationId": "apps_commerce_api_update_tenant_user",
+        "summary": "Update Tenant User",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantUserListSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantUserUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "apps_commerce_api_delete_tenant_user",
+        "summary": "Delete Tenant User",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/users/{user_id}/reset-password": {
+      "post": {
+        "operationId": "apps_commerce_api_reset_tenant_user_password",
+        "summary": "Reset Tenant User Password",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantUserPasswordResetSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/variants/batch": {
+      "post": {
+        "operationId": "apps_commerce_api_batch_variants",
+        "summary": "Batch Variants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VariantWithProductSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VariantBatchSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/commerce/variants/{variant_id}": {
+      "get": {
+        "operationId": "apps_commerce_api_get_variant_by_id",
+        "summary": "Get Variant By Id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "variant_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Variant Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductVariantSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/webhooks/mpesa/callback": {
+      "post": {
+        "operationId": "apps_commerce_api_mpesa_callback",
+        "summary": "Mpesa Callback",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MpesaCallbackSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BrandCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "manufacturer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer Id"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "BrandCreateSchema",
+        "type": "object"
+      },
+      "BrandListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "title": "Logo",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "manufacturer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer Id"
+          },
+          "manufacturer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer Name"
+          },
+          "product_count": {
+            "title": "Product Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "logo",
+          "country",
+          "description",
+          "is_active",
+          "manufacturer_id",
+          "manufacturer_name",
+          "product_count"
+        ],
+        "title": "BrandListSchema",
+        "type": "object"
+      },
+      "BrandSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "title": "Logo",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "manufacturer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer Id"
+          },
+          "manufacturer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer Name"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "logo",
+          "country",
+          "description",
+          "is_active",
+          "manufacturer_id",
+          "manufacturer_name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "BrandSchema",
+        "type": "object"
+      },
+      "BrandUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "manufacturer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer Id"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          }
+        },
+        "title": "BrandUpdateSchema",
+        "type": "object"
+      },
+      "CategoryCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "display_order": {
+            "default": 0,
+            "title": "Display Order",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "slug"
+        ],
+        "title": "CategoryCreateSchema",
+        "type": "object"
+      },
+      "CategoryDetailSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "display_order": {
+            "title": "Display Order",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "display_order"
+        ],
+        "title": "CategoryDetailSchema",
+        "type": "object"
+      },
+      "CategoryListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description"
+        ],
+        "title": "CategoryListSchema",
+        "type": "object"
+      },
+      "CategoryUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "display_order": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Order"
+          }
+        },
+        "title": "CategoryUpdateSchema",
+        "type": "object"
+      },
+      "CustomerListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "customer_type": {
+            "title": "Customer Type",
+            "type": "string"
+          },
+          "loyalty_points": {
+            "title": "Loyalty Points",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "order_count": {
+            "title": "Order Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "phone",
+          "user_id",
+          "customer_type",
+          "loyalty_points",
+          "created_at",
+          "order_count"
+        ],
+        "title": "CustomerListSchema",
+        "type": "object"
+      },
+      "DashboardOutSchema": {
+        "properties": {
+          "today_orders": {
+            "title": "Today Orders",
+            "type": "integer"
+          },
+          "pending_orders": {
+            "title": "Pending Orders",
+            "type": "integer"
+          },
+          "confirmed_orders": {
+            "title": "Confirmed Orders",
+            "type": "integer"
+          },
+          "ready_orders": {
+            "title": "Ready Orders",
+            "type": "integer"
+          },
+          "out_for_delivery": {
+            "title": "Out For Delivery",
+            "type": "integer"
+          },
+          "delivered_today": {
+            "title": "Delivered Today",
+            "type": "integer"
+          },
+          "pending_delivery": {
+            "title": "Pending Delivery",
+            "type": "integer"
+          },
+          "ready_for_pickup": {
+            "title": "Ready For Pickup",
+            "type": "integer"
+          },
+          "total_deliveries": {
+            "title": "Total Deliveries",
+            "type": "integer"
+          },
+          "total_pickup": {
+            "title": "Total Pickup",
+            "type": "integer"
+          },
+          "pending_payments": {
+            "title": "Pending Payments",
+            "type": "integer"
+          },
+          "paid_today": {
+            "title": "Paid Today",
+            "type": "integer"
+          },
+          "today_sales": {
+            "title": "Today Sales",
+            "type": "number"
+          },
+          "monthly_sales": {
+            "title": "Monthly Sales",
+            "type": "number"
+          },
+          "total_customers": {
+            "title": "Total Customers",
+            "type": "integer"
+          },
+          "new_customers": {
+            "title": "New Customers",
+            "type": "integer"
+          },
+          "base_products": {
+            "title": "Base Products",
+            "type": "integer"
+          },
+          "variants": {
+            "title": "Variants",
+            "type": "integer"
+          },
+          "categories": {
+            "title": "Categories",
+            "type": "integer"
+          },
+          "low_stock": {
+            "title": "Low Stock",
+            "type": "integer"
+          },
+          "out_of_stock": {
+            "title": "Out Of Stock",
+            "type": "integer"
+          },
+          "movements_today": {
+            "title": "Movements Today",
+            "type": "integer"
+          },
+          "recent_orders": {
+            "items": {
+              "$ref": "#/components/schemas/OrderOutSchema"
+            },
+            "title": "Recent Orders",
+            "type": "array"
+          },
+          "low_stock_items": {
+            "items": {
+              "$ref": "#/components/schemas/LowStockItemSchema"
+            },
+            "title": "Low Stock Items",
+            "type": "array"
+          },
+          "recent_inventory": {
+            "items": {
+              "$ref": "#/components/schemas/RecentInventorySchema"
+            },
+            "title": "Recent Inventory",
+            "type": "array"
+          }
+        },
+        "required": [
+          "today_orders",
+          "pending_orders",
+          "confirmed_orders",
+          "ready_orders",
+          "out_for_delivery",
+          "delivered_today",
+          "pending_delivery",
+          "ready_for_pickup",
+          "total_deliveries",
+          "total_pickup",
+          "pending_payments",
+          "paid_today",
+          "today_sales",
+          "monthly_sales",
+          "total_customers",
+          "new_customers",
+          "base_products",
+          "variants",
+          "categories",
+          "low_stock",
+          "out_of_stock",
+          "movements_today",
+          "recent_orders",
+          "low_stock_items",
+          "recent_inventory"
+        ],
+        "title": "DashboardOutSchema",
+        "type": "object"
+      },
+      "DeliveryAssignmentCreateSchema": {
+        "properties": {
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "driver_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Id"
+          },
+          "vehicle_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Id"
+          },
+          "scheduled_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled At"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "DeliveryAssignmentCreateSchema",
+        "type": "object"
+      },
+      "DeliveryAssignmentSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          },
+          "driver_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Id"
+          },
+          "driver_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Name"
+          },
+          "vehicle_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Id"
+          },
+          "vehicle_plate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Plate"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "scheduled_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "current_location": {
+            "additionalProperties": true,
+            "title": "Current Location",
+            "type": "object"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "order_id",
+          "order_number",
+          "driver_id",
+          "driver_name",
+          "vehicle_id",
+          "vehicle_plate",
+          "status",
+          "scheduled_at",
+          "started_at",
+          "completed_at",
+          "current_location",
+          "notes",
+          "created_at"
+        ],
+        "title": "DeliveryAssignmentSchema",
+        "type": "object"
+      },
+      "DeliveryLocationUpdateSchema": {
+        "properties": {
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "DeliveryLocationUpdateSchema",
+        "type": "object"
+      },
+      "DeliveryStatusUpdateSchema": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "DeliveryStatusUpdateSchema",
+        "type": "object"
+      },
+      "DeliveryZoneCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "fee": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Fee"
+          },
+          "cities": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cities"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "fee"
+        ],
+        "title": "DeliveryZoneCreateSchema",
+        "type": "object"
+      },
+      "DeliveryZoneSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "fee": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Fee",
+            "type": "string"
+          },
+          "cities": {
+            "title": "Cities",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "fee",
+          "cities",
+          "is_active",
+          "created_at"
+        ],
+        "title": "DeliveryZoneSchema",
+        "type": "object"
+      },
+      "DeliveryZoneUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "fee": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee"
+          },
+          "cities": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cities"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          }
+        },
+        "title": "DeliveryZoneUpdateSchema",
+        "type": "object"
+      },
+      "DriverCreateSchema": {
+        "properties": {
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "license_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License Number"
+          },
+          "vehicle_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Id"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "DriverCreateSchema",
+        "type": "object"
+      },
+      "DriverDashboardOutSchema": {
+        "properties": {
+          "delivered_today": {
+            "title": "Delivered Today",
+            "type": "integer"
+          },
+          "pending_delivery": {
+            "title": "Pending Delivery",
+            "type": "integer"
+          },
+          "out_for_delivery": {
+            "title": "Out For Delivery",
+            "type": "integer"
+          },
+          "ready_for_pickup": {
+            "title": "Ready For Pickup",
+            "type": "integer"
+          },
+          "active_orders": {
+            "items": {
+              "$ref": "#/components/schemas/OrderOutSchema"
+            },
+            "title": "Active Orders",
+            "type": "array"
+          },
+          "recent_deliveries": {
+            "items": {
+              "$ref": "#/components/schemas/OrderOutSchema"
+            },
+            "title": "Recent Deliveries",
+            "type": "array"
+          }
+        },
+        "required": [
+          "delivered_today",
+          "pending_delivery",
+          "out_for_delivery",
+          "ready_for_pickup",
+          "active_orders",
+          "recent_deliveries"
+        ],
+        "title": "DriverDashboardOutSchema",
+        "type": "object"
+      },
+      "DriverListSchema": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          }
+        },
+        "required": [
+          "id",
+          "email"
+        ],
+        "title": "DriverListSchema",
+        "type": "object"
+      },
+      "DriverSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "license_number": {
+            "title": "License Number",
+            "type": "string"
+          },
+          "vehicle_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Id"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "user_email",
+          "phone",
+          "license_number",
+          "vehicle_id",
+          "is_active"
+        ],
+        "title": "DriverSchema",
+        "type": "object"
+      },
+      "FavoriteCreateSchema": {
+        "properties": {
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "title": "FavoriteCreateSchema",
+        "type": "object"
+      },
+      "ManufacturerCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "ManufacturerCreateSchema",
+        "type": "object"
+      },
+      "ManufacturerListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "title": "Logo",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "product_count": {
+            "title": "Product Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "logo",
+          "country",
+          "description",
+          "is_active",
+          "product_count"
+        ],
+        "title": "ManufacturerListSchema",
+        "type": "object"
+      },
+      "ManufacturerSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "title": "Logo",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "logo",
+          "country",
+          "description",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ManufacturerSchema",
+        "type": "object"
+      },
+      "ManufacturerUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          }
+        },
+        "title": "ManufacturerUpdateSchema",
+        "type": "object"
+      },
+      "MpesaCallbackSchema": {
+        "properties": {
+          "transaction_reference": {
+            "title": "Transaction Reference",
+            "type": "string"
+          },
+          "third_party_reference": {
+            "title": "Third Party Reference",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "response_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Code"
+          },
+          "response_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Description"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "msisdn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Msisdn"
+          }
+        },
+        "required": [
+          "transaction_reference",
+          "third_party_reference",
+          "status"
+        ],
+        "title": "MpesaCallbackSchema",
+        "type": "object"
+      },
+      "MpesaInitiateSchema": {
+        "properties": {
+          "msisdn": {
+            "title": "Msisdn",
+            "type": "string"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          }
+        },
+        "required": [
+          "msisdn"
+        ],
+        "title": "MpesaInitiateSchema",
+        "type": "object"
+      },
+      "MpesaTransactionOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "transaction_reference": {
+            "title": "Transaction Reference",
+            "type": "string"
+          },
+          "third_party_reference": {
+            "title": "Third Party Reference",
+            "type": "string"
+          },
+          "msisdn": {
+            "title": "Msisdn",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "response_code": {
+            "title": "Response Code",
+            "type": "string"
+          },
+          "response_description": {
+            "title": "Response Description",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "transaction_reference",
+          "third_party_reference",
+          "msisdn",
+          "status",
+          "response_code",
+          "response_description",
+          "created_at"
+        ],
+        "title": "MpesaTransactionOutSchema",
+        "type": "object"
+      },
+      "OrderAuditLogSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Name"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "old_value": {
+            "additionalProperties": true,
+            "title": "Old Value",
+            "type": "object"
+          },
+          "new_value": {
+            "additionalProperties": true,
+            "title": "New Value",
+            "type": "object"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "order_id",
+          "action",
+          "old_value",
+          "new_value",
+          "note",
+          "created_at"
+        ],
+        "title": "OrderAuditLogSchema",
+        "type": "object"
+      },
+      "OrderCreateSchema": {
+        "properties": {
+          "customer_name": {
+            "title": "Customer Name",
+            "type": "string"
+          },
+          "customer_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Email"
+          },
+          "customer_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Phone"
+          },
+          "customer_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Type"
+          },
+          "delivery_type": {
+            "default": "pickup",
+            "title": "Delivery Type",
+            "type": "string"
+          },
+          "delivery_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery Address"
+          },
+          "delivery_zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery Zone"
+          },
+          "delivery_fee": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "0.00",
+            "title": "Delivery Fee"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "cash",
+            "title": "Payment Method"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderItemCreateSchema"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "customer_name",
+          "items"
+        ],
+        "title": "OrderCreateSchema",
+        "type": "object"
+      },
+      "OrderOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "payment_status": {
+            "title": "Payment Status",
+            "type": "string"
+          },
+          "delivery_status": {
+            "title": "Delivery Status",
+            "type": "string"
+          },
+          "delivery_type": {
+            "title": "Delivery Type",
+            "type": "string"
+          },
+          "delivery_address": {
+            "title": "Delivery Address",
+            "type": "string"
+          },
+          "delivery_zone": {
+            "title": "Delivery Zone",
+            "type": "string"
+          },
+          "delivery_fee": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Delivery Fee",
+            "type": "string"
+          },
+          "subtotal": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Subtotal",
+            "type": "string"
+          },
+          "discount": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Discount",
+            "type": "string"
+          },
+          "total": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Total",
+            "type": "string"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "customer_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Email"
+          },
+          "customer_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Phone"
+          },
+          "driver_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Id"
+          },
+          "driver_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Name"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderItemOutSchema"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentOutSchema"
+            },
+            "title": "Payments",
+            "type": "array"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "order_number",
+          "status",
+          "payment_status",
+          "delivery_status",
+          "delivery_type",
+          "delivery_address",
+          "delivery_zone",
+          "delivery_fee",
+          "subtotal",
+          "discount",
+          "total",
+          "notes",
+          "customer_name",
+          "customer_email",
+          "customer_phone",
+          "items",
+          "payments",
+          "created_at"
+        ],
+        "title": "OrderOutSchema",
+        "type": "object"
+      },
+      "OrderUpdateSchema": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "payment_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Status"
+          },
+          "delivery_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery Status"
+          },
+          "driver_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "title": "OrderUpdateSchema",
+        "type": "object"
+      },
+      "OrderWhatsAppOutSchema": {
+        "properties": {
+          "link": {
+            "title": "Link",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "link",
+          "message",
+          "phone"
+        ],
+        "title": "OrderWhatsAppOutSchema",
+        "type": "object"
+      },
+      "PaymentConfirmSchema": {
+        "properties": {
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "cash",
+            "title": "Method"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "",
+            "title": "Reference"
+          }
+        },
+        "required": [
+          "order_number",
+          "amount"
+        ],
+        "title": "PaymentConfirmSchema",
+        "type": "object"
+      },
+      "PermissionOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "codename": {
+            "title": "Codename",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "module": {
+            "title": "Module",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "codename",
+          "description",
+          "module"
+        ],
+        "title": "PermissionOutSchema",
+        "type": "object"
+      },
+      "ProductCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "type": {
+            "default": "food",
+            "title": "Type",
+            "type": "string"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "supplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "brand_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Id"
+          },
+          "subcategory_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Id"
+          },
+          "variants": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ProductVariantCreateSchema"
+            },
+            "title": "Variants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "slug"
+        ],
+        "title": "ProductCreateSchema",
+        "type": "object"
+      },
+      "ProductDetailSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "supplier": {
+            "title": "Supplier",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name"
+          },
+          "category_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Slug"
+          },
+          "brand_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Id"
+          },
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Name"
+          },
+          "subcategory_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Id"
+          },
+          "subcategory_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Name"
+          },
+          "subcategory_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Slug"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/ProductVariantSchema"
+            },
+            "title": "Variants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "type",
+          "image",
+          "supplier",
+          "is_active",
+          "category_id",
+          "category_name",
+          "category_slug",
+          "brand_id",
+          "brand_name",
+          "subcategory_id",
+          "subcategory_name",
+          "subcategory_slug",
+          "variants"
+        ],
+        "title": "ProductDetailSchema",
+        "type": "object"
+      },
+      "ProductListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "supplier": {
+            "title": "Supplier",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name"
+          },
+          "category_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Slug"
+          },
+          "brand_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Id"
+          },
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Name"
+          },
+          "subcategory_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Id"
+          },
+          "subcategory_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Name"
+          },
+          "subcategory_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Slug"
+          },
+          "starting_price": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starting Price"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/ProductVariantSchema"
+            },
+            "title": "Variants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "type",
+          "image",
+          "supplier",
+          "is_active",
+          "category_id",
+          "category_name",
+          "category_slug",
+          "brand_id",
+          "brand_name",
+          "subcategory_id",
+          "subcategory_name",
+          "subcategory_slug",
+          "starting_price",
+          "variants"
+        ],
+        "title": "ProductListSchema",
+        "type": "object"
+      },
+      "ProductUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "supplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "brand_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Id"
+          },
+          "subcategory_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Id"
+          },
+          "variants": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProductVariantUpsertSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variants"
+          }
+        },
+        "title": "ProductUpdateSchema",
+        "type": "object"
+      },
+      "ProductVariantCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "unit",
+            "title": "Unit"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Price"
+          },
+          "compare_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Price"
+          },
+          "stock": {
+            "default": 0,
+            "title": "Stock",
+            "type": "integer"
+          },
+          "min_stock": {
+            "default": 5,
+            "title": "Min Stock",
+            "type": "integer"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "images": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "is_featured": {
+            "default": false,
+            "title": "Is Featured",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "sku",
+          "price"
+        ],
+        "title": "ProductVariantCreateSchema",
+        "type": "object"
+      },
+      "ProductVariantSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "barcode": {
+            "title": "Barcode",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "size": {
+            "title": "Size",
+            "type": "string"
+          },
+          "price": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Price",
+            "type": "string"
+          },
+          "compare_price": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Price"
+          },
+          "stock": {
+            "title": "Stock",
+            "type": "integer"
+          },
+          "reserved_stock": {
+            "title": "Reserved Stock",
+            "type": "integer"
+          },
+          "available_stock": {
+            "title": "Available Stock",
+            "type": "integer"
+          },
+          "min_stock": {
+            "title": "Min Stock",
+            "type": "integer"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "images": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "is_featured": {
+            "title": "Is Featured",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sku",
+          "barcode",
+          "unit",
+          "size",
+          "price",
+          "compare_price",
+          "stock",
+          "reserved_stock",
+          "available_stock",
+          "min_stock",
+          "weight",
+          "images",
+          "is_active",
+          "is_featured"
+        ],
+        "title": "ProductVariantSchema",
+        "type": "object"
+      },
+      "ProductVariantUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "compare_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Price"
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock"
+          },
+          "min_stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Stock"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "images": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Images"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "is_featured": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Featured"
+          }
+        },
+        "title": "ProductVariantUpdateSchema",
+        "type": "object"
+      },
+      "ReportOutSchema": {
+        "properties": {
+          "total_sales": {
+            "title": "Total Sales",
+            "type": "number"
+          },
+          "total_orders": {
+            "title": "Total Orders",
+            "type": "integer"
+          },
+          "total_customers": {
+            "title": "Total Customers",
+            "type": "integer"
+          },
+          "average_order": {
+            "title": "Average Order",
+            "type": "number"
+          },
+          "today_sales": {
+            "title": "Today Sales",
+            "type": "number"
+          },
+          "today_orders": {
+            "title": "Today Orders",
+            "type": "integer"
+          },
+          "weekly_sales": {
+            "items": {
+              "$ref": "#/components/schemas/DailySalesSchema"
+            },
+            "title": "Weekly Sales",
+            "type": "array"
+          },
+          "top_products": {
+            "items": {
+              "$ref": "#/components/schemas/TopProductSchema"
+            },
+            "title": "Top Products",
+            "type": "array"
+          },
+          "orders_by_status": {
+            "items": {
+              "$ref": "#/components/schemas/StatusCountSchema"
+            },
+            "title": "Orders By Status",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total_sales",
+          "total_orders",
+          "total_customers",
+          "average_order",
+          "today_sales",
+          "today_orders",
+          "weekly_sales",
+          "top_products",
+          "orders_by_status"
+        ],
+        "title": "ReportOutSchema",
+        "type": "object"
+      },
+      "StockAdjustmentSchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "Manual adjustment",
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "variant_id",
+          "quantity"
+        ],
+        "title": "StockAdjustmentSchema",
+        "type": "object"
+      },
+      "StorefrontOutSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "logo": {
+            "title": "Logo",
+            "type": "string"
+          },
+          "primary_color": {
+            "title": "Primary Color",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "whatsapp": {
+            "title": "Whatsapp",
+            "type": "string"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "hours": {
+            "title": "Hours",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "logo",
+          "primary_color",
+          "email",
+          "phone",
+          "whatsapp",
+          "address",
+          "city",
+          "country",
+          "hours"
+        ],
+        "title": "StorefrontOutSchema",
+        "type": "object"
+      },
+      "StorefrontUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "primary_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Color"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "whatsapp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
+          }
+        },
+        "title": "StorefrontUpdateSchema",
+        "type": "object"
+      },
+      "SubcategoryCreateSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "display_order": {
+            "default": 0,
+            "title": "Display Order",
+            "type": "integer"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "category_id"
+        ],
+        "title": "SubcategoryCreateSchema",
+        "type": "object"
+      },
+      "SubcategoryListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "display_order": {
+            "title": "Display Order",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "product_count": {
+            "title": "Product Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "image",
+          "display_order",
+          "is_active",
+          "category_id",
+          "category_name",
+          "product_count"
+        ],
+        "title": "SubcategoryListSchema",
+        "type": "object"
+      },
+      "SubcategorySchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "display_order": {
+            "title": "Display Order",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "image",
+          "display_order",
+          "is_active",
+          "category_id",
+          "category_name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SubcategorySchema",
+        "type": "object"
+      },
+      "SubcategoryUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "display_order": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Order"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          }
+        },
+        "title": "SubcategoryUpdateSchema",
+        "type": "object"
+      },
+      "TenantRoleCreateSchema": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Permissions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "TenantRoleCreateSchema",
+        "type": "object"
+      },
+      "TenantRoleOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "is_system": {
+            "title": "Is System",
+            "type": "boolean"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Permissions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "description",
+          "is_system",
+          "permissions"
+        ],
+        "title": "TenantRoleOutSchema",
+        "type": "object"
+      },
+      "TenantRoleUpdateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "permissions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Permissions"
+          }
+        },
+        "title": "TenantRoleUpdateSchema",
+        "type": "object"
+      },
+      "TenantUserCreateSchema": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Name"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "role": {
+            "default": "staff",
+            "title": "Role",
+            "type": "string"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "role_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Id"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "TenantUserCreateSchema",
+        "type": "object"
+      },
+      "TenantUserListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "title": "Last Name",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "order_count": {
+            "title": "Order Count",
+            "type": "integer"
+          },
+          "driver_order_count": {
+            "title": "Driver Order Count",
+            "type": "integer"
+          },
+          "role_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Id"
+          },
+          "role_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Name"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Permissions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "first_name",
+          "last_name",
+          "role",
+          "is_active",
+          "created_at",
+          "order_count",
+          "driver_order_count"
+        ],
+        "title": "TenantUserListSchema",
+        "type": "object"
+      },
+      "TenantUserPasswordResetSchema": {
+        "properties": {
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "TenantUserPasswordResetSchema",
+        "type": "object"
+      },
+      "TenantUserUpdateSchema": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Name"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "role_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Id"
+          }
+        },
+        "title": "TenantUserUpdateSchema",
+        "type": "object"
+      },
+      "UploadOutSchema": {
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "UploadOutSchema",
+        "type": "object"
+      },
+      "VariantBatchSchema": {
+        "properties": {
+          "variant_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Variant Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "variant_ids"
+        ],
+        "title": "VariantBatchSchema",
+        "type": "object"
+      },
+      "VariantWithProductSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "barcode": {
+            "title": "Barcode",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "size": {
+            "title": "Size",
+            "type": "string"
+          },
+          "price": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Price",
+            "type": "string"
+          },
+          "compare_price": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Price"
+          },
+          "stock": {
+            "title": "Stock",
+            "type": "integer"
+          },
+          "reserved_stock": {
+            "title": "Reserved Stock",
+            "type": "integer"
+          },
+          "available_stock": {
+            "title": "Available Stock",
+            "type": "integer"
+          },
+          "min_stock": {
+            "title": "Min Stock",
+            "type": "integer"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "images": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "is_featured": {
+            "title": "Is Featured",
+            "type": "boolean"
+          },
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "product_slug": {
+            "title": "Product Slug",
+            "type": "string"
+          },
+          "product_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Image"
+          },
+          "brand_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand Name"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sku",
+          "barcode",
+          "unit",
+          "size",
+          "price",
+          "compare_price",
+          "stock",
+          "reserved_stock",
+          "available_stock",
+          "min_stock",
+          "weight",
+          "images",
+          "is_active",
+          "is_featured",
+          "product_id",
+          "product_name",
+          "product_slug",
+          "product_image",
+          "brand_name"
+        ],
+        "title": "VariantWithProductSchema",
+        "type": "object"
+      },
+      "VehicleCreateSchema": {
+        "properties": {
+          "license_plate": {
+            "title": "License Plate",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "type": {
+            "default": "motorcycle",
+            "title": "Type",
+            "type": "string"
+          },
+          "capacity": {
+            "default": 1,
+            "title": "Capacity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "license_plate"
+        ],
+        "title": "VehicleCreateSchema",
+        "type": "object"
+      },
+      "VehicleSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "license_plate": {
+            "title": "License Plate",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "capacity": {
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "license_plate",
+          "model",
+          "type",
+          "capacity",
+          "is_active"
+        ],
+        "title": "VehicleSchema",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "TokenAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "PermissionAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "StaffAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "CustomerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "DriverAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

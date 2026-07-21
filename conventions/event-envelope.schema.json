@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.etios.net/event.schema.json",
+  "title": "ETIOS Platform Event Envelope",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^evt_[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "Unique event id (evt_ + ULID). Consumers dedupe on this."
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^(core|commerce)\\.[a-z_]+\\.[a-z_]+$",
+      "description": "<owner>.<aggregate>.<past-tense-verb>"
+    },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "tenant_id": { "type": ["string", "null"], "format": "uuid" },
+    "actor_id": { "type": ["string", "null"], "format": "uuid" },
+    "data": { "type": "object" }
+  },
+  "required": ["id", "type", "occurred_at", "tenant_id", "data"],
+  "additionalProperties": false
+}

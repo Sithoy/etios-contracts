@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.etios.net/errors.schema.json",
+  "title": "ETIOS API Error",
+  "type": "object",
+  "properties": {
+    "detail": {
+      "description": "Human-readable error message. Safe to show to end users.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "loc": { "type": "array", "items": { "type": ["string", "integer"] } },
+              "msg": { "type": "string" },
+              "type": { "type": "string" }
+            },
+            "required": ["msg", "type"]
+          }
+        }
+      ]
+    }
+  },
+  "required": ["detail"],
+  "additionalProperties": false
+}
