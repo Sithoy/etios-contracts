@@ -9,6 +9,7 @@ import { etiosFetch, type EtiosClientConfig, type EtiosResult } from "../fetch";
 
 export interface CoreLoginResponse {
   token: string;
+  service_token?: string | null;
   user: {
     id: string;
     email: string;
