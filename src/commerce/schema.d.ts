@@ -993,6 +993,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/internal/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Event */
+        post: operations["tenancy_internal_api_receive_event"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/webhooks/mpesa/callback": {
         parameters: {
             query?: never;
@@ -2687,6 +2704,26 @@ export interface components {
             amount?: number | string | null;
             /** Msisdn */
             msisdn?: string | null;
+        };
+        /** EventEnvelope */
+        EventEnvelope: {
+            /** Id */
+            id: string;
+            /** Type */
+            type: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Tenant Id */
+            tenant_id?: string | null;
+            /** Actor Id */
+            actor_id?: string | null;
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
         };
     };
     responses: never;
@@ -4600,6 +4637,28 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    tenancy_internal_api_receive_event: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventEnvelope"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {

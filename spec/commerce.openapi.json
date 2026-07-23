@@ -3311,6 +3311,31 @@
         }
       }
     },
+    "/api/internal/events": {
+      "post": {
+        "operationId": "tenancy_internal_api_receive_event",
+        "summary": "Receive Event",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Internal lifecycle events"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventEnvelope"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/webhooks/mpesa/callback": {
       "post": {
         "operationId": "commerce_api_mpesa_callback",
@@ -8297,6 +8322,60 @@
           "status"
         ],
         "title": "MpesaCallbackSchema",
+        "type": "object"
+      },
+      "EventEnvelope": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "tenant_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tenant Id"
+          },
+          "actor_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Id"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "occurred_at",
+          "data"
+        ],
+        "title": "EventEnvelope",
         "type": "object"
       }
     },

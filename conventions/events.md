@@ -1,46 +1,55 @@
-# ETIOS Event Schemas (Outbox Pattern)
+# ETIOS Event Schemas (Outbox/Inbox Pattern)
 
-Phase 4 replaces direct cross-service calls with events for side effects
-(notifications, entitlement sync, suspension). Every event follows one envelope.
+Lifecycle side effects cross service boundaries through one event envelope.
 
 ## Envelope
 
 ```json
 {
-  "id": "evt_01HF8...",
-  "type": "commerce.order.created",
+  "id": "evt_01HF8ABCDEFGHJKMNPQRSTVW",
+  "type": "core.tenant.updated",
   "occurred_at": "2026-07-21T18:30:00Z",
   "tenant_id": "tenant-uuid",
   "actor_id": "user-uuid-or-null",
-  "data": { }
+  "data": {}
 }
 ```
 
 | Field | Rule |
 |-------|------|
 | `id` | Unique per event (`evt_` + ULID). Consumers must be idempotent on redelivery. |
-| `type` | `<owner>.<aggregate>.<past-tense-verb>`, e.g. `commerce.payment.confirmed`. |
+| `type` | `<owner>.<aggregate>.<verb>`, e.g. `core.billing.payment_recorded`. |
 | `occurred_at` | UTC ISO-8601. |
-| `tenant_id` | Always present for tenant-scoped events; `null` for platform events. |
+| `tenant_id` | Present for tenant-scoped events; `null` for platform events. |
 | `actor_id` | User who caused it, or `null` for system events. |
-| `data` | Type-specific payload; small — reference by ID, don't embed graphs. |
+| `data` | Small type-specific payload containing references, not object graphs. |
 
-## Catalog
+## Lifecycle catalog
 
-| Event | Producer | Consumers | `data` keys |
-|-------|----------|-----------|-------------|
-| `commerce.order.created` | Commerce | Core Notifications | `order_id`, `order_number`, `total`, `customer_email` |
-| `commerce.payment.confirmed` | Commerce | Core Notifications | `order_id`, `payment_id`, `amount`, `method` |
-| `commerce.stock.low` | Commerce | Core Notifications | `variant_id`, `available_stock`, `min_stock` |
-| `core.tenant.suspended` | Core | Commerce (blocks tenant ops) | `reason` |
-| `core.tenant.activated` | Core | Commerce | — |
-| `core.module.enabled` / `core.module.disabled` | Core | Commerce (invalidates entitlement cache) | `module_slug` |
-| `core.user.deactivated` | Core | Commerce (blocks user-bound ops) | `user_id` |
+| Events | Producer | Commerce behavior | `data` keys |
+|--------|----------|-------------------|-------------|
+| `core.tenant.created`, `updated`, `activated`, `suspended`, `deleted` | Core | Refresh or deactivate tenant projection | `tenant_slug`, `plan`, `is_active` |
+| `core.entitlement.created`, `updated`, `deleted` | Core | Refresh entitlement projection | `tenant_slug`, `entitlement_id`, `module_slug`, `is_enabled` |
+| `core.billing.*` | Core | Refresh tenant billing state | `tenant_slug`, `billing_event_id`, `object_type`, `object_id`, `metadata` |
+| `core.identity.user_created`, `user_activated`, `user_deactivated`, `user_deleted` | Core | Project identity status | `user_id`, `is_active` |
+| `core.identity.membership_created`, `membership_updated`, `membership_deleted` | Core | Project tenant access | `tenant_slug`, `membership_id`, `user_id`, `role`, `is_active` |
+
+## Delivery contract
+
+Core writes `OutboxEvent` in the state-changing transaction and dispatches it
+to Commerce's authenticated `POST /api/internal/events` endpoint. Commerce
+writes `InboxEvent` before acknowledging. A repeated ID with the same envelope
+is a successful no-op; an ID reused with different data is rejected.
+
+Failed delivery and processing use bounded exponential retries. Consumers are
+order-tolerant. Tenant, entitlement, and billing handlers refresh the complete
+authoritative Core snapshot, so snapshot synchronization remains the repair
+path for missed, delayed, or out-of-order events.
 
 ## Rules
 
-1. Producers write the event to their outbox in the same transaction as the state change.
-2. Consumers are idempotent (`id` dedupe) and order-tolerant.
-3. Payloads reference by UUID; consumers fetch current state via API if they need more.
+1. Producers persist the event in the same transaction as the state change.
+2. Consumers deduplicate on `id` and must tolerate redelivery.
+3. Payloads reference records by UUID; consumers fetch authoritative state when needed.
 4. Never put secrets or full PII payloads in events.
-5. New event types are added to this catalog and versioned (`v2` suffix on breaking changes).
+5. Breaking envelope or payload changes require a versioned event type.

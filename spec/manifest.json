@@ -1,10 +1,10 @@
 {
   "package": "@etios/contracts",
-  "package_version": "0.2.2",
+  "package_version": "0.2.3",
   "services": {
     "commerce": {
       "api_version": "1.0.0",
-      "sha256": "bbc8f0d697eb11e16cedaa8b6707df981bc70ed02a7d65881704aced4f2b09f3",
+      "sha256": "ed0a7916a0ae2a0689c567a5036ae932d93b1595ac948cbe593be4f60e686677",
       "spec": "commerce.openapi.json"
     },
     "core": {
