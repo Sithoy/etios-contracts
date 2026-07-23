@@ -12,12 +12,14 @@ Produces:
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
 
 CORE_PREFIXES = ("auth", "audit", "billing", "notifications", "platform", "public", "health", "assistant")
 COMMERCE_PREFIXES = ("commerce", "webhooks")
+SCHEMA_REF_RE = re.compile(r'"#/components/schemas/([^"]+)"')
 
 
 def _prefix(path: str) -> str:
@@ -32,16 +34,23 @@ def _filter_spec(full: dict, prefixes: tuple[str, ...], title: str, description:
         if _prefix(path) in prefixes
     }
 
-    # Keep only schemas still referenced by the retained paths.
-    text = json.dumps(paths)
-    used = {
-        name
-        for name in full.get("components", {}).get("schemas", {})
-        if f'"#/components/schemas/{name}"' in text
-    }
+    # Keep the complete transitive closure of schemas referenced by retained
+    # paths. Response schemas commonly reference nested item/user schemas.
+    all_schemas = full.get("components", {}).get("schemas", {})
+    used = set(SCHEMA_REF_RE.findall(json.dumps(paths)))
+    pending = list(used)
+    while pending:
+        name = pending.pop()
+        schema = all_schemas.get(name)
+        if schema is None:
+            continue
+        for dependency in SCHEMA_REF_RE.findall(json.dumps(schema)):
+            if dependency not in used:
+                used.add(dependency)
+                pending.append(dependency)
     schemas = {
         name: schema
-        for name, schema in full.get("components", {}).get("schemas", {}).items()
+        for name, schema in all_schemas.items()
         if name in used
     }
 

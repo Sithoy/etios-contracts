@@ -37,6 +37,54 @@ export interface CoreMeResponse {
   preferences: Record<string, unknown>;
 }
 
+export interface CorePermission {
+  id: string;
+  codename: string;
+  description: string;
+  module: string;
+}
+
+export interface CoreTenantRole {
+  id: string;
+  code: string;
+  name: string;
+  description: string;
+  is_system: boolean;
+  permissions: string[];
+}
+
+export interface CoreTenantRoleCreate {
+  code: string;
+  name: string;
+  description?: string | null;
+  permissions?: string[];
+}
+
+export interface CoreTenantUser {
+  id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  role: string;
+  is_active: boolean;
+  created_at: string;
+  role_id?: string | null;
+  role_name?: string | null;
+  permissions: string[];
+}
+
+export interface CoreTenantUserCreate {
+  email: string;
+  password: string;
+  first_name?: string | null;
+  last_name?: string | null;
+  phone?: string | null;
+  role?: string;
+  is_active?: boolean;
+  role_id?: string | null;
+}
+
 export function createCoreClient(config: EtiosClientConfig) {
   return {
     login: (email: string, password: string): Promise<EtiosResult<CoreLoginResponse>> =>
@@ -53,6 +101,67 @@ export function createCoreClient(config: EtiosClientConfig) {
 
     logoutAll: (): Promise<EtiosResult<{ detail: string }>> =>
       etiosFetch(config, "/api/auth/logout-all", { method: "POST" }),
+
+    changePassword: (
+      currentPassword: string,
+      newPassword: string,
+    ): Promise<EtiosResult<{ detail: string }>> =>
+      etiosFetch(config, "/api/auth/change-password", {
+        method: "POST",
+        body: { current_password: currentPassword, new_password: newPassword },
+      }),
+
+    listPermissions: (): Promise<EtiosResult<CorePermission[]>> =>
+      etiosFetch(config, "/api/auth/permissions"),
+
+    listRoles: (): Promise<EtiosResult<CoreTenantRole[]>> =>
+      etiosFetch(config, "/api/auth/roles"),
+
+    createRole: (role: CoreTenantRoleCreate): Promise<EtiosResult<CoreTenantRole>> =>
+      etiosFetch(config, "/api/auth/roles", { method: "POST", body: role }),
+
+    updateRole: (
+      roleId: string,
+      role: Partial<Pick<CoreTenantRole, "name" | "description" | "permissions">>,
+    ): Promise<EtiosResult<CoreTenantRole>> =>
+      etiosFetch(config, `/api/auth/roles/${encodeURIComponent(roleId)}`, {
+        method: "PATCH",
+        body: role,
+      }),
+
+    deleteRole: (roleId: string): Promise<EtiosResult<{ success: boolean }>> =>
+      etiosFetch(config, `/api/auth/roles/${encodeURIComponent(roleId)}`, {
+        method: "DELETE",
+      }),
+
+    listUsers: (): Promise<EtiosResult<CoreTenantUser[]>> =>
+      etiosFetch(config, "/api/auth/users"),
+
+    createUser: (user: CoreTenantUserCreate): Promise<EtiosResult<CoreTenantUser>> =>
+      etiosFetch(config, "/api/auth/users", { method: "POST", body: user }),
+
+    updateUser: (
+      userId: string,
+      user: Partial<Omit<CoreTenantUserCreate, "password">>,
+    ): Promise<EtiosResult<CoreTenantUser>> =>
+      etiosFetch(config, `/api/auth/users/${encodeURIComponent(userId)}`, {
+        method: "PATCH",
+        body: user,
+      }),
+
+    deleteUser: (userId: string): Promise<EtiosResult<{ success: boolean }>> =>
+      etiosFetch(config, `/api/auth/users/${encodeURIComponent(userId)}`, {
+        method: "DELETE",
+      }),
+
+    resetUserPassword: (
+      userId: string,
+      password: string,
+    ): Promise<EtiosResult<{ detail: string }>> =>
+      etiosFetch(config, `/api/auth/users/${encodeURIComponent(userId)}/reset-password`, {
+        method: "POST",
+        body: { password },
+      }),
   };
 }
 

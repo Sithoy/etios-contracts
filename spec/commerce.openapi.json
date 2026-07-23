@@ -1801,37 +1801,6 @@
         ]
       }
     },
-    "/api/commerce/permissions": {
-      "get": {
-        "operationId": "apps_commerce_api_list_tenant_permissions",
-        "summary": "List Tenant Permissions",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/PermissionOutSchema"
-                  },
-                  "title": "Response",
-                  "type": "array"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      }
-    },
     "/api/commerce/product-filter-counts": {
       "get": {
         "operationId": "apps_commerce_api_product_filter_counts",
@@ -2489,149 +2458,6 @@
         ]
       }
     },
-    "/api/commerce/roles": {
-      "get": {
-        "operationId": "apps_commerce_api_list_tenant_roles",
-        "summary": "List Tenant Roles",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TenantRoleOutSchema"
-                  },
-                  "title": "Response",
-                  "type": "array"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      },
-      "post": {
-        "operationId": "apps_commerce_api_create_tenant_role",
-        "summary": "Create Tenant Role",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TenantRoleOutSchema"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TenantRoleCreateSchema"
-              }
-            }
-          },
-          "required": true
-        },
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      }
-    },
-    "/api/commerce/roles/{role_id}": {
-      "patch": {
-        "operationId": "apps_commerce_api_update_tenant_role",
-        "summary": "Update Tenant Role",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "role_id",
-            "schema": {
-              "format": "uuid",
-              "title": "Role Id",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TenantRoleOutSchema"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TenantRoleUpdateSchema"
-              }
-            }
-          },
-          "required": true
-        },
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "apps_commerce_api_delete_tenant_role",
-        "summary": "Delete Tenant Role",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "role_id",
-            "schema": {
-              "format": "uuid",
-              "title": "Role Id",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      }
-    },
     "/api/commerce/settings": {
       "get": {
         "operationId": "apps_commerce_api_list_settings",
@@ -2936,190 +2762,6 @@
                 ],
                 "title": "FileParams",
                 "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      }
-    },
-    "/api/commerce/users": {
-      "get": {
-        "operationId": "apps_commerce_api_list_tenant_users",
-        "summary": "List Tenant Users",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TenantUserListSchema"
-                  },
-                  "title": "Response",
-                  "type": "array"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      },
-      "post": {
-        "operationId": "apps_commerce_api_create_tenant_user",
-        "summary": "Create Tenant User",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TenantUserListSchema"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TenantUserCreateSchema"
-              }
-            }
-          },
-          "required": true
-        },
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      }
-    },
-    "/api/commerce/users/{user_id}": {
-      "patch": {
-        "operationId": "apps_commerce_api_update_tenant_user",
-        "summary": "Update Tenant User",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "user_id",
-            "schema": {
-              "format": "uuid",
-              "title": "User Id",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TenantUserListSchema"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TenantUserUpdateSchema"
-              }
-            }
-          },
-          "required": true
-        },
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "apps_commerce_api_delete_tenant_user",
-        "summary": "Delete Tenant User",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "user_id",
-            "schema": {
-              "format": "uuid",
-              "title": "User Id",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "security": [
-          {
-            "PermissionAuth": []
-          }
-        ]
-      }
-    },
-    "/api/commerce/users/{user_id}/reset-password": {
-      "post": {
-        "operationId": "apps_commerce_api_reset_tenant_user_password",
-        "summary": "Reset Tenant User Password",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "user_id",
-            "schema": {
-              "format": "uuid",
-              "title": "User Id",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "commerce"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TenantUserPasswordResetSchema"
               }
             }
           },
@@ -3717,6 +3359,29 @@
           "order_count"
         ],
         "title": "CustomerListSchema",
+        "type": "object"
+      },
+      "DailySalesSchema": {
+        "properties": {
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "sales": {
+            "title": "Sales",
+            "type": "number"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "sales",
+          "orders"
+        ],
+        "title": "DailySalesSchema",
         "type": "object"
       },
       "DashboardOutSchema": {
@@ -4420,6 +4085,51 @@
         "title": "FavoriteCreateSchema",
         "type": "object"
       },
+      "LowStockItemSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "stock": {
+            "title": "Stock",
+            "type": "integer"
+          },
+          "reserved_stock": {
+            "title": "Reserved Stock",
+            "type": "integer"
+          },
+          "available_stock": {
+            "title": "Available Stock",
+            "type": "integer"
+          },
+          "min_stock": {
+            "title": "Min Stock",
+            "type": "integer"
+          },
+          "base_product": {
+            "additionalProperties": true,
+            "title": "Base Product",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "stock",
+          "reserved_stock",
+          "available_stock",
+          "min_stock",
+          "base_product"
+        ],
+        "title": "LowStockItemSchema",
+        "type": "object"
+      },
       "ManufacturerCreateSchema": {
         "properties": {
           "name": {
@@ -4986,6 +4696,117 @@
         "title": "OrderCreateSchema",
         "type": "object"
       },
+      "OrderItemCreateSchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "variant_id",
+          "quantity"
+        ],
+        "title": "OrderItemCreateSchema",
+        "type": "object"
+      },
+      "OrderItemOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variant_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Id"
+          },
+          "variant_name": {
+            "title": "Variant Name",
+            "type": "string"
+          },
+          "variant_sku": {
+            "title": "Variant Sku",
+            "type": "string"
+          },
+          "variant_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Image"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "product_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Slug"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "price": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Price",
+            "type": "string"
+          },
+          "total": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Total",
+            "type": "string"
+          },
+          "variant_stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Stock"
+          }
+        },
+        "required": [
+          "id",
+          "variant_id",
+          "variant_name",
+          "variant_sku",
+          "product_name",
+          "quantity",
+          "price",
+          "total"
+        ],
+        "title": "OrderItemOutSchema",
+        "type": "object"
+      },
       "OrderOutSchema": {
         "properties": {
           "id": {
@@ -5277,33 +5098,50 @@
         "title": "PaymentConfirmSchema",
         "type": "object"
       },
-      "PermissionOutSchema": {
+      "PaymentOutSchema": {
         "properties": {
           "id": {
             "format": "uuid",
             "title": "Id",
             "type": "string"
           },
-          "codename": {
-            "title": "Codename",
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
             "type": "string"
           },
-          "description": {
-            "title": "Description",
+          "amount": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Amount",
             "type": "string"
           },
-          "module": {
-            "title": "Module",
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
             "type": "string"
           }
         },
         "required": [
           "id",
-          "codename",
-          "description",
-          "module"
+          "order_id",
+          "amount",
+          "method",
+          "status",
+          "reference",
+          "created_at"
         ],
-        "title": "PermissionOutSchema",
+        "title": "PaymentOutSchema",
         "type": "object"
       },
       "ProductCreateSchema": {
@@ -6265,6 +6103,225 @@
         "title": "ProductVariantUpdateSchema",
         "type": "object"
       },
+      "ProductVariantUpsertSchema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "unit",
+            "title": "Unit"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "compare_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Price"
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock"
+          },
+          "min_stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 5,
+            "title": "Min Stock"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "images": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Images",
+            "type": "array"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": true,
+            "title": "Is Active"
+          },
+          "is_featured": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "title": "Is Featured"
+          }
+        },
+        "title": "ProductVariantUpsertSchema",
+        "type": "object"
+      },
+      "RecentInventorySchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "previous_stock": {
+            "title": "Previous Stock",
+            "type": "integer"
+          },
+          "new_stock": {
+            "title": "New Stock",
+            "type": "integer"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "variant": {
+            "additionalProperties": true,
+            "title": "Variant",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "quantity",
+          "previous_stock",
+          "new_stock",
+          "created_at",
+          "variant"
+        ],
+        "title": "RecentInventorySchema",
+        "type": "object"
+      },
       "ReportOutSchema": {
         "properties": {
           "total_sales": {
@@ -6325,6 +6382,24 @@
           "orders_by_status"
         ],
         "title": "ReportOutSchema",
+        "type": "object"
+      },
+      "StatusCountSchema": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "count"
+        ],
+        "title": "StatusCountSchema",
         "type": "object"
       },
       "StockAdjustmentSchema": {
@@ -6799,390 +6874,27 @@
         "title": "SubcategoryUpdateSchema",
         "type": "object"
       },
-      "TenantRoleCreateSchema": {
+      "TopProductSchema": {
         "properties": {
-          "code": {
-            "title": "Code",
-            "type": "string"
-          },
           "name": {
             "title": "Name",
             "type": "string"
           },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
+          "total_sold": {
+            "title": "Total Sold",
+            "type": "integer"
           },
-          "permissions": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Permissions",
-            "type": "array"
+          "revenue": {
+            "title": "Revenue",
+            "type": "number"
           }
         },
         "required": [
-          "code",
-          "name"
-        ],
-        "title": "TenantRoleCreateSchema",
-        "type": "object"
-      },
-      "TenantRoleOutSchema": {
-        "properties": {
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "code": {
-            "title": "Code",
-            "type": "string"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "description": {
-            "title": "Description",
-            "type": "string"
-          },
-          "is_system": {
-            "title": "Is System",
-            "type": "boolean"
-          },
-          "permissions": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Permissions",
-            "type": "array"
-          }
-        },
-        "required": [
-          "id",
-          "code",
           "name",
-          "description",
-          "is_system",
-          "permissions"
+          "total_sold",
+          "revenue"
         ],
-        "title": "TenantRoleOutSchema",
-        "type": "object"
-      },
-      "TenantRoleUpdateSchema": {
-        "properties": {
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
-          },
-          "permissions": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Permissions"
-          }
-        },
-        "title": "TenantRoleUpdateSchema",
-        "type": "object"
-      },
-      "TenantUserCreateSchema": {
-        "properties": {
-          "email": {
-            "title": "Email",
-            "type": "string"
-          },
-          "password": {
-            "title": "Password",
-            "type": "string"
-          },
-          "first_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "First Name"
-          },
-          "last_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Last Name"
-          },
-          "phone": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Phone"
-          },
-          "role": {
-            "default": "staff",
-            "title": "Role",
-            "type": "string"
-          },
-          "is_active": {
-            "default": true,
-            "title": "Is Active",
-            "type": "boolean"
-          },
-          "role_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Role Id"
-          }
-        },
-        "required": [
-          "email",
-          "password"
-        ],
-        "title": "TenantUserCreateSchema",
-        "type": "object"
-      },
-      "TenantUserListSchema": {
-        "properties": {
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "email": {
-            "title": "Email",
-            "type": "string"
-          },
-          "first_name": {
-            "title": "First Name",
-            "type": "string"
-          },
-          "last_name": {
-            "title": "Last Name",
-            "type": "string"
-          },
-          "phone": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Phone"
-          },
-          "role": {
-            "title": "Role",
-            "type": "string"
-          },
-          "is_active": {
-            "title": "Is Active",
-            "type": "boolean"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "order_count": {
-            "title": "Order Count",
-            "type": "integer"
-          },
-          "driver_order_count": {
-            "title": "Driver Order Count",
-            "type": "integer"
-          },
-          "role_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Role Id"
-          },
-          "role_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Role Name"
-          },
-          "permissions": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Permissions",
-            "type": "array"
-          }
-        },
-        "required": [
-          "id",
-          "email",
-          "first_name",
-          "last_name",
-          "role",
-          "is_active",
-          "created_at",
-          "order_count",
-          "driver_order_count"
-        ],
-        "title": "TenantUserListSchema",
-        "type": "object"
-      },
-      "TenantUserPasswordResetSchema": {
-        "properties": {
-          "password": {
-            "title": "Password",
-            "type": "string"
-          }
-        },
-        "required": [
-          "password"
-        ],
-        "title": "TenantUserPasswordResetSchema",
-        "type": "object"
-      },
-      "TenantUserUpdateSchema": {
-        "properties": {
-          "email": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Email"
-          },
-          "first_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "First Name"
-          },
-          "last_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Last Name"
-          },
-          "phone": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Phone"
-          },
-          "role": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Role"
-          },
-          "is_active": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Is Active"
-          },
-          "role_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Role Id"
-          }
-        },
-        "title": "TenantUserUpdateSchema",
+        "title": "TopProductSchema",
         "type": "object"
       },
       "UploadOutSchema": {
