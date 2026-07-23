@@ -9,7 +9,7 @@
     },
     "core": {
       "api_version": "1.0.0",
-      "sha256": "e536d56039ec1a0679bc83504b467b4e2e8065705b75acd87a0125b74e9b193a",
+      "sha256": "fb48e100e6bfcaa1cbe1cbd5d4d8de0633f9628010f7184ae4ba545daeb01eaa",
       "spec": "core.openapi.json"
     }
   }
