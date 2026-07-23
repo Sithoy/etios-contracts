@@ -5,7 +5,7 @@
  * Hand-written convenience wrappers live here until generation runs.
  */
 
-import { etiosFetch, type EtiosClientConfig, type EtiosResult } from "../fetch";
+import { etiosFetch, type EtiosClientConfig, type EtiosResult } from "../fetch.js";
 
 export interface CommerceVariant {
   id: string;

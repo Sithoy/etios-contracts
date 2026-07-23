@@ -44,7 +44,7 @@ Public consumers can pin the Git tag directly:
 ```json
 {
   "dependencies": {
-    "@etios/contracts": "github:Sithoy/etios-contracts#v0.2.0"
+    "@etios/contracts": "github:Sithoy/etios-contracts#v0.2.1"
   }
 }
 ```
