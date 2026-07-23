@@ -21,18 +21,6 @@ jobs:
         with:
           path: etios-contracts
 
-      - name: Check out Core specification
-        uses: actions/checkout@v4
-        with:
-          repository: Sithoy/etios-core
-          path: etios-core
-
-      - name: Check out Commerce specification
-        uses: actions/checkout@v4
-        with:
-          repository: Sithoy/etios-commerce
-          path: etios-commerce
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -42,8 +30,8 @@ jobs:
         working-directory: etios-contracts
         run: >-
           python scripts/sync-service-specs.py --check
-          --core ../etios-core/openapi/core.openapi.json
-          --commerce ../etios-commerce/openapi/commerce.openapi.json
+          --core spec/core.openapi.json
+          --commerce spec/commerce.openapi.json
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
