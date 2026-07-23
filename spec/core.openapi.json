@@ -644,6 +644,34 @@
         ]
       }
     },
+    "/api/auth/service-token": {
+      "post": {
+        "operationId": "apps_core_users_api_refresh_service_token",
+        "summary": "Refresh Service Token",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceTokenSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Exchange a valid Core session token for a short-lived service JWT.",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/auth/users": {
       "get": {
         "operationId": "apps_core_users_api_list_tenant_users",
@@ -3216,6 +3244,19 @@
           }
         },
         "title": "ReminderIn",
+        "type": "object"
+      },
+      "ServiceTokenSchema": {
+        "properties": {
+          "service_token": {
+            "title": "Service Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_token"
+        ],
+        "title": "ServiceTokenSchema",
         "type": "object"
       },
       "SubscriptionAssign": {

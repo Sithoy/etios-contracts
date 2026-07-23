@@ -37,6 +37,10 @@ export interface CoreMeResponse {
   preferences: Record<string, unknown>;
 }
 
+export interface CoreServiceTokenResponse {
+  service_token: string;
+}
+
 export interface CorePermission {
   id: string;
   codename: string;
@@ -95,6 +99,11 @@ export function createCoreClient(config: EtiosClientConfig) {
 
     me: (): Promise<EtiosResult<CoreMeResponse>> =>
       etiosFetch<CoreMeResponse>(config, "/api/auth/me"),
+
+    refreshServiceToken: (): Promise<EtiosResult<CoreServiceTokenResponse>> =>
+      etiosFetch<CoreServiceTokenResponse>(config, "/api/auth/service-token", {
+        method: "POST",
+      }),
 
     logout: (): Promise<EtiosResult<{ detail: string }>> =>
       etiosFetch(config, "/api/auth/logout", { method: "POST" }),

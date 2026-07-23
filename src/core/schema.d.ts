@@ -211,6 +211,26 @@ export interface paths {
         patch: operations["apps_core_users_api_update_tenant_role"];
         trace?: never;
     };
+    "/api/auth/service-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh Service Token
+         * @description Exchange a valid Core session token for a short-lived service JWT.
+         */
+        post: operations["apps_core_users_api_refresh_service_token"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/users": {
         parameters: {
             query?: never;
@@ -1323,6 +1343,11 @@ export interface components {
              */
             recipient: string;
         };
+        /** ServiceTokenSchema */
+        ServiceTokenSchema: {
+            /** Service Token */
+            service_token: string;
+        };
         /** SubscriptionAssign */
         SubscriptionAssign: {
             /**
@@ -2130,6 +2155,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TenantRoleSchema"];
+                };
+            };
+        };
+    };
+    apps_core_users_api_refresh_service_token: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceTokenSchema"];
                 };
             };
         };
