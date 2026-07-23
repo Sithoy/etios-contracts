@@ -1,7 +1,7 @@
 /**
  * ETIOS Commerce client (catalog, inventory, orders, payments, delivery).
  *
- * Types are generated from spec/commerce.openapi.json by `npm run generate:commerce`.
+ * Types are generated from Commerce's published OpenAPI document.
  * Hand-written convenience wrappers live here until generation runs.
  */
 

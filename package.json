@@ -1,0 +1,45 @@
+{
+  "name": "@etios/contracts",
+  "version": "0.2.0",
+  "description": "Versioned API contracts and typed clients for ETIOS services.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist",
+    "spec",
+    "conventions"
+  ],
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./commerce": {
+      "types": "./dist/commerce/index.d.ts",
+      "import": "./dist/commerce/index.js"
+    },
+    "./fetch": {
+      "types": "./dist/fetch.d.ts",
+      "import": "./dist/fetch.js"
+    },
+    "./spec/core": "./spec/core.openapi.json",
+    "./spec/commerce": "./spec/commerce.openapi.json",
+    "./spec/manifest": "./spec/manifest.json"
+  },
+  "scripts": {
+    "generate": "npm run generate:core && npm run generate:commerce",
+    "generate:core": "openapi-typescript spec/core.openapi.json -o src/core/schema.d.ts",
+    "generate:commerce": "openapi-typescript spec/commerce.openapi.json -o src/commerce/schema.d.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-generated-types.mjs",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,7 +1,7 @@
 /**
  * ETIOS Core platform client (identity, tenancy, billing, notifications).
  *
- * Types are generated from spec/core.openapi.json by `npm run generate:core`.
+ * Types are generated from Core's published OpenAPI document.
  * Hand-written convenience wrappers live here until generation runs.
  */
 

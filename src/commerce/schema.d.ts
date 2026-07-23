@@ -4,6 +4,134 @@
  */
 
 export interface paths {
+    "/api/assistant/analytics/failed-searches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Failed Searches */
+        get: operations["assistant_api_failed_searches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistant/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Chat
+         * @description Public SARA chat endpoint. One call processes a full turn:
+         *     entitlement + availability gates, conversation continue/create,
+         *     LLM tool loop, persistence, handoff handling.
+         */
+        post: operations["assistant_api_chat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistant/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Conversations */
+        get: operations["assistant_api_list_conversations"];
+        put?: never;
+        /** Create Or Continue Conversation */
+        post: operations["assistant_api_create_or_continue_conversation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistant/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Conversation */
+        get: operations["assistant_api_get_conversation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Conversation */
+        patch: operations["assistant_api_update_conversation"];
+        trace?: never;
+    };
+    "/api/assistant/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Messages */
+        get: operations["assistant_api_list_messages"];
+        put?: never;
+        /** Create Message */
+        post: operations["assistant_api_create_message"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistant/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Event */
+        post: operations["assistant_api_create_event"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistant/faqs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Faqs */
+        get: operations["assistant_api_list_faqs"];
+        /** Bulk Upsert Faqs */
+        put: operations["assistant_api_bulk_upsert_faqs"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/brands": {
         parameters: {
             query?: never;
@@ -12,10 +140,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Brands */
-        get: operations["apps_commerce_api_list_brands"];
+        get: operations["commerce_api_list_brands"];
         put?: never;
         /** Create Brand */
-        post: operations["apps_commerce_api_create_brand"];
+        post: operations["commerce_api_create_brand"];
         delete?: never;
         options?: never;
         head?: never;
@@ -31,10 +159,10 @@ export interface paths {
         };
         get?: never;
         /** Update Brand */
-        put: operations["apps_commerce_api_update_brand"];
+        put: operations["commerce_api_update_brand"];
         post?: never;
         /** Delete Brand */
-        delete: operations["apps_commerce_api_delete_brand"];
+        delete: operations["commerce_api_delete_brand"];
         options?: never;
         head?: never;
         patch?: never;
@@ -48,10 +176,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Categories */
-        get: operations["apps_commerce_api_list_categories"];
+        get: operations["commerce_api_list_categories"];
         put?: never;
         /** Create Category */
-        post: operations["apps_commerce_api_create_category"];
+        post: operations["commerce_api_create_category"];
         delete?: never;
         options?: never;
         head?: never;
@@ -67,10 +195,10 @@ export interface paths {
         };
         get?: never;
         /** Update Category By Id */
-        put: operations["apps_commerce_api_update_category_by_id"];
+        put: operations["commerce_api_update_category_by_id"];
         post?: never;
         /** Delete Category By Id */
-        delete: operations["apps_commerce_api_delete_category_by_id"];
+        delete: operations["commerce_api_delete_category_by_id"];
         options?: never;
         head?: never;
         patch?: never;
@@ -84,12 +212,12 @@ export interface paths {
             cookie?: never;
         };
         /** Get Category */
-        get: operations["apps_commerce_api_get_category"];
+        get: operations["commerce_api_get_category"];
         /** Update Category */
-        put: operations["apps_commerce_api_update_category"];
+        put: operations["commerce_api_update_category"];
         post?: never;
         /** Delete Category */
-        delete: operations["apps_commerce_api_delete_category"];
+        delete: operations["commerce_api_delete_category"];
         options?: never;
         head?: never;
         patch?: never;
@@ -103,7 +231,7 @@ export interface paths {
             cookie?: never;
         };
         /** List Customers */
-        get: operations["apps_commerce_api_list_customers"];
+        get: operations["commerce_api_list_customers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -120,7 +248,7 @@ export interface paths {
             cookie?: never;
         };
         /** Dashboard */
-        get: operations["apps_commerce_api_dashboard"];
+        get: operations["commerce_api_dashboard"];
         put?: never;
         post?: never;
         delete?: never;
@@ -137,10 +265,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Deliveries */
-        get: operations["apps_commerce_delivery_api_list_deliveries"];
+        get: operations["commerce_delivery_api_list_deliveries"];
         put?: never;
         /** Create Delivery Assignment */
-        post: operations["apps_commerce_delivery_api_create_delivery_assignment"];
+        post: operations["commerce_delivery_api_create_delivery_assignment"];
         delete?: never;
         options?: never;
         head?: never;
@@ -155,7 +283,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get Delivery Assignment */
-        get: operations["apps_commerce_delivery_api_get_delivery_assignment"];
+        get: operations["commerce_delivery_api_get_delivery_assignment"];
         put?: never;
         post?: never;
         delete?: never;
@@ -174,7 +302,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Update Delivery Location */
-        post: operations["apps_commerce_delivery_api_update_delivery_location"];
+        post: operations["commerce_delivery_api_update_delivery_location"];
         delete?: never;
         options?: never;
         head?: never;
@@ -195,7 +323,7 @@ export interface paths {
         options?: never;
         head?: never;
         /** Update Delivery Status */
-        patch: operations["apps_commerce_delivery_api_update_delivery_status"];
+        patch: operations["commerce_delivery_api_update_delivery_status"];
         trace?: never;
     };
     "/api/commerce/deliveries/drivers": {
@@ -206,10 +334,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Drivers */
-        get: operations["apps_commerce_delivery_api_list_drivers"];
+        get: operations["commerce_delivery_api_list_drivers"];
         put?: never;
         /** Create Driver */
-        post: operations["apps_commerce_delivery_api_create_driver"];
+        post: operations["commerce_delivery_api_create_driver"];
         delete?: never;
         options?: never;
         head?: never;
@@ -224,10 +352,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Vehicles */
-        get: operations["apps_commerce_delivery_api_list_vehicles"];
+        get: operations["commerce_delivery_api_list_vehicles"];
         put?: never;
         /** Create Vehicle */
-        post: operations["apps_commerce_delivery_api_create_vehicle"];
+        post: operations["commerce_delivery_api_create_vehicle"];
         delete?: never;
         options?: never;
         head?: never;
@@ -242,10 +370,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Delivery Zones */
-        get: operations["apps_commerce_api_list_delivery_zones"];
+        get: operations["commerce_api_list_delivery_zones"];
         put?: never;
         /** Create Delivery Zone */
-        post: operations["apps_commerce_api_create_delivery_zone"];
+        post: operations["commerce_api_create_delivery_zone"];
         delete?: never;
         options?: never;
         head?: never;
@@ -261,10 +389,10 @@ export interface paths {
         };
         get?: never;
         /** Update Delivery Zone */
-        put: operations["apps_commerce_api_update_delivery_zone"];
+        put: operations["commerce_api_update_delivery_zone"];
         post?: never;
         /** Delete Delivery Zone */
-        delete: operations["apps_commerce_api_delete_delivery_zone"];
+        delete: operations["commerce_api_delete_delivery_zone"];
         options?: never;
         head?: never;
         patch?: never;
@@ -278,7 +406,7 @@ export interface paths {
             cookie?: never;
         };
         /** Driver Dashboard */
-        get: operations["apps_commerce_api_driver_dashboard"];
+        get: operations["commerce_api_driver_dashboard"];
         put?: never;
         post?: never;
         delete?: never;
@@ -295,7 +423,7 @@ export interface paths {
             cookie?: never;
         };
         /** List Drivers For Orders */
-        get: operations["apps_commerce_api_list_drivers_for_orders"];
+        get: operations["commerce_api_list_drivers_for_orders"];
         put?: never;
         post?: never;
         delete?: never;
@@ -312,12 +440,12 @@ export interface paths {
             cookie?: never;
         };
         /** List Favorites */
-        get: operations["apps_commerce_api_list_favorites"];
+        get: operations["commerce_api_list_favorites"];
         put?: never;
         /** Add Favorite */
-        post: operations["apps_commerce_api_add_favorite"];
+        post: operations["commerce_api_add_favorite"];
         /** Remove Favorite */
-        delete: operations["apps_commerce_api_remove_favorite"];
+        delete: operations["commerce_api_remove_favorite"];
         options?: never;
         head?: never;
         patch?: never;
@@ -333,7 +461,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Adjust Inventory */
-        post: operations["apps_commerce_api_adjust_inventory"];
+        post: operations["commerce_api_adjust_inventory"];
         delete?: never;
         options?: never;
         head?: never;
@@ -348,10 +476,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Manufacturers */
-        get: operations["apps_commerce_api_list_manufacturers"];
+        get: operations["commerce_api_list_manufacturers"];
         put?: never;
         /** Create Manufacturer */
-        post: operations["apps_commerce_api_create_manufacturer"];
+        post: operations["commerce_api_create_manufacturer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -367,10 +495,10 @@ export interface paths {
         };
         get?: never;
         /** Update Manufacturer */
-        put: operations["apps_commerce_api_update_manufacturer"];
+        put: operations["commerce_api_update_manufacturer"];
         post?: never;
         /** Delete Manufacturer */
-        delete: operations["apps_commerce_api_delete_manufacturer"];
+        delete: operations["commerce_api_delete_manufacturer"];
         options?: never;
         head?: never;
         patch?: never;
@@ -388,7 +516,7 @@ export interface paths {
          * @description Return slugs of platform modules enabled for the current tenant.
          *     Used by the storefront/admin to decide which UI sections to render.
          */
-        get: operations["apps_commerce_api_list_enabled_modules"];
+        get: operations["commerce_api_list_enabled_modules"];
         put?: never;
         post?: never;
         delete?: never;
@@ -405,7 +533,7 @@ export interface paths {
             cookie?: never;
         };
         /** Check Mpesa Status */
-        get: operations["apps_commerce_api_check_mpesa_status"];
+        get: operations["commerce_api_check_mpesa_status"];
         put?: never;
         post?: never;
         delete?: never;
@@ -422,10 +550,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Orders */
-        get: operations["apps_commerce_api_list_orders"];
+        get: operations["commerce_api_list_orders"];
         put?: never;
         /** Create Order */
-        post: operations["apps_commerce_api_create_order"];
+        post: operations["commerce_api_create_order"];
         delete?: never;
         options?: never;
         head?: never;
@@ -446,7 +574,7 @@ export interface paths {
         options?: never;
         head?: never;
         /** Update Order */
-        patch: operations["apps_commerce_api_update_order"];
+        patch: operations["commerce_api_update_order"];
         trace?: never;
     };
     "/api/commerce/orders/my": {
@@ -457,7 +585,7 @@ export interface paths {
             cookie?: never;
         };
         /** List My Orders */
-        get: operations["apps_commerce_api_list_my_orders"];
+        get: operations["commerce_api_list_my_orders"];
         put?: never;
         post?: never;
         delete?: never;
@@ -474,7 +602,7 @@ export interface paths {
             cookie?: never;
         };
         /** Track Order */
-        get: operations["apps_commerce_api_track_order"];
+        get: operations["commerce_api_track_order"];
         put?: never;
         post?: never;
         delete?: never;
@@ -491,7 +619,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get Order */
-        get: operations["apps_commerce_api_get_order"];
+        get: operations["commerce_api_get_order"];
         put?: never;
         post?: never;
         delete?: never;
@@ -508,7 +636,7 @@ export interface paths {
             cookie?: never;
         };
         /** List Order Audit Logs */
-        get: operations["apps_commerce_api_list_order_audit_logs"];
+        get: operations["commerce_api_list_order_audit_logs"];
         put?: never;
         post?: never;
         delete?: never;
@@ -527,7 +655,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Initiate Mpesa Payment */
-        post: operations["apps_commerce_api_initiate_mpesa_payment"];
+        post: operations["commerce_api_initiate_mpesa_payment"];
         delete?: never;
         options?: never;
         head?: never;
@@ -542,7 +670,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get Order Whatsapp Link */
-        get: operations["apps_commerce_api_get_order_whatsapp_link"];
+        get: operations["commerce_api_get_order_whatsapp_link"];
         put?: never;
         post?: never;
         delete?: never;
@@ -561,7 +689,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Confirm Payment */
-        post: operations["apps_commerce_api_confirm_payment"];
+        post: operations["commerce_api_confirm_payment"];
         delete?: never;
         options?: never;
         head?: never;
@@ -576,7 +704,7 @@ export interface paths {
             cookie?: never;
         };
         /** Product Filter Counts */
-        get: operations["apps_commerce_api_product_filter_counts"];
+        get: operations["commerce_api_product_filter_counts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -593,10 +721,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Products */
-        get: operations["apps_commerce_api_list_products"];
+        get: operations["commerce_api_list_products"];
         put?: never;
         /** Create Product */
-        post: operations["apps_commerce_api_create_product"];
+        post: operations["commerce_api_create_product"];
         delete?: never;
         options?: never;
         head?: never;
@@ -611,7 +739,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get Product */
-        get: operations["apps_commerce_api_get_product"];
+        get: operations["commerce_api_get_product"];
         put?: never;
         post?: never;
         delete?: never;
@@ -628,12 +756,12 @@ export interface paths {
             cookie?: never;
         };
         /** Get Product By Id */
-        get: operations["apps_commerce_api_get_product_by_id"];
+        get: operations["commerce_api_get_product_by_id"];
         /** Update Product */
-        put: operations["apps_commerce_api_update_product"];
+        put: operations["commerce_api_update_product"];
         post?: never;
         /** Delete Product */
-        delete: operations["apps_commerce_api_delete_product"];
+        delete: operations["commerce_api_delete_product"];
         options?: never;
         head?: never;
         patch?: never;
@@ -649,7 +777,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Create Variant */
-        post: operations["apps_commerce_api_create_variant"];
+        post: operations["commerce_api_create_variant"];
         delete?: never;
         options?: never;
         head?: never;
@@ -665,10 +793,10 @@ export interface paths {
         };
         get?: never;
         /** Update Variant */
-        put: operations["apps_commerce_api_update_variant"];
+        put: operations["commerce_api_update_variant"];
         post?: never;
         /** Delete Variant */
-        delete: operations["apps_commerce_api_delete_variant"];
+        delete: operations["commerce_api_delete_variant"];
         options?: never;
         head?: never;
         patch?: never;
@@ -682,7 +810,7 @@ export interface paths {
             cookie?: never;
         };
         /** Reports */
-        get: operations["apps_commerce_api_reports"];
+        get: operations["commerce_api_reports"];
         put?: never;
         post?: never;
         delete?: never;
@@ -699,9 +827,9 @@ export interface paths {
             cookie?: never;
         };
         /** List Settings */
-        get: operations["apps_commerce_api_list_settings"];
+        get: operations["commerce_api_list_settings"];
         /** Update Settings */
-        put: operations["apps_commerce_api_update_settings"];
+        put: operations["commerce_api_update_settings"];
         post?: never;
         delete?: never;
         options?: never;
@@ -717,9 +845,9 @@ export interface paths {
             cookie?: never;
         };
         /** Get Storefront */
-        get: operations["apps_commerce_api_get_storefront"];
+        get: operations["commerce_api_get_storefront"];
         /** Update Storefront */
-        put: operations["apps_commerce_api_update_storefront"];
+        put: operations["commerce_api_update_storefront"];
         post?: never;
         delete?: never;
         options?: never;
@@ -735,10 +863,10 @@ export interface paths {
             cookie?: never;
         };
         /** List Subcategories */
-        get: operations["apps_commerce_api_list_subcategories"];
+        get: operations["commerce_api_list_subcategories"];
         put?: never;
         /** Create Subcategory */
-        post: operations["apps_commerce_api_create_subcategory"];
+        post: operations["commerce_api_create_subcategory"];
         delete?: never;
         options?: never;
         head?: never;
@@ -754,10 +882,10 @@ export interface paths {
         };
         get?: never;
         /** Update Subcategory */
-        put: operations["apps_commerce_api_update_subcategory"];
+        put: operations["commerce_api_update_subcategory"];
         post?: never;
         /** Delete Subcategory */
-        delete: operations["apps_commerce_api_delete_subcategory"];
+        delete: operations["commerce_api_delete_subcategory"];
         options?: never;
         head?: never;
         patch?: never;
@@ -773,7 +901,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Upload File */
-        post: operations["apps_commerce_api_upload_file"];
+        post: operations["commerce_api_upload_file"];
         delete?: never;
         options?: never;
         head?: never;
@@ -790,7 +918,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Batch Variants */
-        post: operations["apps_commerce_api_batch_variants"];
+        post: operations["commerce_api_batch_variants"];
         delete?: never;
         options?: never;
         head?: never;
@@ -805,7 +933,58 @@ export interface paths {
             cookie?: never;
         };
         /** Get Variant By Id */
-        get: operations["apps_commerce_api_get_variant_by_id"];
+        get: operations["commerce_api_get_variant_by_id"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health */
+        get: operations["etios_commerce_urls_health"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/health/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health Live */
+        get: operations["etios_commerce_urls_health_live"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/health/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health Ready */
+        get: operations["etios_commerce_urls_health_ready"];
         put?: never;
         post?: never;
         delete?: never;
@@ -824,7 +1003,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Mpesa Callback */
-        post: operations["apps_commerce_api_mpesa_callback"];
+        post: operations["commerce_api_mpesa_callback"];
         delete?: never;
         options?: never;
         head?: never;
@@ -835,8 +1014,380 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** BrandCreateSchema */
-        BrandCreateSchema: {
+        /** ChatOutSchema */
+        ChatOutSchema: {
+            /** Conversationid */
+            conversationId: string;
+            /** Sessionid */
+            sessionId: string;
+            /** Sessiontoken */
+            sessionToken?: string | null;
+            /** Message */
+            message: string;
+            /** Cards */
+            cards?: {
+                [key: string]: unknown;
+            }[] | null;
+            /** Quickactions */
+            quickActions?: {
+                [key: string]: unknown;
+            }[] | null;
+            /**
+             * Handoff
+             * @default false
+             */
+            handoff: boolean;
+            fallback?: components["schemas"]["SaraFallbackSchema"] | null;
+        };
+        /** SaraFallbackSchema */
+        SaraFallbackSchema: {
+            /** Whatsapp */
+            whatsapp: string;
+            /** Phone */
+            phone: string;
+            /** Message */
+            message: string;
+        };
+        /** CartItemSchema */
+        CartItemSchema: {
+            /** Variantid */
+            variantId: string;
+            /** Quantity */
+            quantity: number;
+        };
+        /** ChatInSchema */
+        ChatInSchema: {
+            /** Message */
+            message: string;
+            /** Session Id */
+            session_id?: string | null;
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Session Token */
+            session_token?: string | null;
+            /** Customer Id */
+            customer_id?: string | null;
+            /** Cart Items */
+            cart_items?: components["schemas"]["CartItemSchema"][] | null;
+        };
+        /** AssistantConversationListSchema */
+        AssistantConversationListSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Session Id */
+            session_id: string;
+            /** Customer Id */
+            customer_id: string;
+            /** Status */
+            status: string;
+            /** Language */
+            language: string;
+            /** Assigned Staff Id */
+            assigned_staff_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Last Message Preview */
+            last_message_preview?: string | null;
+            /** Message Count */
+            message_count: number;
+        };
+        /** AssistantConversationSchema */
+        AssistantConversationSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Session Id */
+            session_id: string;
+            /** Customer Id */
+            customer_id: string;
+            /** Status */
+            status: string;
+            /** Language */
+            language: string;
+            /** Assigned Staff Id */
+            assigned_staff_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Messages */
+            messages: components["schemas"]["AssistantMessageSchema"][];
+            /** Events */
+            events: components["schemas"]["AssistantEventSchema"][];
+            /** Session Token */
+            session_token?: string | null;
+        };
+        /** AssistantEventSchema */
+        AssistantEventSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Event Type */
+            event_type: string;
+            /** Metadata */
+            metadata?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AssistantMessageSchema */
+        AssistantMessageSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Role */
+            role: string;
+            /** Content */
+            content: string;
+            /** Tool Name */
+            tool_name: string;
+            /** Tool Payload */
+            tool_payload?: unknown | null;
+            /** Tool Result */
+            tool_result?: unknown | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AssistantConversationCreateSchema */
+        AssistantConversationCreateSchema: {
+            /** Session Id */
+            session_id: string;
+            /** Customer Id */
+            customer_id?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Conversation Id */
+            conversation_id?: string | null;
+        };
+        /** AssistantConversationUpdateSchema */
+        AssistantConversationUpdateSchema: {
+            /** Status */
+            status?: string | null;
+            /** Assigned Staff Id */
+            assigned_staff_id?: string | null;
+        };
+        /** AssistantMessageCreateSchema */
+        AssistantMessageCreateSchema: {
+            /** Content */
+            content: string;
+            /**
+             * Role
+             * @default user
+             */
+            role: string | null;
+            /** Tool Name */
+            tool_name?: string | null;
+            /** Tool Payload */
+            tool_payload?: unknown | null;
+            /** Tool Result */
+            tool_result?: unknown | null;
+        };
+        /** AssistantEventCreateSchema */
+        AssistantEventCreateSchema: {
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Event Type */
+            event_type: string;
+            /** Metadata */
+            metadata?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** AssistantFAQSchema */
+        AssistantFAQSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Topic */
+            topic: string;
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Order */
+            order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** AssistantFAQCreateSchema */
+        AssistantFAQCreateSchema: {
+            /** Topic */
+            topic: string;
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /**
+             * Order
+             * @default 0
+             */
+            order: number;
+        };
+        /** CategoryListSchema */
+        CategoryListSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Description */
+            description: string;
+        };
+        /** CategoryDetailSchema */
+        CategoryDetailSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Description */
+            description: string;
+            /** Display Order */
+            display_order: number;
+        };
+        /** CategoryCreateSchema */
+        CategoryCreateSchema: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Description */
+            description?: string | null;
+            /**
+             * Display Order
+             * @default 0
+             */
+            display_order: number;
+        };
+        /** CategoryUpdateSchema */
+        CategoryUpdateSchema: {
+            /** Name */
+            name?: string | null;
+            /** Slug */
+            slug?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Display Order */
+            display_order?: number | null;
+        };
+        /** ManufacturerListSchema */
+        ManufacturerListSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Logo */
+            logo: string;
+            /** Country */
+            country: string;
+            /** Description */
+            description: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Product Count */
+            product_count: number;
+        };
+        /** ManufacturerSchema */
+        ManufacturerSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Logo */
+            logo: string;
+            /** Country */
+            country: string;
+            /** Description */
+            description: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ManufacturerCreateSchema */
+        ManufacturerCreateSchema: {
             /** Name */
             name: string;
             /** Logo */
@@ -845,13 +1396,24 @@ export interface components {
             country?: string | null;
             /** Description */
             description?: string | null;
-            /** Manufacturer Id */
-            manufacturer_id?: string | null;
             /**
              * Is Active
              * @default true
              */
             is_active: boolean;
+        };
+        /** ManufacturerUpdateSchema */
+        ManufacturerUpdateSchema: {
+            /** Name */
+            name?: string | null;
+            /** Logo */
+            logo?: string | null;
+            /** Country */
+            country?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
         };
         /** BrandListSchema */
         BrandListSchema: {
@@ -909,6 +1471,24 @@ export interface components {
              */
             updated_at: string;
         };
+        /** BrandCreateSchema */
+        BrandCreateSchema: {
+            /** Name */
+            name: string;
+            /** Logo */
+            logo?: string | null;
+            /** Country */
+            country?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Manufacturer Id */
+            manufacturer_id?: string | null;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+        };
         /** BrandUpdateSchema */
         BrandUpdateSchema: {
             /** Name */
@@ -924,22 +1504,8 @@ export interface components {
             /** Is Active */
             is_active?: boolean | null;
         };
-        /** CategoryCreateSchema */
-        CategoryCreateSchema: {
-            /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description?: string | null;
-            /**
-             * Display Order
-             * @default 0
-             */
-            display_order: number;
-        };
-        /** CategoryDetailSchema */
-        CategoryDetailSchema: {
+        /** SubcategoryListSchema */
+        SubcategoryListSchema: {
             /**
              * Id
              * Format: uuid
@@ -951,367 +1517,24 @@ export interface components {
             slug: string;
             /** Description */
             description: string;
+            /** Image */
+            image: string;
             /** Display Order */
             display_order: number;
-        };
-        /** CategoryListSchema */
-        CategoryListSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description: string;
-        };
-        /** CategoryUpdateSchema */
-        CategoryUpdateSchema: {
-            /** Name */
-            name?: string | null;
-            /** Slug */
-            slug?: string | null;
-            /** Description */
-            description?: string | null;
-            /** Display Order */
-            display_order?: number | null;
-        };
-        /** CustomerListSchema */
-        CustomerListSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Email */
-            email: string;
-            /** Phone */
-            phone: string;
-            /** User Id */
-            user_id: string | null;
-            /** Customer Type */
-            customer_type: string;
-            /** Loyalty Points */
-            loyalty_points: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Order Count */
-            order_count: number;
-        };
-        /** DailySalesSchema */
-        DailySalesSchema: {
-            /** Date */
-            date: string;
-            /** Sales */
-            sales: number;
-            /** Orders */
-            orders: number;
-        };
-        /** DashboardOutSchema */
-        DashboardOutSchema: {
-            /** Today Orders */
-            today_orders: number;
-            /** Pending Orders */
-            pending_orders: number;
-            /** Confirmed Orders */
-            confirmed_orders: number;
-            /** Ready Orders */
-            ready_orders: number;
-            /** Out For Delivery */
-            out_for_delivery: number;
-            /** Delivered Today */
-            delivered_today: number;
-            /** Pending Delivery */
-            pending_delivery: number;
-            /** Ready For Pickup */
-            ready_for_pickup: number;
-            /** Total Deliveries */
-            total_deliveries: number;
-            /** Total Pickup */
-            total_pickup: number;
-            /** Pending Payments */
-            pending_payments: number;
-            /** Paid Today */
-            paid_today: number;
-            /** Today Sales */
-            today_sales: number;
-            /** Monthly Sales */
-            monthly_sales: number;
-            /** Total Customers */
-            total_customers: number;
-            /** New Customers */
-            new_customers: number;
-            /** Base Products */
-            base_products: number;
-            /** Variants */
-            variants: number;
-            /** Categories */
-            categories: number;
-            /** Low Stock */
-            low_stock: number;
-            /** Out Of Stock */
-            out_of_stock: number;
-            /** Movements Today */
-            movements_today: number;
-            /** Recent Orders */
-            recent_orders: components["schemas"]["OrderOutSchema"][];
-            /** Low Stock Items */
-            low_stock_items: components["schemas"]["LowStockItemSchema"][];
-            /** Recent Inventory */
-            recent_inventory: components["schemas"]["RecentInventorySchema"][];
-        };
-        /** DeliveryAssignmentCreateSchema */
-        DeliveryAssignmentCreateSchema: {
-            /**
-             * Order Id
-             * Format: uuid
-             */
-            order_id: string;
-            /** Driver Id */
-            driver_id?: string | null;
-            /** Vehicle Id */
-            vehicle_id?: string | null;
-            /** Scheduled At */
-            scheduled_at?: string | null;
-            /** Notes */
-            notes?: string | null;
-        };
-        /** DeliveryAssignmentSchema */
-        DeliveryAssignmentSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Order Id
-             * Format: uuid
-             */
-            order_id: string;
-            /** Order Number */
-            order_number: string;
-            /** Driver Id */
-            driver_id: string | null;
-            /** Driver Name */
-            driver_name: string | null;
-            /** Vehicle Id */
-            vehicle_id: string | null;
-            /** Vehicle Plate */
-            vehicle_plate: string | null;
-            /** Status */
-            status: string;
-            /** Scheduled At */
-            scheduled_at: string | null;
-            /** Started At */
-            started_at: string | null;
-            /** Completed At */
-            completed_at: string | null;
-            /** Current Location */
-            current_location: {
-                [key: string]: unknown;
-            };
-            /** Notes */
-            notes: string;
-            /** Created At */
-            created_at: string;
-        };
-        /** DeliveryLocationUpdateSchema */
-        DeliveryLocationUpdateSchema: {
-            /** Lat */
-            lat: number;
-            /** Lng */
-            lng: number;
-        };
-        /** DeliveryStatusUpdateSchema */
-        DeliveryStatusUpdateSchema: {
-            /** Status */
-            status: string;
-        };
-        /** DeliveryZoneCreateSchema */
-        DeliveryZoneCreateSchema: {
-            /** Name */
-            name: string;
-            /** Fee */
-            fee: number | string;
-            /** Cities */
-            cities?: string | null;
-            /**
-             * Is Active
-             * @default true
-             */
-            is_active: boolean;
-        };
-        /** DeliveryZoneSchema */
-        DeliveryZoneSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Fee */
-            fee: string;
-            /** Cities */
-            cities: string;
             /** Is Active */
             is_active: boolean;
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-        };
-        /** DeliveryZoneUpdateSchema */
-        DeliveryZoneUpdateSchema: {
-            /** Name */
-            name?: string | null;
-            /** Fee */
-            fee?: number | string | null;
-            /** Cities */
-            cities?: string | null;
-            /** Is Active */
-            is_active?: boolean | null;
-        };
-        /** DriverCreateSchema */
-        DriverCreateSchema: {
-            /**
-             * User Id
+             * Category Id
              * Format: uuid
              */
-            user_id: string;
-            /** Phone */
-            phone?: string | null;
-            /** License Number */
-            license_number?: string | null;
-            /** Vehicle Id */
-            vehicle_id?: string | null;
-        };
-        /** DriverDashboardOutSchema */
-        DriverDashboardOutSchema: {
-            /** Delivered Today */
-            delivered_today: number;
-            /** Pending Delivery */
-            pending_delivery: number;
-            /** Out For Delivery */
-            out_for_delivery: number;
-            /** Ready For Pickup */
-            ready_for_pickup: number;
-            /** Active Orders */
-            active_orders: components["schemas"]["OrderOutSchema"][];
-            /** Recent Deliveries */
-            recent_deliveries: components["schemas"]["OrderOutSchema"][];
-        };
-        /** DriverListSchema */
-        DriverListSchema: {
-            /** Id */
-            id: string;
-            /** Name */
-            name?: string | null;
-            /** Email */
-            email: string;
-            /** Phone */
-            phone?: string | null;
-        };
-        /** DriverSchema */
-        DriverSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * User Id
-             * Format: uuid
-             */
-            user_id: string;
-            /** User Email */
-            user_email: string;
-            /** Phone */
-            phone: string;
-            /** License Number */
-            license_number: string;
-            /** Vehicle Id */
-            vehicle_id: string | null;
-            /** Is Active */
-            is_active: boolean;
-        };
-        /** FavoriteCreateSchema */
-        FavoriteCreateSchema: {
-            /**
-             * Product Id
-             * Format: uuid
-             */
-            product_id: string;
-        };
-        /** LowStockItemSchema */
-        LowStockItemSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Stock */
-            stock: number;
-            /** Reserved Stock */
-            reserved_stock: number;
-            /** Available Stock */
-            available_stock: number;
-            /** Min Stock */
-            min_stock: number;
-            /** Base Product */
-            base_product: {
-                [key: string]: unknown;
-            };
-        };
-        /** ManufacturerCreateSchema */
-        ManufacturerCreateSchema: {
-            /** Name */
-            name: string;
-            /** Logo */
-            logo?: string | null;
-            /** Country */
-            country?: string | null;
-            /** Description */
-            description?: string | null;
-            /**
-             * Is Active
-             * @default true
-             */
-            is_active: boolean;
-        };
-        /** ManufacturerListSchema */
-        ManufacturerListSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Logo */
-            logo: string;
-            /** Country */
-            country: string;
-            /** Description */
-            description: string;
-            /** Is Active */
-            is_active: boolean;
+            category_id: string;
+            /** Category Name */
+            category_name: string;
             /** Product Count */
             product_count: number;
         };
-        /** ManufacturerSchema */
-        ManufacturerSchema: {
+        /** SubcategorySchema */
+        SubcategorySchema: {
             /**
              * Id
              * Format: uuid
@@ -1319,14 +1542,23 @@ export interface components {
             id: string;
             /** Name */
             name: string;
-            /** Logo */
-            logo: string;
-            /** Country */
-            country: string;
+            /** Slug */
+            slug: string;
             /** Description */
             description: string;
+            /** Image */
+            image: string;
+            /** Display Order */
+            display_order: number;
             /** Is Active */
             is_active: boolean;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
             /**
              * Created At
              * Format: date-time
@@ -1338,143 +1570,413 @@ export interface components {
              */
             updated_at: string;
         };
-        /** ManufacturerUpdateSchema */
-        ManufacturerUpdateSchema: {
+        /** SubcategoryCreateSchema */
+        SubcategoryCreateSchema: {
             /** Name */
-            name?: string | null;
-            /** Logo */
-            logo?: string | null;
-            /** Country */
-            country?: string | null;
+            name: string;
+            /** Slug */
+            slug: string;
             /** Description */
             description?: string | null;
+            /** Image */
+            image?: string | null;
+            /**
+             * Display Order
+             * @default 0
+             */
+            display_order: number;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+        };
+        /** SubcategoryUpdateSchema */
+        SubcategoryUpdateSchema: {
+            /** Name */
+            name?: string | null;
+            /** Slug */
+            slug?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Image */
+            image?: string | null;
+            /** Display Order */
+            display_order?: number | null;
+            /** Category Id */
+            category_id?: string | null;
             /** Is Active */
             is_active?: boolean | null;
         };
-        /** MpesaCallbackSchema */
-        MpesaCallbackSchema: {
-            /** Transaction Reference */
-            transaction_reference: string;
-            /** Third Party Reference */
-            third_party_reference: string;
-            /** Status */
-            status: string;
-            /** Response Code */
-            response_code?: string | null;
-            /** Response Description */
-            response_description?: string | null;
-            /** Conversation Id */
-            conversation_id?: string | null;
-            /** Amount */
-            amount?: number | string | null;
-            /** Msisdn */
-            msisdn?: string | null;
-        };
-        /** MpesaInitiateSchema */
-        MpesaInitiateSchema: {
-            /** Msisdn */
-            msisdn: string;
-            /** Amount */
-            amount?: number | string | null;
-        };
-        /** MpesaTransactionOutSchema */
-        MpesaTransactionOutSchema: {
+        /** ProductDetailSchema */
+        ProductDetailSchema: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Transaction Reference */
-            transaction_reference: string;
-            /** Third Party Reference */
-            third_party_reference: string;
-            /** Msisdn */
-            msisdn: string;
-            /** Status */
-            status: string;
-            /** Response Code */
-            response_code: string;
-            /** Response Description */
-            response_description: string;
-            /** Created At */
-            created_at: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Description */
+            description: string;
+            /** Type */
+            type: string;
+            /** Image */
+            image: string;
+            /** Supplier */
+            supplier: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Category Id */
+            category_id: string | null;
+            /** Category Name */
+            category_name: string | null;
+            /** Category Slug */
+            category_slug: string | null;
+            /** Brand Id */
+            brand_id: string | null;
+            /** Brand Name */
+            brand_name: string | null;
+            /** Subcategory Id */
+            subcategory_id: string | null;
+            /** Subcategory Name */
+            subcategory_name: string | null;
+            /** Subcategory Slug */
+            subcategory_slug: string | null;
+            /** Variants */
+            variants: components["schemas"]["ProductVariantSchema"][];
         };
-        /** OrderAuditLogSchema */
-        OrderAuditLogSchema: {
+        /** ProductVariantSchema */
+        ProductVariantSchema: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /** Name */
+            name: string;
+            /** Sku */
+            sku: string;
+            /** Barcode */
+            barcode: string;
+            /** Unit */
+            unit: string;
+            /** Size */
+            size: string;
+            /** Price */
+            price: string;
+            /** Compare Price */
+            compare_price: string | null;
+            /** Stock */
+            stock: number;
+            /** Reserved Stock */
+            reserved_stock: number;
+            /** Available Stock */
+            available_stock: number;
+            /** Min Stock */
+            min_stock: number;
+            /** Weight */
+            weight: string | null;
+            /** Images */
+            images: string[];
+            /** Is Active */
+            is_active: boolean;
+            /** Is Featured */
+            is_featured: boolean;
+        };
+        /** ProductCreateSchema */
+        ProductCreateSchema: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Description */
+            description?: string | null;
             /**
-             * Order Id
+             * Type
+             * @default food
+             */
+            type: string;
+            /** Image */
+            image?: string | null;
+            /** Supplier */
+            supplier?: string | null;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /** Category Id */
+            category_id?: string | null;
+            /** Brand Id */
+            brand_id?: string | null;
+            /** Subcategory Id */
+            subcategory_id?: string | null;
+            /**
+             * Variants
+             * @default []
+             */
+            variants: components["schemas"]["ProductVariantCreateSchema"][];
+        };
+        /** ProductVariantCreateSchema */
+        ProductVariantCreateSchema: {
+            /** Name */
+            name: string;
+            /** Sku */
+            sku: string;
+            /** Barcode */
+            barcode?: string | null;
+            /**
+             * Unit
+             * @default unit
+             */
+            unit: string | null;
+            /** Size */
+            size?: string | null;
+            /** Price */
+            price: number | string;
+            /** Compare Price */
+            compare_price?: number | string | null;
+            /**
+             * Stock
+             * @default 0
+             */
+            stock: number;
+            /**
+             * Min Stock
+             * @default 5
+             */
+            min_stock: number;
+            /** Weight */
+            weight?: number | string | null;
+            /**
+             * Images
+             * @default []
+             */
+            images: string[];
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /**
+             * Is Featured
+             * @default false
+             */
+            is_featured: boolean;
+        };
+        /** ProductListSchema */
+        ProductListSchema: {
+            /**
+             * Id
              * Format: uuid
              */
-            order_id: string;
-            /** User Id */
-            user_id?: string | null;
-            /** User Name */
-            user_name?: string | null;
-            /** Action */
-            action: string;
-            /** Old Value */
-            old_value: {
-                [key: string]: unknown;
-            };
-            /** New Value */
-            new_value: {
-                [key: string]: unknown;
-            };
-            /** Note */
-            note: string;
-            /** Created At */
-            created_at: string;
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Description */
+            description: string;
+            /** Type */
+            type: string;
+            /** Image */
+            image: string;
+            /** Supplier */
+            supplier: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Category Id */
+            category_id: string | null;
+            /** Category Name */
+            category_name: string | null;
+            /** Category Slug */
+            category_slug: string | null;
+            /** Brand Id */
+            brand_id: string | null;
+            /** Brand Name */
+            brand_name: string | null;
+            /** Subcategory Id */
+            subcategory_id: string | null;
+            /** Subcategory Name */
+            subcategory_name: string | null;
+            /** Subcategory Slug */
+            subcategory_slug: string | null;
+            /** Starting Price */
+            starting_price: string | null;
+            /** Variants */
+            variants: components["schemas"]["ProductVariantSchema"][];
         };
-        /** OrderCreateSchema */
-        OrderCreateSchema: {
-            /** Customer Name */
-            customer_name: string;
-            /** Customer Email */
-            customer_email?: string | null;
-            /** Customer Phone */
-            customer_phone?: string | null;
-            /** Customer Type */
-            customer_type?: string | null;
-            /**
-             * Delivery Type
-             * @default pickup
-             */
-            delivery_type: string;
-            /** Delivery Address */
-            delivery_address?: string | null;
-            /** Delivery Zone */
-            delivery_zone?: string | null;
-            /**
-             * Delivery Fee
-             * @default 0.00
-             */
-            delivery_fee: number | string | null;
-            /** Notes */
-            notes?: string | null;
-            /**
-             * Payment Method
-             * @default cash
-             */
-            payment_method: string | null;
-            /** User Id */
-            user_id?: string | null;
-            /** Items */
-            items: components["schemas"]["OrderItemCreateSchema"][];
+        /** ProductUpdateSchema */
+        ProductUpdateSchema: {
+            /** Name */
+            name?: string | null;
+            /** Slug */
+            slug?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Type */
+            type?: string | null;
+            /** Image */
+            image?: string | null;
+            /** Supplier */
+            supplier?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Brand Id */
+            brand_id?: string | null;
+            /** Subcategory Id */
+            subcategory_id?: string | null;
+            /** Variants */
+            variants?: components["schemas"]["ProductVariantUpsertSchema"][] | null;
         };
-        /** OrderItemCreateSchema */
-        OrderItemCreateSchema: {
+        /** ProductVariantUpsertSchema */
+        ProductVariantUpsertSchema: {
+            /** Id */
+            id?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Sku */
+            sku?: string | null;
+            /** Barcode */
+            barcode?: string | null;
             /**
-             * Variant Id
+             * Unit
+             * @default unit
+             */
+            unit: string | null;
+            /** Size */
+            size?: string | null;
+            /** Price */
+            price?: number | string | null;
+            /** Compare Price */
+            compare_price?: number | string | null;
+            /** Stock */
+            stock?: number | null;
+            /**
+             * Min Stock
+             * @default 5
+             */
+            min_stock: number | null;
+            /** Weight */
+            weight?: number | string | null;
+            /**
+             * Images
+             * @default []
+             */
+            images: string[];
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean | null;
+            /**
+             * Is Featured
+             * @default false
+             */
+            is_featured: boolean | null;
+        };
+        /** ProductVariantUpdateSchema */
+        ProductVariantUpdateSchema: {
+            /** Name */
+            name?: string | null;
+            /** Sku */
+            sku?: string | null;
+            /** Barcode */
+            barcode?: string | null;
+            /** Unit */
+            unit?: string | null;
+            /** Size */
+            size?: string | null;
+            /** Price */
+            price?: number | string | null;
+            /** Compare Price */
+            compare_price?: number | string | null;
+            /** Stock */
+            stock?: number | null;
+            /** Min Stock */
+            min_stock?: number | null;
+            /** Weight */
+            weight?: number | string | null;
+            /** Images */
+            images?: string[] | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Is Featured */
+            is_featured?: boolean | null;
+        };
+        /** VariantWithProductSchema */
+        VariantWithProductSchema: {
+            /**
+             * Id
              * Format: uuid
              */
-            variant_id: string;
-            /** Quantity */
-            quantity: number;
+            id: string;
+            /** Name */
+            name: string;
+            /** Sku */
+            sku: string;
+            /** Barcode */
+            barcode: string;
+            /** Unit */
+            unit: string;
+            /** Size */
+            size: string;
+            /** Price */
+            price: string;
+            /** Compare Price */
+            compare_price: string | null;
+            /** Stock */
+            stock: number;
+            /** Reserved Stock */
+            reserved_stock: number;
+            /** Available Stock */
+            available_stock: number;
+            /** Min Stock */
+            min_stock: number;
+            /** Weight */
+            weight: string | null;
+            /** Images */
+            images: string[];
+            /** Is Active */
+            is_active: boolean;
+            /** Is Featured */
+            is_featured: boolean;
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Product Name */
+            product_name: string;
+            /** Product Slug */
+            product_slug: string;
+            /** Product Image */
+            product_image: string | null;
+            /** Brand Name */
+            brand_name: string | null;
+        };
+        /** VariantBatchSchema */
+        VariantBatchSchema: {
+            /** Variant Ids */
+            variant_ids: string[];
+        };
+        /** FavoriteCreateSchema */
+        FavoriteCreateSchema: {
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
         };
         /** OrderItemOutSchema */
         OrderItemOutSchema: {
@@ -1552,45 +2054,6 @@ export interface components {
             /** Created At */
             created_at: string;
         };
-        /** OrderUpdateSchema */
-        OrderUpdateSchema: {
-            /** Status */
-            status?: string | null;
-            /** Payment Status */
-            payment_status?: string | null;
-            /** Delivery Status */
-            delivery_status?: string | null;
-            /** Driver Id */
-            driver_id?: string | null;
-            /** Notes */
-            notes?: string | null;
-        };
-        /** OrderWhatsAppOutSchema */
-        OrderWhatsAppOutSchema: {
-            /** Link */
-            link: string;
-            /** Message */
-            message: string;
-            /** Phone */
-            phone: string;
-        };
-        /** PaymentConfirmSchema */
-        PaymentConfirmSchema: {
-            /** Order Number */
-            order_number: string;
-            /** Amount */
-            amount: number | string;
-            /**
-             * Method
-             * @default cash
-             */
-            method: string | null;
-            /**
-             * Reference
-             * @default
-             */
-            reference: string | null;
-        };
         /** PaymentOutSchema */
         PaymentOutSchema: {
             /**
@@ -1614,328 +2077,156 @@ export interface components {
             /** Created At */
             created_at: string;
         };
-        /** ProductCreateSchema */
-        ProductCreateSchema: {
-            /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description?: string | null;
+        /** OrderCreateSchema */
+        OrderCreateSchema: {
+            /** Customer Name */
+            customer_name: string;
+            /** Customer Email */
+            customer_email?: string | null;
+            /** Customer Phone */
+            customer_phone?: string | null;
+            /** Customer Type */
+            customer_type?: string | null;
             /**
-             * Type
-             * @default food
+             * Delivery Type
+             * @default pickup
              */
-            type: string;
-            /** Image */
-            image?: string | null;
-            /** Supplier */
-            supplier?: string | null;
+            delivery_type: string;
+            /** Delivery Address */
+            delivery_address?: string | null;
+            /** Delivery Zone */
+            delivery_zone?: string | null;
             /**
-             * Is Active
-             * @default true
+             * Delivery Fee
+             * @default 0.00
              */
-            is_active: boolean;
-            /** Category Id */
-            category_id?: string | null;
-            /** Brand Id */
-            brand_id?: string | null;
-            /** Subcategory Id */
-            subcategory_id?: string | null;
+            delivery_fee: number | string | null;
+            /** Notes */
+            notes?: string | null;
             /**
-             * Variants
-             * @default []
+             * Payment Method
+             * @default cash
              */
-            variants: components["schemas"]["ProductVariantCreateSchema"][];
+            payment_method: string | null;
+            /** User Id */
+            user_id?: string | null;
+            /** Items */
+            items: components["schemas"]["OrderItemCreateSchema"][];
         };
-        /** ProductDetailSchema */
-        ProductDetailSchema: {
+        /** OrderItemCreateSchema */
+        OrderItemCreateSchema: {
             /**
-             * Id
+             * Variant Id
              * Format: uuid
              */
-            id: string;
-            /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description: string;
-            /** Type */
-            type: string;
-            /** Image */
-            image: string;
-            /** Supplier */
-            supplier: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Category Id */
-            category_id: string | null;
-            /** Category Name */
-            category_name: string | null;
-            /** Category Slug */
-            category_slug: string | null;
-            /** Brand Id */
-            brand_id: string | null;
-            /** Brand Name */
-            brand_name: string | null;
-            /** Subcategory Id */
-            subcategory_id: string | null;
-            /** Subcategory Name */
-            subcategory_name: string | null;
-            /** Subcategory Slug */
-            subcategory_slug: string | null;
-            /** Variants */
-            variants: components["schemas"]["ProductVariantSchema"][];
-        };
-        /** ProductListSchema */
-        ProductListSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description: string;
-            /** Type */
-            type: string;
-            /** Image */
-            image: string;
-            /** Supplier */
-            supplier: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Category Id */
-            category_id: string | null;
-            /** Category Name */
-            category_name: string | null;
-            /** Category Slug */
-            category_slug: string | null;
-            /** Brand Id */
-            brand_id: string | null;
-            /** Brand Name */
-            brand_name: string | null;
-            /** Subcategory Id */
-            subcategory_id: string | null;
-            /** Subcategory Name */
-            subcategory_name: string | null;
-            /** Subcategory Slug */
-            subcategory_slug: string | null;
-            /** Starting Price */
-            starting_price: string | null;
-            /** Variants */
-            variants: components["schemas"]["ProductVariantSchema"][];
-        };
-        /** ProductUpdateSchema */
-        ProductUpdateSchema: {
-            /** Name */
-            name?: string | null;
-            /** Slug */
-            slug?: string | null;
-            /** Description */
-            description?: string | null;
-            /** Type */
-            type?: string | null;
-            /** Image */
-            image?: string | null;
-            /** Supplier */
-            supplier?: string | null;
-            /** Is Active */
-            is_active?: boolean | null;
-            /** Category Id */
-            category_id?: string | null;
-            /** Brand Id */
-            brand_id?: string | null;
-            /** Subcategory Id */
-            subcategory_id?: string | null;
-            /** Variants */
-            variants?: components["schemas"]["ProductVariantUpsertSchema"][] | null;
-        };
-        /** ProductVariantCreateSchema */
-        ProductVariantCreateSchema: {
-            /** Name */
-            name: string;
-            /** Sku */
-            sku: string;
-            /** Barcode */
-            barcode?: string | null;
-            /**
-             * Unit
-             * @default unit
-             */
-            unit: string | null;
-            /** Size */
-            size?: string | null;
-            /** Price */
-            price: number | string;
-            /** Compare Price */
-            compare_price?: number | string | null;
-            /**
-             * Stock
-             * @default 0
-             */
-            stock: number;
-            /**
-             * Min Stock
-             * @default 5
-             */
-            min_stock: number;
-            /** Weight */
-            weight?: number | string | null;
-            /**
-             * Images
-             * @default []
-             */
-            images: string[];
-            /**
-             * Is Active
-             * @default true
-             */
-            is_active: boolean;
-            /**
-             * Is Featured
-             * @default false
-             */
-            is_featured: boolean;
-        };
-        /** ProductVariantSchema */
-        ProductVariantSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Sku */
-            sku: string;
-            /** Barcode */
-            barcode: string;
-            /** Unit */
-            unit: string;
-            /** Size */
-            size: string;
-            /** Price */
-            price: string;
-            /** Compare Price */
-            compare_price: string | null;
-            /** Stock */
-            stock: number;
-            /** Reserved Stock */
-            reserved_stock: number;
-            /** Available Stock */
-            available_stock: number;
-            /** Min Stock */
-            min_stock: number;
-            /** Weight */
-            weight: string | null;
-            /** Images */
-            images: string[];
-            /** Is Active */
-            is_active: boolean;
-            /** Is Featured */
-            is_featured: boolean;
-        };
-        /** ProductVariantUpdateSchema */
-        ProductVariantUpdateSchema: {
-            /** Name */
-            name?: string | null;
-            /** Sku */
-            sku?: string | null;
-            /** Barcode */
-            barcode?: string | null;
-            /** Unit */
-            unit?: string | null;
-            /** Size */
-            size?: string | null;
-            /** Price */
-            price?: number | string | null;
-            /** Compare Price */
-            compare_price?: number | string | null;
-            /** Stock */
-            stock?: number | null;
-            /** Min Stock */
-            min_stock?: number | null;
-            /** Weight */
-            weight?: number | string | null;
-            /** Images */
-            images?: string[] | null;
-            /** Is Active */
-            is_active?: boolean | null;
-            /** Is Featured */
-            is_featured?: boolean | null;
-        };
-        /** ProductVariantUpsertSchema */
-        ProductVariantUpsertSchema: {
-            /** Id */
-            id?: string | null;
-            /** Name */
-            name?: string | null;
-            /** Sku */
-            sku?: string | null;
-            /** Barcode */
-            barcode?: string | null;
-            /**
-             * Unit
-             * @default unit
-             */
-            unit: string | null;
-            /** Size */
-            size?: string | null;
-            /** Price */
-            price?: number | string | null;
-            /** Compare Price */
-            compare_price?: number | string | null;
-            /** Stock */
-            stock?: number | null;
-            /**
-             * Min Stock
-             * @default 5
-             */
-            min_stock: number | null;
-            /** Weight */
-            weight?: number | string | null;
-            /**
-             * Images
-             * @default []
-             */
-            images: string[];
-            /**
-             * Is Active
-             * @default true
-             */
-            is_active: boolean | null;
-            /**
-             * Is Featured
-             * @default false
-             */
-            is_featured: boolean | null;
-        };
-        /** RecentInventorySchema */
-        RecentInventorySchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Type */
-            type: string;
+            variant_id: string;
             /** Quantity */
             quantity: number;
-            /** Previous Stock */
-            previous_stock: number;
-            /** New Stock */
-            new_stock: number;
-            /** Created At */
-            created_at: string;
-            /** Variant */
-            variant: {
+        };
+        /** OrderUpdateSchema */
+        OrderUpdateSchema: {
+            /** Status */
+            status?: string | null;
+            /** Payment Status */
+            payment_status?: string | null;
+            /** Delivery Status */
+            delivery_status?: string | null;
+            /** Driver Id */
+            driver_id?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** OrderWhatsAppOutSchema */
+        OrderWhatsAppOutSchema: {
+            /** Link */
+            link: string;
+            /** Message */
+            message: string;
+            /** Phone */
+            phone: string;
+        };
+        /** OrderAuditLogSchema */
+        OrderAuditLogSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Order Id
+             * Format: uuid
+             */
+            order_id: string;
+            /** User Id */
+            user_id?: string | null;
+            /** User Name */
+            user_name?: string | null;
+            /** Action */
+            action: string;
+            /** Old Value */
+            old_value: {
                 [key: string]: unknown;
             };
+            /** New Value */
+            new_value: {
+                [key: string]: unknown;
+            };
+            /** Note */
+            note: string;
+            /** Created At */
+            created_at: string;
+        };
+        /** PaymentConfirmSchema */
+        PaymentConfirmSchema: {
+            /** Order Number */
+            order_number: string;
+            /** Amount */
+            amount: number | string;
+            /**
+             * Method
+             * @default cash
+             */
+            method: string | null;
+            /**
+             * Reference
+             * @default
+             */
+            reference: string | null;
+        };
+        /** DriverListSchema */
+        DriverListSchema: {
+            /** Id */
+            id: string;
+            /** Name */
+            name?: string | null;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+        };
+        /** StockAdjustmentSchema */
+        StockAdjustmentSchema: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Quantity */
+            quantity: number;
+            /**
+             * Reason
+             * @default Manual adjustment
+             */
+            reason: string | null;
+        };
+        /** DailySalesSchema */
+        DailySalesSchema: {
+            /** Date */
+            date: string;
+            /** Sales */
+            sales: number;
+            /** Orders */
+            orders: number;
         };
         /** ReportOutSchema */
         ReportOutSchema: {
@@ -1965,20 +2256,126 @@ export interface components {
             /** Count */
             count: number;
         };
-        /** StockAdjustmentSchema */
-        StockAdjustmentSchema: {
+        /** TopProductSchema */
+        TopProductSchema: {
+            /** Name */
+            name: string;
+            /** Total Sold */
+            total_sold: number;
+            /** Revenue */
+            revenue: number;
+        };
+        /** DashboardOutSchema */
+        DashboardOutSchema: {
+            /** Today Orders */
+            today_orders: number;
+            /** Pending Orders */
+            pending_orders: number;
+            /** Confirmed Orders */
+            confirmed_orders: number;
+            /** Ready Orders */
+            ready_orders: number;
+            /** Out For Delivery */
+            out_for_delivery: number;
+            /** Delivered Today */
+            delivered_today: number;
+            /** Pending Delivery */
+            pending_delivery: number;
+            /** Ready For Pickup */
+            ready_for_pickup: number;
+            /** Total Deliveries */
+            total_deliveries: number;
+            /** Total Pickup */
+            total_pickup: number;
+            /** Pending Payments */
+            pending_payments: number;
+            /** Paid Today */
+            paid_today: number;
+            /** Today Sales */
+            today_sales: number;
+            /** Monthly Sales */
+            monthly_sales: number;
+            /** Total Customers */
+            total_customers: number;
+            /** New Customers */
+            new_customers: number;
+            /** Base Products */
+            base_products: number;
+            /** Variants */
+            variants: number;
+            /** Categories */
+            categories: number;
+            /** Low Stock */
+            low_stock: number;
+            /** Out Of Stock */
+            out_of_stock: number;
+            /** Movements Today */
+            movements_today: number;
+            /** Recent Orders */
+            recent_orders: components["schemas"]["OrderOutSchema"][];
+            /** Low Stock Items */
+            low_stock_items: components["schemas"]["LowStockItemSchema"][];
+            /** Recent Inventory */
+            recent_inventory: components["schemas"]["RecentInventorySchema"][];
+        };
+        /** LowStockItemSchema */
+        LowStockItemSchema: {
             /**
-             * Variant Id
+             * Id
              * Format: uuid
              */
-            variant_id: string;
+            id: string;
+            /** Name */
+            name: string;
+            /** Stock */
+            stock: number;
+            /** Reserved Stock */
+            reserved_stock: number;
+            /** Available Stock */
+            available_stock: number;
+            /** Min Stock */
+            min_stock: number;
+            /** Base Product */
+            base_product: {
+                [key: string]: unknown;
+            };
+        };
+        /** RecentInventorySchema */
+        RecentInventorySchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Type */
+            type: string;
             /** Quantity */
             quantity: number;
-            /**
-             * Reason
-             * @default Manual adjustment
-             */
-            reason: string | null;
+            /** Previous Stock */
+            previous_stock: number;
+            /** New Stock */
+            new_stock: number;
+            /** Created At */
+            created_at: string;
+            /** Variant */
+            variant: {
+                [key: string]: unknown;
+            };
+        };
+        /** DriverDashboardOutSchema */
+        DriverDashboardOutSchema: {
+            /** Delivered Today */
+            delivered_today: number;
+            /** Pending Delivery */
+            pending_delivery: number;
+            /** Out For Delivery */
+            out_for_delivery: number;
+            /** Ready For Pickup */
+            ready_for_pickup: number;
+            /** Active Orders */
+            active_orders: components["schemas"]["OrderOutSchema"][];
+            /** Recent Deliveries */
+            recent_deliveries: components["schemas"]["OrderOutSchema"][];
         };
         /** StorefrontOutSchema */
         StorefrontOutSchema: {
@@ -2026,63 +2423,54 @@ export interface components {
             /** Hours */
             hours?: string | null;
         };
-        /** SubcategoryCreateSchema */
-        SubcategoryCreateSchema: {
-            /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description?: string | null;
-            /** Image */
-            image?: string | null;
+        /** DeliveryZoneSchema */
+        DeliveryZoneSchema: {
             /**
-             * Display Order
-             * @default 0
-             */
-            display_order: number;
-            /**
-             * Category Id
+             * Id
              * Format: uuid
              */
-            category_id: string;
+            id: string;
+            /** Name */
+            name: string;
+            /** Fee */
+            fee: string;
+            /** Cities */
+            cities: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** DeliveryZoneCreateSchema */
+        DeliveryZoneCreateSchema: {
+            /** Name */
+            name: string;
+            /** Fee */
+            fee: number | string;
+            /** Cities */
+            cities?: string | null;
             /**
              * Is Active
              * @default true
              */
             is_active: boolean;
         };
-        /** SubcategoryListSchema */
-        SubcategoryListSchema: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
+        /** DeliveryZoneUpdateSchema */
+        DeliveryZoneUpdateSchema: {
             /** Name */
-            name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description: string;
-            /** Image */
-            image: string;
-            /** Display Order */
-            display_order: number;
+            name?: string | null;
+            /** Fee */
+            fee?: number | string | null;
+            /** Cities */
+            cities?: string | null;
             /** Is Active */
-            is_active: boolean;
-            /**
-             * Category Id
-             * Format: uuid
-             */
-            category_id: string;
-            /** Category Name */
-            category_name: string;
-            /** Product Count */
-            product_count: number;
+            is_active?: boolean | null;
         };
-        /** SubcategorySchema */
-        SubcategorySchema: {
+        /** CustomerListSchema */
+        CustomerListSchema: {
             /**
              * Id
              * Format: uuid
@@ -2090,137 +2478,57 @@ export interface components {
             id: string;
             /** Name */
             name: string;
-            /** Slug */
-            slug: string;
-            /** Description */
-            description: string;
-            /** Image */
-            image: string;
-            /** Display Order */
-            display_order: number;
-            /** Is Active */
-            is_active: boolean;
-            /**
-             * Category Id
-             * Format: uuid
-             */
-            category_id: string;
-            /** Category Name */
-            category_name: string;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone: string;
+            /** User Id */
+            user_id: string | null;
+            /** Customer Type */
+            customer_type: string;
+            /** Loyalty Points */
+            loyalty_points: number;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
-        /** SubcategoryUpdateSchema */
-        SubcategoryUpdateSchema: {
-            /** Name */
-            name?: string | null;
-            /** Slug */
-            slug?: string | null;
-            /** Description */
-            description?: string | null;
-            /** Image */
-            image?: string | null;
-            /** Display Order */
-            display_order?: number | null;
-            /** Category Id */
-            category_id?: string | null;
-            /** Is Active */
-            is_active?: boolean | null;
-        };
-        /** TopProductSchema */
-        TopProductSchema: {
-            /** Name */
-            name: string;
-            /** Total Sold */
-            total_sold: number;
-            /** Revenue */
-            revenue: number;
+            /** Order Count */
+            order_count: number;
         };
         /** UploadOutSchema */
         UploadOutSchema: {
             /** Url */
             url: string;
         };
-        /** VariantBatchSchema */
-        VariantBatchSchema: {
-            /** Variant Ids */
-            variant_ids: string[];
-        };
-        /** VariantWithProductSchema */
-        VariantWithProductSchema: {
+        /** MpesaTransactionOutSchema */
+        MpesaTransactionOutSchema: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Name */
-            name: string;
-            /** Sku */
-            sku: string;
-            /** Barcode */
-            barcode: string;
-            /** Unit */
-            unit: string;
-            /** Size */
-            size: string;
-            /** Price */
-            price: string;
-            /** Compare Price */
-            compare_price: string | null;
-            /** Stock */
-            stock: number;
-            /** Reserved Stock */
-            reserved_stock: number;
-            /** Available Stock */
-            available_stock: number;
-            /** Min Stock */
-            min_stock: number;
-            /** Weight */
-            weight: string | null;
-            /** Images */
-            images: string[];
-            /** Is Active */
-            is_active: boolean;
-            /** Is Featured */
-            is_featured: boolean;
-            /**
-             * Product Id
-             * Format: uuid
-             */
-            product_id: string;
-            /** Product Name */
-            product_name: string;
-            /** Product Slug */
-            product_slug: string;
-            /** Product Image */
-            product_image: string | null;
-            /** Brand Name */
-            brand_name: string | null;
+            /** Transaction Reference */
+            transaction_reference: string;
+            /** Third Party Reference */
+            third_party_reference: string;
+            /** Msisdn */
+            msisdn: string;
+            /** Status */
+            status: string;
+            /** Response Code */
+            response_code: string;
+            /** Response Description */
+            response_description: string;
+            /** Created At */
+            created_at: string;
         };
-        /** VehicleCreateSchema */
-        VehicleCreateSchema: {
-            /** License Plate */
-            license_plate: string;
-            /** Model */
-            model?: string | null;
-            /**
-             * Type
-             * @default motorcycle
-             */
-            type: string;
-            /**
-             * Capacity
-             * @default 1
-             */
-            capacity: number;
+        /** MpesaInitiateSchema */
+        MpesaInitiateSchema: {
+            /** Msisdn */
+            msisdn: string;
+            /** Amount */
+            amount?: number | string | null;
         };
         /** VehicleSchema */
         VehicleSchema: {
@@ -2240,6 +2548,146 @@ export interface components {
             /** Is Active */
             is_active: boolean;
         };
+        /** VehicleCreateSchema */
+        VehicleCreateSchema: {
+            /** License Plate */
+            license_plate: string;
+            /** Model */
+            model?: string | null;
+            /**
+             * Type
+             * @default motorcycle
+             */
+            type: string;
+            /**
+             * Capacity
+             * @default 1
+             */
+            capacity: number;
+        };
+        /** DriverSchema */
+        DriverSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+            /** User Email */
+            user_email: string;
+            /** Phone */
+            phone: string;
+            /** License Number */
+            license_number: string;
+            /** Vehicle Id */
+            vehicle_id: string | null;
+            /** Is Active */
+            is_active: boolean;
+        };
+        /** DriverCreateSchema */
+        DriverCreateSchema: {
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+            /** Phone */
+            phone?: string | null;
+            /** License Number */
+            license_number?: string | null;
+            /** Vehicle Id */
+            vehicle_id?: string | null;
+        };
+        /** DeliveryAssignmentSchema */
+        DeliveryAssignmentSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Order Id
+             * Format: uuid
+             */
+            order_id: string;
+            /** Order Number */
+            order_number: string;
+            /** Driver Id */
+            driver_id: string | null;
+            /** Driver Name */
+            driver_name: string | null;
+            /** Vehicle Id */
+            vehicle_id: string | null;
+            /** Vehicle Plate */
+            vehicle_plate: string | null;
+            /** Status */
+            status: string;
+            /** Scheduled At */
+            scheduled_at: string | null;
+            /** Started At */
+            started_at: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /** Current Location */
+            current_location: {
+                [key: string]: unknown;
+            };
+            /** Notes */
+            notes: string;
+            /** Created At */
+            created_at: string;
+        };
+        /** DeliveryAssignmentCreateSchema */
+        DeliveryAssignmentCreateSchema: {
+            /**
+             * Order Id
+             * Format: uuid
+             */
+            order_id: string;
+            /** Driver Id */
+            driver_id?: string | null;
+            /** Vehicle Id */
+            vehicle_id?: string | null;
+            /** Scheduled At */
+            scheduled_at?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** DeliveryStatusUpdateSchema */
+        DeliveryStatusUpdateSchema: {
+            /** Status */
+            status: string;
+        };
+        /** DeliveryLocationUpdateSchema */
+        DeliveryLocationUpdateSchema: {
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+        };
+        /** MpesaCallbackSchema */
+        MpesaCallbackSchema: {
+            /** Transaction Reference */
+            transaction_reference: string;
+            /** Third Party Reference */
+            third_party_reference: string;
+            /** Status */
+            status: string;
+            /** Response Code */
+            response_code?: string | null;
+            /** Response Description */
+            response_description?: string | null;
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Amount */
+            amount?: number | string | null;
+            /** Msisdn */
+            msisdn?: string | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -2249,7 +2697,262 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    apps_commerce_api_list_brands: {
+    assistant_api_failed_searches: {
+        parameters: {
+            query?: {
+                grouped_by_query?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    assistant_api_chat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatInSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatOutSchema"];
+                };
+            };
+        };
+    };
+    assistant_api_list_conversations: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                search?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConversationListSchema"][];
+                };
+            };
+        };
+    };
+    assistant_api_create_or_continue_conversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantConversationCreateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConversationSchema"];
+                };
+            };
+        };
+    };
+    assistant_api_get_conversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConversationSchema"];
+                };
+            };
+        };
+    };
+    assistant_api_update_conversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantConversationUpdateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConversationSchema"];
+                };
+            };
+        };
+    };
+    assistant_api_list_messages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantMessageSchema"][];
+                };
+            };
+        };
+    };
+    assistant_api_create_message: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantMessageCreateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantMessageSchema"];
+                };
+            };
+        };
+    };
+    assistant_api_create_event: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantEventCreateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantEventSchema"];
+                };
+            };
+        };
+    };
+    assistant_api_list_faqs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantFAQSchema"][];
+                };
+            };
+        };
+    };
+    assistant_api_bulk_upsert_faqs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantFAQCreateSchema"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantFAQSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_list_brands: {
         parameters: {
             query?: never;
             header?: never;
@@ -2269,7 +2972,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_brand: {
+    commerce_api_create_brand: {
         parameters: {
             query?: never;
             header?: never;
@@ -2293,7 +2996,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_brand: {
+    commerce_api_update_brand: {
         parameters: {
             query?: never;
             header?: never;
@@ -2319,7 +3022,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_brand: {
+    commerce_api_delete_brand: {
         parameters: {
             query?: never;
             header?: never;
@@ -2339,7 +3042,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_categories: {
+    commerce_api_list_categories: {
         parameters: {
             query?: never;
             header?: never;
@@ -2359,7 +3062,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_category: {
+    commerce_api_create_category: {
         parameters: {
             query?: never;
             header?: never;
@@ -2383,7 +3086,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_category_by_id: {
+    commerce_api_update_category_by_id: {
         parameters: {
             query?: never;
             header?: never;
@@ -2409,7 +3112,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_category_by_id: {
+    commerce_api_delete_category_by_id: {
         parameters: {
             query?: never;
             header?: never;
@@ -2429,7 +3132,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_category: {
+    commerce_api_get_category: {
         parameters: {
             query?: never;
             header?: never;
@@ -2451,7 +3154,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_category: {
+    commerce_api_update_category: {
         parameters: {
             query?: never;
             header?: never;
@@ -2477,7 +3180,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_category: {
+    commerce_api_delete_category: {
         parameters: {
             query?: never;
             header?: never;
@@ -2497,7 +3200,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_customers: {
+    commerce_api_list_customers: {
         parameters: {
             query?: never;
             header?: never;
@@ -2517,7 +3220,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_dashboard: {
+    commerce_api_dashboard: {
         parameters: {
             query?: never;
             header?: never;
@@ -2537,7 +3240,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_list_deliveries: {
+    commerce_delivery_api_list_deliveries: {
         parameters: {
             query?: never;
             header?: never;
@@ -2557,7 +3260,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_create_delivery_assignment: {
+    commerce_delivery_api_create_delivery_assignment: {
         parameters: {
             query?: never;
             header?: never;
@@ -2581,7 +3284,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_get_delivery_assignment: {
+    commerce_delivery_api_get_delivery_assignment: {
         parameters: {
             query?: never;
             header?: never;
@@ -2603,7 +3306,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_update_delivery_location: {
+    commerce_delivery_api_update_delivery_location: {
         parameters: {
             query?: never;
             header?: never;
@@ -2629,7 +3332,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_update_delivery_status: {
+    commerce_delivery_api_update_delivery_status: {
         parameters: {
             query?: never;
             header?: never;
@@ -2655,7 +3358,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_list_drivers: {
+    commerce_delivery_api_list_drivers: {
         parameters: {
             query?: never;
             header?: never;
@@ -2675,7 +3378,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_create_driver: {
+    commerce_delivery_api_create_driver: {
         parameters: {
             query?: never;
             header?: never;
@@ -2699,7 +3402,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_list_vehicles: {
+    commerce_delivery_api_list_vehicles: {
         parameters: {
             query?: never;
             header?: never;
@@ -2719,7 +3422,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_delivery_api_create_vehicle: {
+    commerce_delivery_api_create_vehicle: {
         parameters: {
             query?: never;
             header?: never;
@@ -2743,7 +3446,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_delivery_zones: {
+    commerce_api_list_delivery_zones: {
         parameters: {
             query?: never;
             header?: never;
@@ -2763,7 +3466,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_delivery_zone: {
+    commerce_api_create_delivery_zone: {
         parameters: {
             query?: never;
             header?: never;
@@ -2787,7 +3490,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_delivery_zone: {
+    commerce_api_update_delivery_zone: {
         parameters: {
             query?: never;
             header?: never;
@@ -2813,7 +3516,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_delivery_zone: {
+    commerce_api_delete_delivery_zone: {
         parameters: {
             query?: never;
             header?: never;
@@ -2833,7 +3536,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_driver_dashboard: {
+    commerce_api_driver_dashboard: {
         parameters: {
             query?: never;
             header?: never;
@@ -2853,7 +3556,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_drivers_for_orders: {
+    commerce_api_list_drivers_for_orders: {
         parameters: {
             query?: never;
             header?: never;
@@ -2873,7 +3576,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_favorites: {
+    commerce_api_list_favorites: {
         parameters: {
             query?: never;
             header?: never;
@@ -2893,7 +3596,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_add_favorite: {
+    commerce_api_add_favorite: {
         parameters: {
             query?: never;
             header?: never;
@@ -2915,7 +3618,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_remove_favorite: {
+    commerce_api_remove_favorite: {
         parameters: {
             query: {
                 product_id: string;
@@ -2935,7 +3638,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_adjust_inventory: {
+    commerce_api_adjust_inventory: {
         parameters: {
             query?: never;
             header?: never;
@@ -2959,7 +3662,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_manufacturers: {
+    commerce_api_list_manufacturers: {
         parameters: {
             query?: never;
             header?: never;
@@ -2979,7 +3682,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_manufacturer: {
+    commerce_api_create_manufacturer: {
         parameters: {
             query?: never;
             header?: never;
@@ -3003,7 +3706,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_manufacturer: {
+    commerce_api_update_manufacturer: {
         parameters: {
             query?: never;
             header?: never;
@@ -3029,7 +3732,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_manufacturer: {
+    commerce_api_delete_manufacturer: {
         parameters: {
             query?: never;
             header?: never;
@@ -3049,7 +3752,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_enabled_modules: {
+    commerce_api_list_enabled_modules: {
         parameters: {
             query?: never;
             header?: never;
@@ -3069,7 +3772,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_check_mpesa_status: {
+    commerce_api_check_mpesa_status: {
         parameters: {
             query?: never;
             header?: never;
@@ -3091,7 +3794,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_orders: {
+    commerce_api_list_orders: {
         parameters: {
             query?: {
                 status?: string | null;
@@ -3120,7 +3823,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_order: {
+    commerce_api_create_order: {
         parameters: {
             query?: never;
             header?: never;
@@ -3144,7 +3847,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_order: {
+    commerce_api_update_order: {
         parameters: {
             query?: never;
             header?: never;
@@ -3170,7 +3873,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_my_orders: {
+    commerce_api_list_my_orders: {
         parameters: {
             query?: never;
             header?: never;
@@ -3190,7 +3893,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_track_order: {
+    commerce_api_track_order: {
         parameters: {
             query: {
                 order_number: string;
@@ -3213,7 +3916,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_order: {
+    commerce_api_get_order: {
         parameters: {
             query?: never;
             header?: never;
@@ -3235,7 +3938,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_order_audit_logs: {
+    commerce_api_list_order_audit_logs: {
         parameters: {
             query?: never;
             header?: never;
@@ -3257,7 +3960,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_initiate_mpesa_payment: {
+    commerce_api_initiate_mpesa_payment: {
         parameters: {
             query?: never;
             header?: never;
@@ -3283,7 +3986,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_order_whatsapp_link: {
+    commerce_api_get_order_whatsapp_link: {
         parameters: {
             query?: {
                 type?: string;
@@ -3307,7 +4010,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_confirm_payment: {
+    commerce_api_confirm_payment: {
         parameters: {
             query?: never;
             header?: never;
@@ -3331,7 +4034,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_product_filter_counts: {
+    commerce_api_product_filter_counts: {
         parameters: {
             query?: {
                 category?: string | null;
@@ -3356,7 +4059,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_products: {
+    commerce_api_list_products: {
         parameters: {
             query?: {
                 category?: string | null;
@@ -3386,7 +4089,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_product: {
+    commerce_api_create_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -3410,7 +4113,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_product: {
+    commerce_api_get_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -3432,7 +4135,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_product_by_id: {
+    commerce_api_get_product_by_id: {
         parameters: {
             query?: never;
             header?: never;
@@ -3454,7 +4157,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_product: {
+    commerce_api_update_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -3480,7 +4183,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_product: {
+    commerce_api_delete_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -3500,7 +4203,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_variant: {
+    commerce_api_create_variant: {
         parameters: {
             query?: never;
             header?: never;
@@ -3526,7 +4229,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_variant: {
+    commerce_api_update_variant: {
         parameters: {
             query?: never;
             header?: never;
@@ -3553,7 +4256,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_variant: {
+    commerce_api_delete_variant: {
         parameters: {
             query?: never;
             header?: never;
@@ -3574,7 +4277,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_reports: {
+    commerce_api_reports: {
         parameters: {
             query?: {
                 from_date?: string | null;
@@ -3597,7 +4300,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_settings: {
+    commerce_api_list_settings: {
         parameters: {
             query?: never;
             header?: never;
@@ -3619,7 +4322,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_settings: {
+    commerce_api_update_settings: {
         parameters: {
             query?: never;
             header?: never;
@@ -3641,7 +4344,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_storefront: {
+    commerce_api_get_storefront: {
         parameters: {
             query?: never;
             header?: never;
@@ -3661,7 +4364,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_storefront: {
+    commerce_api_update_storefront: {
         parameters: {
             query?: never;
             header?: never;
@@ -3685,7 +4388,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_list_subcategories: {
+    commerce_api_list_subcategories: {
         parameters: {
             query?: {
                 category_id?: string | null;
@@ -3707,7 +4410,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_create_subcategory: {
+    commerce_api_create_subcategory: {
         parameters: {
             query?: never;
             header?: never;
@@ -3731,7 +4434,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_update_subcategory: {
+    commerce_api_update_subcategory: {
         parameters: {
             query?: never;
             header?: never;
@@ -3757,7 +4460,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_delete_subcategory: {
+    commerce_api_delete_subcategory: {
         parameters: {
             query?: never;
             header?: never;
@@ -3777,7 +4480,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_upload_file: {
+    commerce_api_upload_file: {
         parameters: {
             query?: never;
             header?: never;
@@ -3807,7 +4510,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_batch_variants: {
+    commerce_api_batch_variants: {
         parameters: {
             query?: never;
             header?: never;
@@ -3831,7 +4534,7 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_get_variant_by_id: {
+    commerce_api_get_variant_by_id: {
         parameters: {
             query?: never;
             header?: never;
@@ -3853,7 +4556,61 @@ export interface operations {
             };
         };
     };
-    apps_commerce_api_mpesa_callback: {
+    etios_commerce_urls_health: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    etios_commerce_urls_health_live: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    etios_commerce_urls_health_ready: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    commerce_api_mpesa_callback: {
         parameters: {
             query?: never;
             header?: never;

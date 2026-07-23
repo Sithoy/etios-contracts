@@ -1,0 +1,99 @@
+name: ETIOS Contracts CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify and package contracts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out contracts
+        uses: actions/checkout@v4
+        with:
+          path: etios-contracts
+
+      - name: Check out Core specification
+        uses: actions/checkout@v4
+        with:
+          repository: Sithoy/etios-core
+          path: etios-core
+
+      - name: Check out Commerce specification
+        uses: actions/checkout@v4
+        with:
+          repository: Sithoy/etios-commerce
+          path: etios-commerce
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify service specification assembly
+        working-directory: etios-contracts
+        run: >-
+          python scripts/sync-service-specs.py --check
+          --core ../etios-core/openapi/core.openapi.json
+          --commerce ../etios-commerce/openapi/commerce.openapi.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: etios-contracts/package-lock.json
+
+      - name: Install dependencies
+        working-directory: etios-contracts
+        run: npm ci
+
+      - name: Regenerate clients
+        working-directory: etios-contracts
+        run: npm run generate
+
+      - name: Verify generated clients are committed
+        working-directory: etios-contracts
+        run: git diff --exit-code -- src
+
+      - name: Typecheck and build package
+        working-directory: etios-contracts
+        run: npm run typecheck && npm run build
+
+      - name: Build versioned package archive
+        working-directory: etios-contracts
+        run: npm pack
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: etios-contracts-${{ github.sha }}
+          path: etios-contracts/etios-contracts-*.tgz
+
+  release:
+    name: Publish tagged package release
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download package artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: etios-contracts-${{ github.sha }}
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: etios-contracts-*.tgz
+          generate_release_notes: true
