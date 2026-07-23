@@ -1852,6 +1852,95 @@
         ]
       }
     },
+    "/api/internal/tenant-projections": {
+      "get": {
+        "operationId": "apps_core_internal_api_list_tenant_projections",
+        "summary": "List Tenant Projections",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProjectionListSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return complete snapshots for rebuilding a product-service projection.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/api/internal/tenant-projections/resolve": {
+      "get": {
+        "operationId": "apps_core_internal_api_resolve_tenant_projection",
+        "summary": "Resolve Tenant Projection",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "domain",
+            "schema": {
+              "title": "Domain",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProjectionSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Resolve a Core domain to its complete tenant projection snapshot.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/api/internal/tenant-projections/{slug}": {
+      "get": {
+        "operationId": "apps_core_internal_api_get_tenant_projection",
+        "summary": "Get Tenant Projection",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProjectionSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return one complete, revisioned tenant projection snapshot.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
     "/api/internal/audit": {
       "post": {
         "operationId": "apps_core_internal_api_ingest_audit_event",
@@ -7303,6 +7392,183 @@
           "entitlements"
         ],
         "title": "TenantEntitlementsSchema",
+        "type": "object"
+      },
+      "TenantProjectionDomainSchema": {
+        "properties": {
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "domain_type": {
+            "title": "Domain Type",
+            "type": "string"
+          },
+          "verification_status": {
+            "title": "Verification Status",
+            "type": "string"
+          },
+          "ssl_status": {
+            "title": "Ssl Status",
+            "type": "string"
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "domain",
+          "is_primary",
+          "domain_type",
+          "verification_status",
+          "ssl_status",
+          "target_path"
+        ],
+        "title": "TenantProjectionDomainSchema",
+        "type": "object"
+      },
+      "TenantProjectionEntitlementSchema": {
+        "properties": {
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "module_slug": {
+            "title": "Module Slug",
+            "type": "string"
+          },
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean"
+          },
+          "module_is_active": {
+            "title": "Module Is Active",
+            "type": "boolean"
+          },
+          "product_is_active": {
+            "title": "Product Is Active",
+            "type": "boolean"
+          },
+          "configuration": {
+            "additionalProperties": true,
+            "title": "Configuration",
+            "type": "object"
+          },
+          "source_updated_at": {
+            "format": "date-time",
+            "title": "Source Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "module_slug",
+          "is_enabled",
+          "module_is_active",
+          "product_is_active",
+          "configuration",
+          "source_updated_at"
+        ],
+        "title": "TenantProjectionEntitlementSchema",
+        "type": "object"
+      },
+      "TenantProjectionListSchema": {
+        "properties": {
+          "projections": {
+            "items": {
+              "$ref": "#/components/schemas/TenantProjectionSchema"
+            },
+            "title": "Projections",
+            "type": "array"
+          }
+        },
+        "required": [
+          "projections"
+        ],
+        "title": "TenantProjectionListSchema",
+        "type": "object"
+      },
+      "TenantProjectionSchema": {
+        "properties": {
+          "projection_version": {
+            "title": "Projection Version",
+            "type": "integer"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "schema_name": {
+            "title": "Schema Name",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "source_updated_at": {
+            "format": "date-time",
+            "title": "Source Updated At",
+            "type": "string"
+          },
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/TenantProjectionDomainSchema"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "entitlements": {
+            "items": {
+              "$ref": "#/components/schemas/TenantProjectionEntitlementSchema"
+            },
+            "title": "Entitlements",
+            "type": "array"
+          }
+        },
+        "required": [
+          "projection_version",
+          "source_id",
+          "revision",
+          "slug",
+          "schema_name",
+          "name",
+          "plan",
+          "is_active",
+          "source_updated_at",
+          "domains",
+          "entitlements"
+        ],
+        "title": "TenantProjectionSchema",
         "type": "object"
       },
       "AuditEventSchema": {

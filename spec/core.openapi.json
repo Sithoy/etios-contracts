@@ -1803,6 +1803,187 @@
         "description": "Readiness probe. Verifies database and Redis connectivity."
       }
     },
+    "/api/internal/audit": {
+      "post": {
+        "operationId": "apps_core_internal_api_ingest_audit_event",
+        "summary": "Ingest Audit Event",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "description": "Ingest an audit event from a product service.",
+        "tags": [
+          "internal"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditEventSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/internal/tenant-projections": {
+      "get": {
+        "operationId": "apps_core_internal_api_list_tenant_projections",
+        "summary": "List Tenant Projections",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProjectionListSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return complete snapshots for rebuilding a product-service projection.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/api/internal/tenant-projections/resolve": {
+      "get": {
+        "operationId": "apps_core_internal_api_resolve_tenant_projection",
+        "summary": "Resolve Tenant Projection",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "domain",
+            "schema": {
+              "title": "Domain",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProjectionSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Resolve a Core domain to its complete tenant projection snapshot.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/api/internal/tenant-projections/{slug}": {
+      "get": {
+        "operationId": "apps_core_internal_api_get_tenant_projection",
+        "summary": "Get Tenant Projection",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProjectionSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return one complete, revisioned tenant projection snapshot.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/api/internal/tenants/{slug}/entitlements": {
+      "get": {
+        "operationId": "apps_core_internal_api_sync_entitlements",
+        "summary": "Sync Entitlements",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantEntitlementsSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the module entitlements for a tenant.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
+    "/api/internal/tenants/{slug}/sync": {
+      "get": {
+        "operationId": "apps_core_internal_api_sync_tenant",
+        "summary": "Sync Tenant",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantSyncSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the tenant record and domains for a product service.",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
     "/api/notifications/internal/send": {
       "post": {
         "operationId": "apps_core_notifications_api_internal_send_notification",
@@ -2739,6 +2920,90 @@
         "title": "AssistantMessageSchema",
         "type": "object"
       },
+      "AuditEventSchema": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "module": {
+            "title": "Module",
+            "type": "string"
+          },
+          "object_type": {
+            "default": "",
+            "title": "Object Type",
+            "type": "string"
+          },
+          "object_id": {
+            "default": "",
+            "title": "Object Id",
+            "type": "string"
+          },
+          "object_repr": {
+            "default": "",
+            "title": "Object Repr",
+            "type": "string"
+          },
+          "previous_value": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Value"
+          },
+          "new_value": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Value"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Metadata",
+            "type": "object"
+          },
+          "client_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Slug"
+          },
+          "actor_email": {
+            "default": "",
+            "title": "Actor Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "module"
+        ],
+        "title": "AuditEventSchema",
+        "type": "object"
+      },
       "AuditLogOutSchema": {
         "properties": {
           "id": {
@@ -3045,6 +3310,47 @@
           "message"
         ],
         "title": "ChatOutSchema",
+        "type": "object"
+      },
+      "DomainSyncSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "domain_type": {
+            "title": "Domain Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "is_primary",
+          "domain_type"
+        ],
+        "title": "DomainSyncSchema",
+        "type": "object"
+      },
+      "EntitlementSchema": {
+        "properties": {
+          "module_slug": {
+            "title": "Module Slug",
+            "type": "string"
+          },
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "module_slug",
+          "is_enabled"
+        ],
+        "title": "EntitlementSchema",
         "type": "object"
       },
       "InternalSendSchema": {
@@ -4086,6 +4392,27 @@
         "title": "TemplatePreviewSchema",
         "type": "object"
       },
+      "TenantEntitlementsSchema": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "entitlements": {
+            "items": {
+              "$ref": "#/components/schemas/EntitlementSchema"
+            },
+            "title": "Entitlements",
+            "type": "array"
+          }
+        },
+        "required": [
+          "slug",
+          "entitlements"
+        ],
+        "title": "TenantEntitlementsSchema",
+        "type": "object"
+      },
       "TenantMembershipSchema": {
         "properties": {
           "client_id": {
@@ -4334,6 +4661,183 @@
         "title": "TenantModulesOutSchema",
         "type": "object"
       },
+      "TenantProjectionDomainSchema": {
+        "properties": {
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "is_primary": {
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "domain_type": {
+            "title": "Domain Type",
+            "type": "string"
+          },
+          "verification_status": {
+            "title": "Verification Status",
+            "type": "string"
+          },
+          "ssl_status": {
+            "title": "Ssl Status",
+            "type": "string"
+          },
+          "target_path": {
+            "title": "Target Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "domain",
+          "is_primary",
+          "domain_type",
+          "verification_status",
+          "ssl_status",
+          "target_path"
+        ],
+        "title": "TenantProjectionDomainSchema",
+        "type": "object"
+      },
+      "TenantProjectionEntitlementSchema": {
+        "properties": {
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "module_slug": {
+            "title": "Module Slug",
+            "type": "string"
+          },
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean"
+          },
+          "module_is_active": {
+            "title": "Module Is Active",
+            "type": "boolean"
+          },
+          "product_is_active": {
+            "title": "Product Is Active",
+            "type": "boolean"
+          },
+          "configuration": {
+            "additionalProperties": true,
+            "title": "Configuration",
+            "type": "object"
+          },
+          "source_updated_at": {
+            "format": "date-time",
+            "title": "Source Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "module_slug",
+          "is_enabled",
+          "module_is_active",
+          "product_is_active",
+          "configuration",
+          "source_updated_at"
+        ],
+        "title": "TenantProjectionEntitlementSchema",
+        "type": "object"
+      },
+      "TenantProjectionListSchema": {
+        "properties": {
+          "projections": {
+            "items": {
+              "$ref": "#/components/schemas/TenantProjectionSchema"
+            },
+            "title": "Projections",
+            "type": "array"
+          }
+        },
+        "required": [
+          "projections"
+        ],
+        "title": "TenantProjectionListSchema",
+        "type": "object"
+      },
+      "TenantProjectionSchema": {
+        "properties": {
+          "projection_version": {
+            "title": "Projection Version",
+            "type": "integer"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "schema_name": {
+            "title": "Schema Name",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "source_updated_at": {
+            "format": "date-time",
+            "title": "Source Updated At",
+            "type": "string"
+          },
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/TenantProjectionDomainSchema"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "entitlements": {
+            "items": {
+              "$ref": "#/components/schemas/TenantProjectionEntitlementSchema"
+            },
+            "title": "Entitlements",
+            "type": "array"
+          }
+        },
+        "required": [
+          "projection_version",
+          "source_id",
+          "revision",
+          "slug",
+          "schema_name",
+          "name",
+          "plan",
+          "is_active",
+          "source_updated_at",
+          "domains",
+          "entitlements"
+        ],
+        "title": "TenantProjectionSchema",
+        "type": "object"
+      },
       "TenantRoleCreateSchema": {
         "properties": {
           "code": {
@@ -4451,6 +4955,47 @@
           }
         },
         "title": "TenantRoleUpdateSchema",
+        "type": "object"
+      },
+      "TenantSyncSchema": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "schema_name": {
+            "title": "Schema Name",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainSyncSchema"
+            },
+            "title": "Domains",
+            "type": "array"
+          }
+        },
+        "required": [
+          "slug",
+          "schema_name",
+          "name",
+          "plan",
+          "is_active",
+          "domains"
+        ],
+        "title": "TenantSyncSchema",
         "type": "object"
       },
       "TenantUserCreateSchema": {

@@ -17,7 +17,17 @@ import sys
 from pathlib import Path
 
 
-CORE_PREFIXES = ("auth", "audit", "billing", "notifications", "platform", "public", "health", "assistant")
+CORE_PREFIXES = (
+    "auth",
+    "audit",
+    "billing",
+    "notifications",
+    "platform",
+    "public",
+    "internal",
+    "health",
+    "assistant",
+)
 COMMERCE_PREFIXES = ("commerce", "webhooks")
 SCHEMA_REF_RE = re.compile(r'"#/components/schemas/([^"]+)"')
 

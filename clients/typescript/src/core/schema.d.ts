@@ -672,6 +672,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/internal/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ingest Audit Event
+         * @description Ingest an audit event from a product service.
+         */
+        post: operations["apps_core_internal_api_ingest_audit_event"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/internal/tenant-projections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Tenant Projections
+         * @description Return complete snapshots for rebuilding a product-service projection.
+         */
+        get: operations["apps_core_internal_api_list_tenant_projections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/internal/tenant-projections/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Resolve Tenant Projection
+         * @description Resolve a Core domain to its complete tenant projection snapshot.
+         */
+        get: operations["apps_core_internal_api_resolve_tenant_projection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/internal/tenant-projections/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Tenant Projection
+         * @description Return one complete, revisioned tenant projection snapshot.
+         */
+        get: operations["apps_core_internal_api_get_tenant_projection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/internal/tenants/{slug}/entitlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sync Entitlements
+         * @description Return the module entitlements for a tenant.
+         */
+        get: operations["apps_core_internal_api_sync_entitlements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/internal/tenants/{slug}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sync Tenant
+         * @description Return the tenant record and domains for a product service.
+         */
+        get: operations["apps_core_internal_api_sync_tenant"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notifications/internal/send": {
         parameters: {
             query?: never;
@@ -1067,6 +1187,55 @@ export interface components {
              */
             created_at: string;
         };
+        /** AuditEventSchema */
+        AuditEventSchema: {
+            /** Action */
+            action: string;
+            /** Module */
+            module: string;
+            /**
+             * Object Type
+             * @default
+             */
+            object_type: string;
+            /**
+             * Object Id
+             * @default
+             */
+            object_id: string;
+            /**
+             * Object Repr
+             * @default
+             */
+            object_repr: string;
+            /** Previous Value */
+            previous_value?: {
+                [key: string]: unknown;
+            } | null;
+            /** New Value */
+            new_value?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Metadata
+             * @default {}
+             */
+            metadata: {
+                [key: string]: unknown;
+            };
+            /** Client Slug */
+            client_slug?: string | null;
+            /**
+             * Actor Email
+             * @default
+             */
+            actor_email: string;
+        };
         /** AuditLogOutSchema */
         AuditLogOutSchema: {
             /**
@@ -1169,6 +1338,22 @@ export interface components {
              */
             handoff: boolean;
             fallback?: components["schemas"]["SaraFallbackSchema"] | null;
+        };
+        /** DomainSyncSchema */
+        DomainSyncSchema: {
+            /** Domain */
+            domain: string;
+            /** Is Primary */
+            is_primary: boolean;
+            /** Domain Type */
+            domain_type: string;
+        };
+        /** EntitlementSchema */
+        EntitlementSchema: {
+            /** Module Slug */
+            module_slug: string;
+            /** Is Enabled */
+            is_enabled: boolean;
         };
         /** InternalSendSchema */
         InternalSendSchema: {
@@ -1575,6 +1760,13 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** TenantEntitlementsSchema */
+        TenantEntitlementsSchema: {
+            /** Slug */
+            slug: string;
+            /** Entitlements */
+            entitlements: components["schemas"]["EntitlementSchema"][];
+        };
         /** TenantMembershipSchema */
         TenantMembershipSchema: {
             /**
@@ -1673,6 +1865,87 @@ export interface components {
             /** Modules */
             modules: components["schemas"]["TenantModuleOutSchema"][];
         };
+        /** TenantProjectionDomainSchema */
+        TenantProjectionDomainSchema: {
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Domain */
+            domain: string;
+            /** Is Primary */
+            is_primary: boolean;
+            /** Domain Type */
+            domain_type: string;
+            /** Verification Status */
+            verification_status: string;
+            /** Ssl Status */
+            ssl_status: string;
+            /** Target Path */
+            target_path: string;
+        };
+        /** TenantProjectionEntitlementSchema */
+        TenantProjectionEntitlementSchema: {
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Module Slug */
+            module_slug: string;
+            /** Is Enabled */
+            is_enabled: boolean;
+            /** Module Is Active */
+            module_is_active: boolean;
+            /** Product Is Active */
+            product_is_active: boolean;
+            /** Configuration */
+            configuration: {
+                [key: string]: unknown;
+            };
+            /**
+             * Source Updated At
+             * Format: date-time
+             */
+            source_updated_at: string;
+        };
+        /** TenantProjectionListSchema */
+        TenantProjectionListSchema: {
+            /** Projections */
+            projections: components["schemas"]["TenantProjectionSchema"][];
+        };
+        /** TenantProjectionSchema */
+        TenantProjectionSchema: {
+            /** Projection Version */
+            projection_version: number;
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Revision */
+            revision: string;
+            /** Slug */
+            slug: string;
+            /** Schema Name */
+            schema_name: string;
+            /** Name */
+            name: string;
+            /** Plan */
+            plan: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Source Updated At
+             * Format: date-time
+             */
+            source_updated_at: string;
+            /** Domains */
+            domains: components["schemas"]["TenantProjectionDomainSchema"][];
+            /** Entitlements */
+            entitlements: components["schemas"]["TenantProjectionEntitlementSchema"][];
+        };
         /** TenantRoleCreateSchema */
         TenantRoleCreateSchema: {
             /** Code */
@@ -1710,6 +1983,21 @@ export interface components {
             description?: string | null;
             /** Permissions */
             permissions?: string[] | null;
+        };
+        /** TenantSyncSchema */
+        TenantSyncSchema: {
+            /** Slug */
+            slug: string;
+            /** Schema Name */
+            schema_name: string;
+            /** Name */
+            name: string;
+            /** Plan */
+            plan: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Domains */
+            domains: components["schemas"]["DomainSyncSchema"][];
         };
         /** TenantUserCreateSchema */
         TenantUserCreateSchema: {
@@ -2979,6 +3267,136 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    apps_core_internal_api_ingest_audit_event: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditEventSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    apps_core_internal_api_list_tenant_projections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantProjectionListSchema"];
+                };
+            };
+        };
+    };
+    apps_core_internal_api_resolve_tenant_projection: {
+        parameters: {
+            query: {
+                domain: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantProjectionSchema"];
+                };
+            };
+        };
+    };
+    apps_core_internal_api_get_tenant_projection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantProjectionSchema"];
+                };
+            };
+        };
+    };
+    apps_core_internal_api_sync_entitlements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantEntitlementsSchema"];
+                };
+            };
+        };
+    };
+    apps_core_internal_api_sync_tenant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantSyncSchema"];
+                };
             };
         };
     };
