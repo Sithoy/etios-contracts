@@ -6,6 +6,30 @@
  */
 
 import { etiosFetch, type EtiosClientConfig, type EtiosResult } from "../fetch.js";
+import type { components } from "./schema.js";
+
+export type EvaNavigateAction =
+  components["schemas"]["EvaNavigateActionSchema"];
+export type EvaHighlightProductsAction =
+  components["schemas"]["EvaHighlightProductsActionSchema"];
+export type EvaOpenProductAction =
+  components["schemas"]["EvaOpenProductActionSchema"];
+export type EvaOpenCartAction =
+  components["schemas"]["EvaOpenCartActionSchema"];
+export type EvaAddToCartAction =
+  components["schemas"]["EvaAddToCartActionSchema"];
+export type EvaShowCheckoutStepAction =
+  components["schemas"]["EvaShowCheckoutStepActionSchema"];
+export type EvaHandoffToHumanAction =
+  components["schemas"]["EvaHandoffToHumanActionSchema"];
+export type EvaAction =
+  | EvaNavigateAction
+  | EvaHighlightProductsAction
+  | EvaOpenProductAction
+  | EvaOpenCartAction
+  | EvaAddToCartAction
+  | EvaShowCheckoutStepAction
+  | EvaHandoffToHumanAction;
 
 export interface CommerceVariant {
   id: string;

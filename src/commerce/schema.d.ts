@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/api/assistant/analytics/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Action Analytics
+         * @description Summarize EVA action dispatch outcomes for the current tenant.
+         */
+        get: operations["assistant_api_action_analytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/assistant/analytics/failed-searches": {
         parameters: {
             query?: never;
@@ -1155,9 +1175,7 @@ export interface components {
              * Actions
              * @default []
              */
-            actions: {
-                [key: string]: unknown;
-            }[];
+            actions: (components["schemas"]["EvaNavigateActionSchema"] | components["schemas"]["EvaHighlightProductsActionSchema"] | components["schemas"]["EvaOpenProductActionSchema"] | components["schemas"]["EvaOpenCartActionSchema"] | components["schemas"]["EvaAddToCartActionSchema"] | components["schemas"]["EvaShowCheckoutStepActionSchema"] | components["schemas"]["EvaHandoffToHumanActionSchema"])[];
             /**
              * Handoff
              * @default false
@@ -1169,6 +1187,79 @@ export interface components {
              */
             assistantName: string;
             fallback?: components["schemas"]["SaraFallbackSchema"] | null;
+        };
+        /** EvaAddToCartActionSchema */
+        EvaAddToCartActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "ADD_TO_CART";
+            /** Variantid */
+            variantId: string;
+            /** Quantity */
+            quantity: number;
+        };
+        /** EvaHandoffToHumanActionSchema */
+        EvaHandoffToHumanActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "HANDOFF_TO_HUMAN";
+            /** Reason */
+            reason: string;
+        };
+        /** EvaHighlightProductsActionSchema */
+        EvaHighlightProductsActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "HIGHLIGHT_PRODUCTS";
+            /** Variantids */
+            variantIds: string[];
+        };
+        /** EvaNavigateActionSchema */
+        EvaNavigateActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "NAVIGATE";
+            /** Path */
+            path: string;
+        };
+        /** EvaOpenCartActionSchema */
+        EvaOpenCartActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "OPEN_CART";
+        };
+        /** EvaOpenProductActionSchema */
+        EvaOpenProductActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "OPEN_PRODUCT";
+            /** Productid */
+            productId: string;
+        };
+        /** EvaShowCheckoutStepActionSchema */
+        EvaShowCheckoutStepActionSchema: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "SHOW_CHECKOUT_STEP";
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "review" | "delivery" | "payment";
         };
         /** SaraFallbackSchema */
         SaraFallbackSchema: {
@@ -3211,6 +3302,24 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    assistant_api_action_analytics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     assistant_api_failed_searches: {
         parameters: {
             query?: {

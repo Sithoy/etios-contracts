@@ -6,6 +6,27 @@
     "description": "Commerce product engine: catalog, inventory, customers, orders, payments, delivery."
   },
   "paths": {
+    "/api/assistant/analytics/actions": {
+      "get": {
+        "operationId": "assistant_api_action_analytics",
+        "summary": "Action Analytics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "description": "Summarize EVA action dispatch outcomes for the current tenant.",
+        "tags": [
+          "assistant"
+        ],
+        "security": [
+          {
+            "StaffAuth": []
+          }
+        ]
+      }
+    },
     "/api/assistant/analytics/failed-searches": {
       "get": {
         "operationId": "assistant_api_failed_searches",
@@ -3660,8 +3681,29 @@
           "actions": {
             "default": [],
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EvaNavigateActionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/EvaHighlightProductsActionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/EvaOpenProductActionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/EvaOpenCartActionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/EvaAddToCartActionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/EvaShowCheckoutStepActionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/EvaHandoffToHumanActionSchema"
+                }
+              ]
             },
             "title": "Actions",
             "type": "array"
@@ -3693,6 +3735,147 @@
           "message"
         ],
         "title": "ChatOutSchema",
+        "type": "object"
+      },
+      "EvaAddToCartActionSchema": {
+        "properties": {
+          "type": {
+            "const": "ADD_TO_CART",
+            "title": "Type",
+            "type": "string"
+          },
+          "variantId": {
+            "title": "Variantid",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "variantId",
+          "quantity"
+        ],
+        "title": "EvaAddToCartActionSchema",
+        "type": "object"
+      },
+      "EvaHandoffToHumanActionSchema": {
+        "properties": {
+          "type": {
+            "const": "HANDOFF_TO_HUMAN",
+            "title": "Type",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "reason"
+        ],
+        "title": "EvaHandoffToHumanActionSchema",
+        "type": "object"
+      },
+      "EvaHighlightProductsActionSchema": {
+        "properties": {
+          "type": {
+            "const": "HIGHLIGHT_PRODUCTS",
+            "title": "Type",
+            "type": "string"
+          },
+          "variantIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Variantids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "variantIds"
+        ],
+        "title": "EvaHighlightProductsActionSchema",
+        "type": "object"
+      },
+      "EvaNavigateActionSchema": {
+        "properties": {
+          "type": {
+            "const": "NAVIGATE",
+            "title": "Type",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "path"
+        ],
+        "title": "EvaNavigateActionSchema",
+        "type": "object"
+      },
+      "EvaOpenCartActionSchema": {
+        "properties": {
+          "type": {
+            "const": "OPEN_CART",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "EvaOpenCartActionSchema",
+        "type": "object"
+      },
+      "EvaOpenProductActionSchema": {
+        "properties": {
+          "type": {
+            "const": "OPEN_PRODUCT",
+            "title": "Type",
+            "type": "string"
+          },
+          "productId": {
+            "title": "Productid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "productId"
+        ],
+        "title": "EvaOpenProductActionSchema",
+        "type": "object"
+      },
+      "EvaShowCheckoutStepActionSchema": {
+        "properties": {
+          "type": {
+            "const": "SHOW_CHECKOUT_STEP",
+            "title": "Type",
+            "type": "string"
+          },
+          "step": {
+            "enum": [
+              "review",
+              "delivery",
+              "payment"
+            ],
+            "title": "Step",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "step"
+        ],
+        "title": "EvaShowCheckoutStepActionSchema",
         "type": "object"
       },
       "SaraFallbackSchema": {
