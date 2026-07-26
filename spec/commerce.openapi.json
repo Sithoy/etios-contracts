@@ -2604,6 +2604,113 @@
         ]
       }
     },
+    "/api/commerce/product-imports": {
+      "get": {
+        "operationId": "commerce_api_list_product_imports",
+        "summary": "List Product Imports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductImportStageListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/product-imports/stage": {
+      "post": {
+        "operationId": "commerce_api_stage_product_import",
+        "summary": "Stage Product Import",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductImportStageDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Parse and validate a CSV without changing live catalogue data.",
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductImportStageInSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/product-imports/{staging_id}": {
+      "get": {
+        "operationId": "commerce_api_get_product_import",
+        "summary": "Get Product Import",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "staging_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Staging Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductImportStageDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/products": {
       "post": {
         "operationId": "commerce_api_create_product",
@@ -5562,6 +5669,192 @@
           }
         },
         "title": "SubcategoryUpdateSchema",
+        "type": "object"
+      },
+      "ProductImportStageDetailSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "original_filename": {
+            "title": "Original Filename",
+            "type": "string"
+          },
+          "source_format": {
+            "title": "Source Format",
+            "type": "string"
+          },
+          "content_sha256": {
+            "title": "Content Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "row_count": {
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "valid_row_count": {
+            "title": "Valid Row Count",
+            "type": "integer"
+          },
+          "invalid_row_count": {
+            "title": "Invalid Row Count",
+            "type": "integer"
+          },
+          "proposed_changes": {
+            "additionalProperties": true,
+            "title": "Proposed Changes",
+            "type": "object"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "headers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headers",
+            "type": "array"
+          },
+          "normalized_rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Normalized Rows",
+            "type": "array"
+          },
+          "errors": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Errors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "original_filename",
+          "source_format",
+          "content_sha256",
+          "schema_version",
+          "status",
+          "row_count",
+          "valid_row_count",
+          "invalid_row_count",
+          "proposed_changes",
+          "created_by",
+          "created_at",
+          "headers",
+          "normalized_rows",
+          "errors"
+        ],
+        "title": "ProductImportStageDetailSchema",
+        "type": "object"
+      },
+      "ProductImportStageInSchema": {
+        "properties": {
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "content_base64": {
+            "title": "Content Base64",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content_base64"
+        ],
+        "title": "ProductImportStageInSchema",
+        "type": "object"
+      },
+      "ProductImportStageListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "original_filename": {
+            "title": "Original Filename",
+            "type": "string"
+          },
+          "source_format": {
+            "title": "Source Format",
+            "type": "string"
+          },
+          "content_sha256": {
+            "title": "Content Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "row_count": {
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "valid_row_count": {
+            "title": "Valid Row Count",
+            "type": "integer"
+          },
+          "invalid_row_count": {
+            "title": "Invalid Row Count",
+            "type": "integer"
+          },
+          "proposed_changes": {
+            "additionalProperties": true,
+            "title": "Proposed Changes",
+            "type": "object"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "original_filename",
+          "source_format",
+          "content_sha256",
+          "schema_version",
+          "status",
+          "row_count",
+          "valid_row_count",
+          "invalid_row_count",
+          "proposed_changes",
+          "created_by",
+          "created_at"
+        ],
+        "title": "ProductImportStageListSchema",
         "type": "object"
       },
       "ProductDetailSchema": {

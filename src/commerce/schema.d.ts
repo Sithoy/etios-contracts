@@ -835,6 +835,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/product-imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Product Imports */
+        get: operations["commerce_api_list_product_imports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/product-imports/stage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stage Product Import
+         * @description Parse and validate a CSV without changing live catalogue data.
+         */
+        post: operations["commerce_api_stage_product_import"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/product-imports/{staging_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Product Import */
+        get: operations["commerce_api_get_product_import"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/products": {
         parameters: {
             query?: never;
@@ -1884,6 +1938,93 @@ export interface components {
             category_id?: string | null;
             /** Is Active */
             is_active?: boolean | null;
+        };
+        /** ProductImportStageDetailSchema */
+        ProductImportStageDetailSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Original Filename */
+            original_filename: string;
+            /** Source Format */
+            source_format: string;
+            /** Content Sha256 */
+            content_sha256: string;
+            /** Schema Version */
+            schema_version: number;
+            /** Status */
+            status: string;
+            /** Row Count */
+            row_count: number;
+            /** Valid Row Count */
+            valid_row_count: number;
+            /** Invalid Row Count */
+            invalid_row_count: number;
+            /** Proposed Changes */
+            proposed_changes: {
+                [key: string]: unknown;
+            };
+            /** Created By */
+            created_by: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Headers */
+            headers: string[];
+            /** Normalized Rows */
+            normalized_rows: {
+                [key: string]: unknown;
+            }[];
+            /** Errors */
+            errors: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** ProductImportStageInSchema */
+        ProductImportStageInSchema: {
+            /** Filename */
+            filename: string;
+            /** Content Base64 */
+            content_base64: string;
+        };
+        /** ProductImportStageListSchema */
+        ProductImportStageListSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Original Filename */
+            original_filename: string;
+            /** Source Format */
+            source_format: string;
+            /** Content Sha256 */
+            content_sha256: string;
+            /** Schema Version */
+            schema_version: number;
+            /** Status */
+            status: string;
+            /** Row Count */
+            row_count: number;
+            /** Valid Row Count */
+            valid_row_count: number;
+            /** Invalid Row Count */
+            invalid_row_count: number;
+            /** Proposed Changes */
+            proposed_changes: {
+                [key: string]: unknown;
+            };
+            /** Created By */
+            created_by: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** ProductDetailSchema */
         ProductDetailSchema: {
@@ -4815,6 +4956,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    commerce_api_list_product_imports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductImportStageListSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_stage_product_import: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductImportStageInSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductImportStageDetailSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_get_product_import: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                staging_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductImportStageDetailSchema"];
+                };
             };
         };
     };
