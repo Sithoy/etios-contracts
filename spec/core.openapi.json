@@ -6,6 +6,164 @@
     "description": "Shared platform API for identity, tenancy, billing, notifications, and audit."
   },
   "paths": {
+    "/api/approvals/challenges": {
+      "post": {
+        "operationId": "apps_core_approvals_api_request_challenge",
+        "summary": "Request Challenge",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "approvals"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/approvals/challenges/{challenge_id}/approve": {
+      "post": {
+        "operationId": "apps_core_approvals_api_approve_action_challenge",
+        "summary": "Approve Action Challenge",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "challenge_id",
+            "schema": {
+              "title": "Challenge Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "approvals"
+        ],
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/approvals/challenges/{challenge_id}/verify": {
+      "post": {
+        "operationId": "apps_core_approvals_api_verify_action_challenge",
+        "summary": "Verify Action Challenge",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "challenge_id",
+            "schema": {
+              "title": "Challenge Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "approvals"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeVerifySchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/approvals/grants/consume": {
+      "post": {
+        "operationId": "apps_core_approvals_api_consume_action_grant",
+        "summary": "Consume Action Grant",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrantConsumeResultSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "approvals"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantConsumeSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "InternalServiceAuth": []
+          }
+        ]
+      }
+    },
     "/api/audit/logs": {
       "get": {
         "operationId": "apps_core_audit_api_list_audit_logs",
@@ -2229,6 +2387,125 @@
         "title": "AuditLogOutSchema",
         "type": "object"
       },
+      "ChallengeCreateSchema": {
+        "properties": {
+          "action_type": {
+            "title": "Action Type",
+            "type": "string"
+          },
+          "action_digest": {
+            "title": "Action Digest",
+            "type": "string"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "draft_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Id"
+          }
+        },
+        "required": [
+          "action_type",
+          "action_digest"
+        ],
+        "title": "ChallengeCreateSchema",
+        "type": "object"
+      },
+      "ChallengeSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "action_type": {
+            "title": "Action Type",
+            "type": "string"
+          },
+          "action_digest": {
+            "title": "Action Digest",
+            "type": "string"
+          },
+          "required_permission": {
+            "title": "Required Permission",
+            "type": "string"
+          },
+          "risk": {
+            "title": "Risk",
+            "type": "string"
+          },
+          "requires_approval": {
+            "title": "Requires Approval",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "delivery_hint": {
+            "title": "Delivery Hint",
+            "type": "string"
+          },
+          "grant_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grant Token"
+          }
+        },
+        "required": [
+          "id",
+          "action_type",
+          "action_digest",
+          "required_permission",
+          "risk",
+          "requires_approval",
+          "status",
+          "expires_at",
+          "delivery_hint"
+        ],
+        "title": "ChallengeSchema",
+        "type": "object"
+      },
+      "ChallengeVerifySchema": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "ChallengeVerifySchema",
+        "type": "object"
+      },
       "ChangePasswordSchema": {
         "properties": {
           "current_password": {
@@ -2286,6 +2563,83 @@
           "is_enabled"
         ],
         "title": "EntitlementSchema",
+        "type": "object"
+      },
+      "GrantConsumeResultSchema": {
+        "properties": {
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          },
+          "grant_id": {
+            "format": "uuid",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "challenge_id": {
+            "format": "uuid",
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "verified_at": {
+            "format": "date-time",
+            "title": "Verified At",
+            "type": "string"
+          },
+          "approved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          }
+        },
+        "required": [
+          "valid",
+          "grant_id",
+          "challenge_id",
+          "verified_at"
+        ],
+        "title": "GrantConsumeResultSchema",
+        "type": "object"
+      },
+      "GrantConsumeSchema": {
+        "properties": {
+          "grant_token": {
+            "title": "Grant Token",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": "string"
+          },
+          "action_type": {
+            "title": "Action Type",
+            "type": "string"
+          },
+          "action_digest": {
+            "title": "Action Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_token",
+          "tenant_id",
+          "actor_email",
+          "action_type",
+          "action_digest"
+        ],
+        "title": "GrantConsumeSchema",
         "type": "object"
       },
       "InternalSendSchema": {
@@ -4452,6 +4806,11 @@
       }
     },
     "securitySchemes": {
+      "InternalServiceAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Internal-Service-Token"
+      },
       "PermissionAuth": {
         "type": "http",
         "scheme": "bearer"

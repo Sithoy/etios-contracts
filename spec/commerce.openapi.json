@@ -1529,6 +1529,244 @@
         ]
       }
     },
+    "/api/commerce/inventory/batches": {
+      "get": {
+        "operationId": "commerce_api_list_inventory_batches",
+        "summary": "List Inventory Batches",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "variant_id",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Variant Id"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "default": "available",
+              "title": "Status",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "include_depleted",
+            "schema": {
+              "default": false,
+              "title": "Include Depleted",
+              "type": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InventoryBatchListSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/inventory/locations": {
+      "get": {
+        "operationId": "commerce_api_list_inventory_locations",
+        "summary": "List Inventory Locations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InventoryLocationStockSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/inventory/receive": {
+      "post": {
+        "operationId": "commerce_api_receive_inventory",
+        "summary": "Receive Inventory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryBatchSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryReceiveSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/inventory/summary": {
+      "get": {
+        "operationId": "commerce_api_inventory_summary",
+        "summary": "Inventory Summary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventorySummarySchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/inventory/sweep-expired": {
+      "post": {
+        "operationId": "commerce_api_sweep_expired_inventory",
+        "summary": "Sweep Expired Inventory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventorySweepOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventorySweepSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/inventory/transfer": {
+      "post": {
+        "operationId": "commerce_api_transfer_inventory",
+        "summary": "Transfer Inventory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryTransferOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryTransferSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/manufacturers": {
       "get": {
         "operationId": "commerce_api_list_manufacturers",
@@ -3419,10 +3657,24 @@
             ],
             "title": "Quickactions"
           },
+          "actions": {
+            "default": [],
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
           "handoff": {
             "default": false,
             "title": "Handoff",
             "type": "boolean"
+          },
+          "assistantName": {
+            "default": "EVA",
+            "title": "Assistantname",
+            "type": "string"
           },
           "fallback": {
             "anyOf": [
@@ -3547,6 +3799,18 @@
               }
             ],
             "title": "Cart Items"
+          },
+          "page_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Context"
           }
         },
         "required": [
@@ -4057,6 +4321,10 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -4064,13 +4332,39 @@
           "description": {
             "title": "Description",
             "type": "string"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "display_order": {
+            "title": "Display Order",
+            "type": "integer"
+          },
+          "product_count": {
+            "title": "Product Count",
+            "type": "integer"
           }
         },
         "required": [
           "id",
           "name",
+          "name_en",
           "slug",
-          "description"
+          "description",
+          "icon",
+          "image",
+          "is_active",
+          "display_order",
+          "product_count"
         ],
         "title": "CategoryListSchema",
         "type": "object"
@@ -4086,6 +4380,10 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -4093,6 +4391,18 @@
           "description": {
             "title": "Description",
             "type": "string"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
           },
           "display_order": {
             "title": "Display Order",
@@ -4102,8 +4412,12 @@
         "required": [
           "id",
           "name",
+          "name_en",
           "slug",
           "description",
+          "icon",
+          "image",
+          "is_active",
           "display_order"
         ],
         "title": "CategoryDetailSchema",
@@ -4114,6 +4428,17 @@
           "name": {
             "title": "Name",
             "type": "string"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
           },
           "slug": {
             "title": "Slug",
@@ -4129,6 +4454,28 @@
               }
             ],
             "title": "Description"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
           },
           "display_order": {
             "default": 0,
@@ -4156,6 +4503,17 @@
             ],
             "title": "Name"
           },
+          "name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
+          },
           "slug": {
             "anyOf": [
               {
@@ -4178,6 +4536,28 @@
             ],
             "title": "Description"
           },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
           "display_order": {
             "anyOf": [
               {
@@ -4188,6 +4568,17 @@
               }
             ],
             "title": "Display Order"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
           }
         },
         "title": "CategoryUpdateSchema",
@@ -4692,6 +5083,10 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -4721,6 +5116,10 @@
             "title": "Category Name",
             "type": "string"
           },
+          "category_name_en": {
+            "title": "Category Name En",
+            "type": "string"
+          },
           "product_count": {
             "title": "Product Count",
             "type": "integer"
@@ -4729,6 +5128,7 @@
         "required": [
           "id",
           "name",
+          "name_en",
           "slug",
           "description",
           "image",
@@ -4736,6 +5136,7 @@
           "is_active",
           "category_id",
           "category_name",
+          "category_name_en",
           "product_count"
         ],
         "title": "SubcategoryListSchema",
@@ -4752,6 +5153,10 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -4781,6 +5186,10 @@
             "title": "Category Name",
             "type": "string"
           },
+          "category_name_en": {
+            "title": "Category Name En",
+            "type": "string"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -4795,6 +5204,7 @@
         "required": [
           "id",
           "name",
+          "name_en",
           "slug",
           "description",
           "image",
@@ -4802,6 +5212,7 @@
           "is_active",
           "category_id",
           "category_name",
+          "category_name_en",
           "created_at",
           "updated_at"
         ],
@@ -4813,6 +5224,17 @@
           "name": {
             "title": "Name",
             "type": "string"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
           },
           "slug": {
             "title": "Slug",
@@ -4876,6 +5298,17 @@
               }
             ],
             "title": "Name"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
           },
           "slug": {
             "anyOf": [
@@ -4959,6 +5392,10 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -5005,6 +5442,17 @@
               }
             ],
             "title": "Category Name"
+          },
+          "category_name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name En"
           },
           "category_slug": {
             "anyOf": [
@@ -5063,6 +5511,17 @@
             ],
             "title": "Subcategory Name"
           },
+          "subcategory_name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Name En"
+          },
           "subcategory_slug": {
             "anyOf": [
               {
@@ -5085,6 +5544,7 @@
         "required": [
           "id",
           "name",
+          "name_en",
           "slug",
           "description",
           "type",
@@ -5093,11 +5553,13 @@
           "is_active",
           "category_id",
           "category_name",
+          "category_name_en",
           "category_slug",
           "brand_id",
           "brand_name",
           "subcategory_id",
           "subcategory_name",
+          "subcategory_name_en",
           "subcategory_slug",
           "variants"
         ],
@@ -5164,6 +5626,23 @@
             "title": "Min Stock",
             "type": "integer"
           },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "batch_number": {
+            "default": "",
+            "title": "Batch Number",
+            "type": "string"
+          },
           "weight": {
             "anyOf": [
               {
@@ -5219,6 +5698,17 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -5260,6 +5750,11 @@
               }
             ],
             "title": "Supplier"
+          },
+          "requires_expiry_tracking": {
+            "default": false,
+            "title": "Requires Expiry Tracking",
+            "type": "boolean"
           },
           "is_active": {
             "default": true,
@@ -5399,6 +5894,28 @@
             "title": "Min Stock",
             "type": "integer"
           },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "batch_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Number"
+          },
           "weight": {
             "anyOf": [
               {
@@ -5452,6 +5969,10 @@
             "title": "Name",
             "type": "string"
           },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -5498,6 +6019,17 @@
               }
             ],
             "title": "Category Name"
+          },
+          "category_name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name En"
           },
           "category_slug": {
             "anyOf": [
@@ -5556,6 +6088,17 @@
             ],
             "title": "Subcategory Name"
           },
+          "subcategory_name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subcategory Name En"
+          },
           "subcategory_slug": {
             "anyOf": [
               {
@@ -5590,6 +6133,7 @@
         "required": [
           "id",
           "name",
+          "name_en",
           "slug",
           "description",
           "type",
@@ -5598,11 +6142,13 @@
           "is_active",
           "category_id",
           "category_name",
+          "category_name_en",
           "category_slug",
           "brand_id",
           "brand_name",
           "subcategory_id",
           "subcategory_name",
+          "subcategory_name_en",
           "subcategory_slug",
           "starting_price",
           "variants"
@@ -5622,6 +6168,17 @@
               }
             ],
             "title": "Name"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
           },
           "slug": {
             "anyOf": [
@@ -5677,6 +6234,17 @@
               }
             ],
             "title": "Supplier"
+          },
+          "requires_expiry_tracking": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requires Expiry Tracking"
           },
           "is_active": {
             "anyOf": [
@@ -5866,6 +6434,28 @@
             "default": 5,
             "title": "Min Stock"
           },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "batch_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Number"
+          },
           "weight": {
             "anyOf": [
               {
@@ -6026,6 +6616,28 @@
             ],
             "title": "Min Stock"
           },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "batch_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Number"
+          },
           "weight": {
             "anyOf": [
               {
@@ -6140,6 +6752,23 @@
           "min_stock": {
             "title": "Min Stock",
             "type": "integer"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "batch_number": {
+            "default": "",
+            "title": "Batch Number",
+            "type": "string"
           },
           "weight": {
             "anyOf": [
@@ -6980,6 +7609,672 @@
         "title": "StockAdjustmentSchema",
         "type": "object"
       },
+      "InventoryBatchSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "batch_number": {
+            "title": "Batch Number",
+            "type": "string"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "purchase_cost": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchase Cost"
+          },
+          "supplier": {
+            "title": "Supplier",
+            "type": "string"
+          },
+          "received_quantity": {
+            "title": "Received Quantity",
+            "type": "integer"
+          },
+          "available_quantity": {
+            "title": "Available Quantity",
+            "type": "integer"
+          },
+          "location": {
+            "$ref": "#/components/schemas/InventoryLocationRefSchema"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "batch_number",
+          "variant_id",
+          "expiry_date",
+          "purchase_cost",
+          "supplier",
+          "received_quantity",
+          "available_quantity",
+          "location",
+          "status",
+          "received_at"
+        ],
+        "title": "InventoryBatchSchema",
+        "type": "object"
+      },
+      "InventoryLocationRefSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "title": "InventoryLocationRefSchema",
+        "type": "object"
+      },
+      "InventoryReceiveSchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "quantity": {
+            "exclusiveMinimum": 0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "batch_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Number"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "purchase_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchase Cost"
+          },
+          "supplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          }
+        },
+        "required": [
+          "variant_id",
+          "quantity"
+        ],
+        "title": "InventoryReceiveSchema",
+        "type": "object"
+      },
+      "InventoryTransferItemSchema": {
+        "properties": {
+          "batch_number": {
+            "title": "Batch Number",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "from_location": {
+            "title": "From Location",
+            "type": "string"
+          },
+          "to_location": {
+            "title": "To Location",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_number",
+          "quantity",
+          "from_location",
+          "to_location"
+        ],
+        "title": "InventoryTransferItemSchema",
+        "type": "object"
+      },
+      "InventoryTransferOutSchema": {
+        "properties": {
+          "transfers": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryTransferItemSchema"
+            },
+            "title": "Transfers",
+            "type": "array"
+          },
+          "stock": {
+            "title": "Stock",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "transfers",
+          "stock"
+        ],
+        "title": "InventoryTransferOutSchema",
+        "type": "object"
+      },
+      "InventoryTransferSchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "quantity": {
+            "exclusiveMinimum": 0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "from_location_id": {
+            "format": "uuid",
+            "title": "From Location Id",
+            "type": "string"
+          },
+          "to_location_id": {
+            "format": "uuid",
+            "title": "To Location Id",
+            "type": "string"
+          },
+          "batch_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "variant_id",
+          "quantity",
+          "from_location_id",
+          "to_location_id"
+        ],
+        "title": "InventoryTransferSchema",
+        "type": "object"
+      },
+      "InventorySweepItemSchema": {
+        "properties": {
+          "batch_number": {
+            "title": "Batch Number",
+            "type": "string"
+          },
+          "product": {
+            "title": "Product",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "expiry_date": {
+            "format": "date",
+            "title": "Expiry Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_number",
+          "product",
+          "sku",
+          "quantity",
+          "expiry_date"
+        ],
+        "title": "InventorySweepItemSchema",
+        "type": "object"
+      },
+      "InventorySweepOutSchema": {
+        "properties": {
+          "swept": {
+            "items": {
+              "$ref": "#/components/schemas/InventorySweepItemSchema"
+            },
+            "title": "Swept",
+            "type": "array"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "swept",
+          "count"
+        ],
+        "title": "InventorySweepOutSchema",
+        "type": "object"
+      },
+      "InventorySweepSchema": {
+        "properties": {
+          "variant_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Id"
+          }
+        },
+        "title": "InventorySweepSchema",
+        "type": "object"
+      },
+      "InventoryBatchListSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "batch_number": {
+            "title": "Batch Number",
+            "type": "string"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "purchase_cost": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchase Cost"
+          },
+          "supplier": {
+            "title": "Supplier",
+            "type": "string"
+          },
+          "received_quantity": {
+            "title": "Received Quantity",
+            "type": "integer"
+          },
+          "available_quantity": {
+            "title": "Available Quantity",
+            "type": "integer"
+          },
+          "location": {
+            "$ref": "#/components/schemas/InventoryLocationRefSchema"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "batch_number",
+          "variant_id",
+          "expiry_date",
+          "purchase_cost",
+          "supplier",
+          "received_quantity",
+          "available_quantity",
+          "location",
+          "status",
+          "received_at",
+          "product_name",
+          "sku"
+        ],
+        "title": "InventoryBatchListSchema",
+        "type": "object"
+      },
+      "InventoryLocationStockSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "is_sellable": {
+            "title": "Is Sellable",
+            "type": "boolean"
+          },
+          "display_order": {
+            "title": "Display Order",
+            "type": "integer"
+          },
+          "available_quantity": {
+            "title": "Available Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "is_sellable",
+          "display_order",
+          "available_quantity"
+        ],
+        "title": "InventoryLocationStockSchema",
+        "type": "object"
+      },
+      "ExpiringBatchSchema": {
+        "properties": {
+          "product": {
+            "title": "Product",
+            "type": "string"
+          },
+          "variant": {
+            "title": "Variant",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "batch_number": {
+            "title": "Batch Number",
+            "type": "string"
+          },
+          "expiry_date": {
+            "format": "date",
+            "title": "Expiry Date",
+            "type": "string"
+          },
+          "days_left": {
+            "title": "Days Left",
+            "type": "integer"
+          },
+          "available_quantity": {
+            "title": "Available Quantity",
+            "type": "integer"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product",
+          "variant",
+          "sku",
+          "batch_number",
+          "expiry_date",
+          "days_left",
+          "available_quantity",
+          "location"
+        ],
+        "title": "ExpiringBatchSchema",
+        "type": "object"
+      },
+      "InventorySummarySchema": {
+        "properties": {
+          "low_stock": {
+            "title": "Low Stock",
+            "type": "integer"
+          },
+          "out_of_stock": {
+            "title": "Out Of Stock",
+            "type": "integer"
+          },
+          "expiring_30d": {
+            "title": "Expiring 30D",
+            "type": "integer"
+          },
+          "expiring_30d_items": {
+            "items": {
+              "$ref": "#/components/schemas/ExpiringBatchSchema"
+            },
+            "title": "Expiring 30D Items",
+            "type": "array"
+          },
+          "expired": {
+            "title": "Expired",
+            "type": "integer"
+          },
+          "reserved_total": {
+            "title": "Reserved Total",
+            "type": "integer"
+          },
+          "stock_by_location": {
+            "items": {
+              "$ref": "#/components/schemas/LocationStockSchema"
+            },
+            "title": "Stock By Location",
+            "type": "array"
+          },
+          "recent_adjustments": {
+            "items": {
+              "$ref": "#/components/schemas/RecentAdjustmentSchema"
+            },
+            "title": "Recent Adjustments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "low_stock",
+          "out_of_stock",
+          "expiring_30d",
+          "expiring_30d_items",
+          "expired",
+          "reserved_total",
+          "stock_by_location",
+          "recent_adjustments"
+        ],
+        "title": "InventorySummarySchema",
+        "type": "object"
+      },
+      "LocationStockSchema": {
+        "properties": {
+          "location_id": {
+            "format": "uuid",
+            "title": "Location Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "location_id",
+          "name",
+          "type",
+          "quantity"
+        ],
+        "title": "LocationStockSchema",
+        "type": "object"
+      },
+      "RecentAdjustmentSchema": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "product": {
+            "title": "Product",
+            "type": "string"
+          },
+          "variant": {
+            "title": "Variant",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "reference_type": {
+            "title": "Reference Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "product",
+          "variant",
+          "quantity",
+          "reason",
+          "reference_type"
+        ],
+        "title": "RecentAdjustmentSchema",
+        "type": "object"
+      },
       "DailySalesSchema": {
         "properties": {
           "date": {
@@ -7423,6 +8718,10 @@
           "hours": {
             "title": "Hours",
             "type": "string"
+          },
+          "assistant_nickname": {
+            "title": "Assistant Nickname",
+            "type": "string"
           }
         },
         "required": [
@@ -7435,7 +8734,8 @@
           "address",
           "city",
           "country",
-          "hours"
+          "hours",
+          "assistant_nickname"
         ],
         "title": "StorefrontOutSchema",
         "type": "object"
@@ -7551,6 +8851,17 @@
               }
             ],
             "title": "Hours"
+          },
+          "assistant_nickname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assistant Nickname"
           }
         },
         "title": "StorefrontUpdateSchema",

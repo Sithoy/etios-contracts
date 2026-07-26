@@ -4,6 +4,74 @@
  */
 
 export interface paths {
+    "/api/approvals/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Challenge */
+        post: operations["apps_core_approvals_api_request_challenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/approvals/challenges/{challenge_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Action Challenge */
+        post: operations["apps_core_approvals_api_approve_action_challenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/approvals/challenges/{challenge_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Action Challenge */
+        post: operations["apps_core_approvals_api_verify_action_challenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/approvals/grants/consume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Consume Action Grant */
+        post: operations["apps_core_approvals_api_consume_action_grant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/audit/logs": {
         parameters: {
             query?: never;
@@ -964,6 +1032,51 @@ export interface components {
              */
             created_at: string;
         };
+        /** ChallengeCreateSchema */
+        ChallengeCreateSchema: {
+            /** Action Type */
+            action_type: string;
+            /** Action Digest */
+            action_digest: string;
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Draft Id */
+            draft_id?: string | null;
+        };
+        /** ChallengeSchema */
+        ChallengeSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Action Type */
+            action_type: string;
+            /** Action Digest */
+            action_digest: string;
+            /** Required Permission */
+            required_permission: string;
+            /** Risk */
+            risk: string;
+            /** Requires Approval */
+            requires_approval: boolean;
+            /** Status */
+            status: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Delivery Hint */
+            delivery_hint: string;
+            /** Grant Token */
+            grant_token?: string | null;
+        };
+        /** ChallengeVerifySchema */
+        ChallengeVerifySchema: {
+            /** Code */
+            code: string;
+        };
         /** ChangePasswordSchema */
         ChangePasswordSchema: {
             /** Current Password */
@@ -986,6 +1099,44 @@ export interface components {
             module_slug: string;
             /** Is Enabled */
             is_enabled: boolean;
+        };
+        /** GrantConsumeResultSchema */
+        GrantConsumeResultSchema: {
+            /** Valid */
+            valid: boolean;
+            /**
+             * Grant Id
+             * Format: uuid
+             */
+            grant_id: string;
+            /**
+             * Challenge Id
+             * Format: uuid
+             */
+            challenge_id: string;
+            /**
+             * Verified At
+             * Format: date-time
+             */
+            verified_at: string;
+            /** Approved At */
+            approved_at?: string | null;
+        };
+        /** GrantConsumeSchema */
+        GrantConsumeSchema: {
+            /** Grant Token */
+            grant_token: string;
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+            /** Actor Email */
+            actor_email: string;
+            /** Action Type */
+            action_type: string;
+            /** Action Digest */
+            action_digest: string;
         };
         /** InternalSendSchema */
         InternalSendSchema: {
@@ -1818,6 +1969,102 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    apps_core_approvals_api_request_challenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChallengeCreateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeSchema"];
+                };
+            };
+        };
+    };
+    apps_core_approvals_api_approve_action_challenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeSchema"];
+                };
+            };
+        };
+    };
+    apps_core_approvals_api_verify_action_challenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChallengeVerifySchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeSchema"];
+                };
+            };
+        };
+    };
+    apps_core_approvals_api_consume_action_grant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrantConsumeSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrantConsumeResultSchema"];
+                };
+            };
+        };
+    };
     apps_core_audit_api_list_audit_logs: {
         parameters: {
             query?: {

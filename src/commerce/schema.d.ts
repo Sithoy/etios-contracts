@@ -468,6 +468,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/inventory/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Inventory Batches */
+        get: operations["commerce_api_list_inventory_batches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/inventory/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Inventory Locations */
+        get: operations["commerce_api_list_inventory_locations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/inventory/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Inventory */
+        post: operations["commerce_api_receive_inventory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/inventory/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inventory Summary */
+        get: operations["commerce_api_inventory_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/inventory/sweep-expired": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sweep Expired Inventory */
+        post: operations["commerce_api_sweep_expired_inventory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/inventory/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Transfer Inventory */
+        post: operations["commerce_api_transfer_inventory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/manufacturers": {
         parameters: {
             query?: never;
@@ -1050,10 +1152,22 @@ export interface components {
                 [key: string]: unknown;
             }[] | null;
             /**
+             * Actions
+             * @default []
+             */
+            actions: {
+                [key: string]: unknown;
+            }[];
+            /**
              * Handoff
              * @default false
              */
             handoff: boolean;
+            /**
+             * Assistantname
+             * @default EVA
+             */
+            assistantName: string;
             fallback?: components["schemas"]["SaraFallbackSchema"] | null;
         };
         /** SaraFallbackSchema */
@@ -1086,6 +1200,10 @@ export interface components {
             customer_id?: string | null;
             /** Cart Items */
             cart_items?: components["schemas"]["CartItemSchema"][] | null;
+            /** Page Context */
+            page_context?: {
+                [key: string]: unknown;
+            } | null;
         };
         /** AssistantConversationListSchema */
         AssistantConversationListSchema: {
@@ -1309,10 +1427,22 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Name En */
+            name_en: string;
             /** Slug */
             slug: string;
             /** Description */
             description: string;
+            /** Icon */
+            icon: string;
+            /** Image */
+            image: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Display Order */
+            display_order: number;
+            /** Product Count */
+            product_count: number;
         };
         /** CategoryDetailSchema */
         CategoryDetailSchema: {
@@ -1323,10 +1453,18 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Name En */
+            name_en: string;
             /** Slug */
             slug: string;
             /** Description */
             description: string;
+            /** Icon */
+            icon: string;
+            /** Image */
+            image: string;
+            /** Is Active */
+            is_active: boolean;
             /** Display Order */
             display_order: number;
         };
@@ -1334,10 +1472,16 @@ export interface components {
         CategoryCreateSchema: {
             /** Name */
             name: string;
+            /** Name En */
+            name_en?: string | null;
             /** Slug */
             slug: string;
             /** Description */
             description?: string | null;
+            /** Icon */
+            icon?: string | null;
+            /** Image */
+            image?: string | null;
             /**
              * Display Order
              * @default 0
@@ -1348,12 +1492,20 @@ export interface components {
         CategoryUpdateSchema: {
             /** Name */
             name?: string | null;
+            /** Name En */
+            name_en?: string | null;
             /** Slug */
             slug?: string | null;
             /** Description */
             description?: string | null;
+            /** Icon */
+            icon?: string | null;
+            /** Image */
+            image?: string | null;
             /** Display Order */
             display_order?: number | null;
+            /** Is Active */
+            is_active?: boolean | null;
         };
         /** ManufacturerListSchema */
         ManufacturerListSchema: {
@@ -1530,6 +1682,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Name En */
+            name_en: string;
             /** Slug */
             slug: string;
             /** Description */
@@ -1547,6 +1701,8 @@ export interface components {
             category_id: string;
             /** Category Name */
             category_name: string;
+            /** Category Name En */
+            category_name_en: string;
             /** Product Count */
             product_count: number;
         };
@@ -1559,6 +1715,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Name En */
+            name_en: string;
             /** Slug */
             slug: string;
             /** Description */
@@ -1576,6 +1734,8 @@ export interface components {
             category_id: string;
             /** Category Name */
             category_name: string;
+            /** Category Name En */
+            category_name_en: string;
             /**
              * Created At
              * Format: date-time
@@ -1591,6 +1751,8 @@ export interface components {
         SubcategoryCreateSchema: {
             /** Name */
             name: string;
+            /** Name En */
+            name_en?: string | null;
             /** Slug */
             slug: string;
             /** Description */
@@ -1617,6 +1779,8 @@ export interface components {
         SubcategoryUpdateSchema: {
             /** Name */
             name?: string | null;
+            /** Name En */
+            name_en?: string | null;
             /** Slug */
             slug?: string | null;
             /** Description */
@@ -1639,6 +1803,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Name En */
+            name_en: string;
             /** Slug */
             slug: string;
             /** Description */
@@ -1655,6 +1821,8 @@ export interface components {
             category_id: string | null;
             /** Category Name */
             category_name: string | null;
+            /** Category Name En */
+            category_name_en: string | null;
             /** Category Slug */
             category_slug: string | null;
             /** Brand Id */
@@ -1665,6 +1833,8 @@ export interface components {
             subcategory_id: string | null;
             /** Subcategory Name */
             subcategory_name: string | null;
+            /** Subcategory Name En */
+            subcategory_name_en: string | null;
             /** Subcategory Slug */
             subcategory_slug: string | null;
             /** Variants */
@@ -1699,6 +1869,13 @@ export interface components {
             available_stock: number;
             /** Min Stock */
             min_stock: number;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /**
+             * Batch Number
+             * @default
+             */
+            batch_number: string;
             /** Weight */
             weight: string | null;
             /** Images */
@@ -1712,6 +1889,8 @@ export interface components {
         ProductCreateSchema: {
             /** Name */
             name: string;
+            /** Name En */
+            name_en?: string | null;
             /** Slug */
             slug: string;
             /** Description */
@@ -1725,6 +1904,11 @@ export interface components {
             image?: string | null;
             /** Supplier */
             supplier?: string | null;
+            /**
+             * Requires Expiry Tracking
+             * @default false
+             */
+            requires_expiry_tracking: boolean;
             /**
              * Is Active
              * @default true
@@ -1771,6 +1955,10 @@ export interface components {
              * @default 5
              */
             min_stock: number;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Batch Number */
+            batch_number?: string | null;
             /** Weight */
             weight?: number | string | null;
             /**
@@ -1798,6 +1986,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Name En */
+            name_en: string;
             /** Slug */
             slug: string;
             /** Description */
@@ -1814,6 +2004,8 @@ export interface components {
             category_id: string | null;
             /** Category Name */
             category_name: string | null;
+            /** Category Name En */
+            category_name_en: string | null;
             /** Category Slug */
             category_slug: string | null;
             /** Brand Id */
@@ -1824,6 +2016,8 @@ export interface components {
             subcategory_id: string | null;
             /** Subcategory Name */
             subcategory_name: string | null;
+            /** Subcategory Name En */
+            subcategory_name_en: string | null;
             /** Subcategory Slug */
             subcategory_slug: string | null;
             /** Starting Price */
@@ -1835,6 +2029,8 @@ export interface components {
         ProductUpdateSchema: {
             /** Name */
             name?: string | null;
+            /** Name En */
+            name_en?: string | null;
             /** Slug */
             slug?: string | null;
             /** Description */
@@ -1845,6 +2041,8 @@ export interface components {
             image?: string | null;
             /** Supplier */
             supplier?: string | null;
+            /** Requires Expiry Tracking */
+            requires_expiry_tracking?: boolean | null;
             /** Is Active */
             is_active?: boolean | null;
             /** Category Id */
@@ -1884,6 +2082,10 @@ export interface components {
              * @default 5
              */
             min_stock: number | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Batch Number */
+            batch_number?: string | null;
             /** Weight */
             weight?: number | string | null;
             /**
@@ -1922,6 +2124,10 @@ export interface components {
             stock?: number | null;
             /** Min Stock */
             min_stock?: number | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Batch Number */
+            batch_number?: string | null;
             /** Weight */
             weight?: number | string | null;
             /** Images */
@@ -1960,6 +2166,13 @@ export interface components {
             available_stock: number;
             /** Min Stock */
             min_stock: number;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /**
+             * Batch Number
+             * @default
+             */
+            batch_number: string;
             /** Weight */
             weight: string | null;
             /** Images */
@@ -2236,6 +2449,266 @@ export interface components {
              */
             reason: string | null;
         };
+        /** InventoryBatchSchema */
+        InventoryBatchSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Batch Number */
+            batch_number: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Expiry Date */
+            expiry_date: string | null;
+            /** Purchase Cost */
+            purchase_cost: string | null;
+            /** Supplier */
+            supplier: string;
+            /** Received Quantity */
+            received_quantity: number;
+            /** Available Quantity */
+            available_quantity: number;
+            location: components["schemas"]["InventoryLocationRefSchema"];
+            /** Status */
+            status: string;
+            /**
+             * Received At
+             * Format: date-time
+             */
+            received_at: string;
+        };
+        /** InventoryLocationRefSchema */
+        InventoryLocationRefSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+        };
+        /** InventoryReceiveSchema */
+        InventoryReceiveSchema: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Quantity */
+            quantity: number;
+            /** Batch Number */
+            batch_number?: string | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Purchase Cost */
+            purchase_cost?: number | string | null;
+            /** Supplier */
+            supplier?: string | null;
+            /** Location Id */
+            location_id?: string | null;
+        };
+        /** InventoryTransferItemSchema */
+        InventoryTransferItemSchema: {
+            /** Batch Number */
+            batch_number: string;
+            /** Quantity */
+            quantity: number;
+            /** From Location */
+            from_location: string;
+            /** To Location */
+            to_location: string;
+        };
+        /** InventoryTransferOutSchema */
+        InventoryTransferOutSchema: {
+            /** Transfers */
+            transfers: components["schemas"]["InventoryTransferItemSchema"][];
+            /** Stock */
+            stock: number;
+        };
+        /** InventoryTransferSchema */
+        InventoryTransferSchema: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Quantity */
+            quantity: number;
+            /**
+             * From Location Id
+             * Format: uuid
+             */
+            from_location_id: string;
+            /**
+             * To Location Id
+             * Format: uuid
+             */
+            to_location_id: string;
+            /** Batch Id */
+            batch_id?: string | null;
+            /** Reason */
+            reason?: string | null;
+        };
+        /** InventorySweepItemSchema */
+        InventorySweepItemSchema: {
+            /** Batch Number */
+            batch_number: string;
+            /** Product */
+            product: string;
+            /** Sku */
+            sku: string;
+            /** Quantity */
+            quantity: number;
+            /**
+             * Expiry Date
+             * Format: date
+             */
+            expiry_date: string;
+        };
+        /** InventorySweepOutSchema */
+        InventorySweepOutSchema: {
+            /** Swept */
+            swept: components["schemas"]["InventorySweepItemSchema"][];
+            /** Count */
+            count: number;
+        };
+        /** InventorySweepSchema */
+        InventorySweepSchema: {
+            /** Variant Id */
+            variant_id?: string | null;
+        };
+        /** InventoryBatchListSchema */
+        InventoryBatchListSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Batch Number */
+            batch_number: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Expiry Date */
+            expiry_date: string | null;
+            /** Purchase Cost */
+            purchase_cost: string | null;
+            /** Supplier */
+            supplier: string;
+            /** Received Quantity */
+            received_quantity: number;
+            /** Available Quantity */
+            available_quantity: number;
+            location: components["schemas"]["InventoryLocationRefSchema"];
+            /** Status */
+            status: string;
+            /**
+             * Received At
+             * Format: date-time
+             */
+            received_at: string;
+            /** Product Name */
+            product_name: string;
+            /** Sku */
+            sku: string;
+        };
+        /** InventoryLocationStockSchema */
+        InventoryLocationStockSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+            /** Is Sellable */
+            is_sellable: boolean;
+            /** Display Order */
+            display_order: number;
+            /** Available Quantity */
+            available_quantity: number;
+        };
+        /** ExpiringBatchSchema */
+        ExpiringBatchSchema: {
+            /** Product */
+            product: string;
+            /** Variant */
+            variant: string;
+            /** Sku */
+            sku: string;
+            /** Batch Number */
+            batch_number: string;
+            /**
+             * Expiry Date
+             * Format: date
+             */
+            expiry_date: string;
+            /** Days Left */
+            days_left: number;
+            /** Available Quantity */
+            available_quantity: number;
+            /** Location */
+            location: string;
+        };
+        /** InventorySummarySchema */
+        InventorySummarySchema: {
+            /** Low Stock */
+            low_stock: number;
+            /** Out Of Stock */
+            out_of_stock: number;
+            /** Expiring 30D */
+            expiring_30d: number;
+            /** Expiring 30D Items */
+            expiring_30d_items: components["schemas"]["ExpiringBatchSchema"][];
+            /** Expired */
+            expired: number;
+            /** Reserved Total */
+            reserved_total: number;
+            /** Stock By Location */
+            stock_by_location: components["schemas"]["LocationStockSchema"][];
+            /** Recent Adjustments */
+            recent_adjustments: components["schemas"]["RecentAdjustmentSchema"][];
+        };
+        /** LocationStockSchema */
+        LocationStockSchema: {
+            /**
+             * Location Id
+             * Format: uuid
+             */
+            location_id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+            /** Quantity */
+            quantity: number;
+        };
+        /** RecentAdjustmentSchema */
+        RecentAdjustmentSchema: {
+            /** Created At */
+            created_at: string;
+            /** Product */
+            product: string;
+            /** Variant */
+            variant: string;
+            /** Quantity */
+            quantity: number;
+            /** Reason */
+            reason: string;
+            /** Reference Type */
+            reference_type: string;
+        };
         /** DailySalesSchema */
         DailySalesSchema: {
             /** Date */
@@ -2416,6 +2889,8 @@ export interface components {
             country: string;
             /** Hours */
             hours: string;
+            /** Assistant Nickname */
+            assistant_nickname: string;
         };
         /** StorefrontUpdateSchema */
         StorefrontUpdateSchema: {
@@ -2439,6 +2914,8 @@ export interface components {
             country?: string | null;
             /** Hours */
             hours?: string | null;
+            /** Assistant Nickname */
+            assistant_nickname?: string | null;
         };
         /** DeliveryZoneSchema */
         DeliveryZoneSchema: {
@@ -3695,6 +4172,142 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductVariantSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_list_inventory_batches: {
+        parameters: {
+            query?: {
+                variant_id?: string | null;
+                status?: string;
+                include_depleted?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryBatchListSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_list_inventory_locations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryLocationStockSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_receive_inventory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryReceiveSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryBatchSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_inventory_summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventorySummarySchema"];
+                };
+            };
+        };
+    };
+    commerce_api_sweep_expired_inventory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventorySweepSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventorySweepOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_transfer_inventory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryTransferSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryTransferOutSchema"];
                 };
             };
         };
