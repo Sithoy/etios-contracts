@@ -2492,6 +2492,43 @@
         ]
       }
     },
+    "/api/commerce/pos/sales": {
+      "post": {
+        "operationId": "commerce_api_create_pos_sale",
+        "summary": "Create Pos Sale",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhysicalSaleCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/product-filter-counts": {
       "get": {
         "operationId": "commerce_api_product_filter_counts",
@@ -7446,6 +7483,14 @@
               }
             ],
             "title": "Variant Stock"
+          },
+          "picking": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StockReservationOutSchema"
+            },
+            "title": "Picking",
+            "type": "array"
           }
         },
         "required": [
@@ -7470,6 +7515,10 @@
           },
           "order_number": {
             "title": "Order Number",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
             "type": "string"
           },
           "status": {
@@ -7597,6 +7646,7 @@
         "required": [
           "id",
           "order_number",
+          "source",
           "status",
           "payment_status",
           "delivery_status",
@@ -7662,6 +7712,59 @@
           "created_at"
         ],
         "title": "PaymentOutSchema",
+        "type": "object"
+      },
+      "StockReservationOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "batch_id": {
+            "format": "uuid",
+            "title": "Batch Id",
+            "type": "string"
+          },
+          "batch_number": {
+            "title": "Batch Number",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "batch_id",
+          "batch_number",
+          "quantity",
+          "expiry_date",
+          "location",
+          "status"
+        ],
+        "title": "StockReservationOutSchema",
         "type": "object"
       },
       "OrderCreateSchema": {
@@ -8015,6 +8118,92 @@
           "amount"
         ],
         "title": "PaymentConfirmSchema",
+        "type": "object"
+      },
+      "PhysicalSaleCreateSchema": {
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "payment_method": {
+            "default": "cash",
+            "title": "Payment Method",
+            "type": "string"
+          },
+          "amount_tendered": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Tendered"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PhysicalSaleItemSchema"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "items"
+        ],
+        "title": "PhysicalSaleCreateSchema",
+        "type": "object"
+      },
+      "PhysicalSaleItemSchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "quantity": {
+            "exclusiveMinimum": 0,
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "variant_id",
+          "quantity"
+        ],
+        "title": "PhysicalSaleItemSchema",
         "type": "object"
       },
       "DriverListSchema": {

@@ -818,6 +818,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/pos/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Pos Sale */
+        post: operations["commerce_api_create_pos_sale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/product-filter-counts": {
         parameters: {
             query?: never;
@@ -2468,6 +2485,11 @@ export interface components {
             total: string;
             /** Variant Stock */
             variant_stock?: number | null;
+            /**
+             * Picking
+             * @default []
+             */
+            picking: components["schemas"]["StockReservationOutSchema"][];
         };
         /** OrderOutSchema */
         OrderOutSchema: {
@@ -2478,6 +2500,8 @@ export interface components {
             id: string;
             /** Order Number */
             order_number: string;
+            /** Source */
+            source: string;
             /** Status */
             status: string;
             /** Payment Status */
@@ -2539,6 +2563,29 @@ export interface components {
             reference: string;
             /** Created At */
             created_at: string;
+        };
+        /** StockReservationOutSchema */
+        StockReservationOutSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Batch Id
+             * Format: uuid
+             */
+            batch_id: string;
+            /** Batch Number */
+            batch_number: string;
+            /** Quantity */
+            quantity: number;
+            /** Expiry Date */
+            expiry_date: string | null;
+            /** Location */
+            location: string;
+            /** Status */
+            status: string;
         };
         /** OrderCreateSchema */
         OrderCreateSchema: {
@@ -2655,6 +2702,34 @@ export interface components {
              * @default
              */
             reference: string | null;
+        };
+        /** PhysicalSaleCreateSchema */
+        PhysicalSaleCreateSchema: {
+            /** Idempotency Key */
+            idempotency_key: string;
+            /**
+             * Payment Method
+             * @default cash
+             */
+            payment_method: string;
+            /** Amount Tendered */
+            amount_tendered?: number | string | null;
+            /** Reference */
+            reference?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Items */
+            items: components["schemas"]["PhysicalSaleItemSchema"][];
+        };
+        /** PhysicalSaleItemSchema */
+        PhysicalSaleItemSchema: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Quantity */
+            quantity: number;
         };
         /** DriverListSchema */
         DriverListSchema: {
@@ -4921,6 +4996,30 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["PaymentConfirmSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_create_pos_sale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhysicalSaleCreateSchema"];
             };
         };
         responses: {
