@@ -2180,8 +2180,9 @@ export interface components {
             /**
              * Stock
              * @default 0
+             * @constant
              */
-            stock: number;
+            stock: 0;
             /**
              * Min Stock
              * @default 5
@@ -2308,7 +2309,7 @@ export interface components {
             /** Compare Price */
             compare_price?: number | string | null;
             /** Stock */
-            stock?: number | null;
+            stock?: 0 | null;
             /**
              * Min Stock
              * @default 5
@@ -2353,7 +2354,7 @@ export interface components {
             /** Compare Price */
             compare_price?: number | string | null;
             /** Stock */
-            stock?: number | null;
+            stock?: 0 | null;
             /** Min Stock */
             min_stock?: number | null;
             /** Expiry Date */

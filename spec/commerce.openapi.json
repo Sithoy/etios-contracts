@@ -6361,6 +6361,7 @@
             "title": "Compare Price"
           },
           "stock": {
+            "const": 0,
             "default": 0,
             "title": "Stock",
             "type": "integer"
@@ -6890,6 +6891,7 @@
           "stock": {
             "anyOf": [
               {
+                "const": 0,
                 "type": "integer"
               },
               {
@@ -7073,6 +7075,7 @@
           "stock": {
             "anyOf": [
               {
+                "const": 0,
                 "type": "integer"
               },
               {

@@ -1,6 +1,6 @@
 {
   "name": "@etios/contracts",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Versioned API contracts and typed clients for ETIOS services.",
   "license": "UNLICENSED",
   "type": "module",
