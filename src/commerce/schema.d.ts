@@ -522,6 +522,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/inventory/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Inventory Movements */
+        get: operations["commerce_api_list_inventory_movements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/inventory/receive": {
         parameters: {
             query?: never;
@@ -2821,6 +2838,8 @@ export interface components {
             supplier?: string | null;
             /** Location Id */
             location_id?: string | null;
+            /** Reason */
+            reason?: string | null;
         };
         /** InventoryTransferItemSchema */
         InventoryTransferItemSchema: {
@@ -2946,6 +2965,47 @@ export interface components {
             display_order: number;
             /** Available Quantity */
             available_quantity: number;
+        };
+        /** StockMovementOutSchema */
+        StockMovementOutSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Type */
+            type: string;
+            /** Quantity */
+            quantity: number;
+            /** Previous Stock */
+            previous_stock: number;
+            /** New Stock */
+            new_stock: number;
+            /** Reason */
+            reason: string;
+            /** Reference Type */
+            reference_type: string;
+            /** Reference Id */
+            reference_id: string;
+            /** Actor Name */
+            actor_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Product Name */
+            product_name: string;
+            /** Variant Name */
+            variant_name: string;
+            /** Sku */
+            sku: string;
+            /** Batch Number */
+            batch_number: string | null;
+            /** From Location */
+            from_location: string | null;
+            /** To Location */
+            to_location: string | null;
         };
         /** ExpiringBatchSchema */
         ExpiringBatchSchema: {
@@ -4542,6 +4602,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InventoryLocationStockSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_list_inventory_movements: {
+        parameters: {
+            query?: {
+                variant_id?: string | null;
+                movement_type?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockMovementOutSchema"][];
                 };
             };
         };

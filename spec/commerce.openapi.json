@@ -1650,6 +1650,75 @@
         ]
       }
     },
+    "/api/commerce/inventory/movements": {
+      "get": {
+        "operationId": "commerce_api_list_inventory_movements",
+        "summary": "List Inventory Movements",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "variant_id",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Variant Id"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "movement_type",
+            "schema": {
+              "default": "",
+              "title": "Movement Type",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 100,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StockMovementOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/inventory/receive": {
       "post": {
         "operationId": "commerce_api_receive_inventory",
@@ -8454,6 +8523,17 @@
               }
             ],
             "title": "Location Id"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
           }
         },
         "required": [
@@ -8768,6 +8848,117 @@
           "available_quantity"
         ],
         "title": "InventoryLocationStockSchema",
+        "type": "object"
+      },
+      "StockMovementOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "previous_stock": {
+            "title": "Previous Stock",
+            "type": "integer"
+          },
+          "new_stock": {
+            "title": "New Stock",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "reference_type": {
+            "title": "Reference Type",
+            "type": "string"
+          },
+          "reference_id": {
+            "title": "Reference Id",
+            "type": "string"
+          },
+          "actor_name": {
+            "title": "Actor Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "variant_name": {
+            "title": "Variant Name",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "batch_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Number"
+          },
+          "from_location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Location"
+          },
+          "to_location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Location"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "quantity",
+          "previous_stock",
+          "new_stock",
+          "reason",
+          "reference_type",
+          "reference_id",
+          "actor_name",
+          "created_at",
+          "product_name",
+          "variant_name",
+          "sku",
+          "batch_number",
+          "from_location",
+          "to_location"
+        ],
+        "title": "StockMovementOutSchema",
         "type": "object"
       },
       "ExpiringBatchSchema": {
