@@ -3194,6 +3194,40 @@
         ]
       }
     },
+    "/api/commerce/pos/shifts/latest-closed": {
+      "get": {
+        "operationId": "commerce_api_get_latest_closed_pos_shift",
+        "summary": "Get Latest Closed Pos Shift",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SalesShiftOutSchema"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/product-filter-counts": {
       "get": {
         "operationId": "commerce_api_product_filter_counts",
@@ -9280,6 +9314,21 @@
             "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Refund Total",
             "type": "string"
+          },
+          "gross_sales": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Gross Sales",
+            "type": "string"
+          },
+          "discount_total": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Discount Total",
+            "type": "string"
+          },
+          "closing_report": {
+            "additionalProperties": true,
+            "title": "Closing Report",
+            "type": "object"
           }
         },
         "required": [
@@ -9305,7 +9354,10 @@
           "cancelled_held_sales_count",
           "cancelled_sales_count",
           "refund_count",
-          "refund_total"
+          "refund_total",
+          "gross_sales",
+          "discount_total",
+          "closing_report"
         ],
         "title": "SalesShiftOutSchema",
         "type": "object"

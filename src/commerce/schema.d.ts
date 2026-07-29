@@ -1092,6 +1092,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/pos/shifts/latest-closed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Latest Closed Pos Shift */
+        get: operations["commerce_api_get_latest_closed_pos_shift"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/product-filter-counts": {
         parameters: {
             query?: never;
@@ -3117,6 +3134,14 @@ export interface components {
             refund_count: number;
             /** Refund Total */
             refund_total: string;
+            /** Gross Sales */
+            gross_sales: string;
+            /** Discount Total */
+            discount_total: string;
+            /** Closing Report */
+            closing_report: {
+                [key: string]: unknown;
+            };
         };
         /** POSManagerActionSchema */
         POSManagerActionSchema: {
@@ -5990,6 +6015,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SalesShiftOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_get_latest_closed_pos_shift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesShiftOutSchema"] | null;
                 };
             };
         };
