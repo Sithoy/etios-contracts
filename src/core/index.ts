@@ -41,6 +41,19 @@ export interface CoreServiceTokenResponse {
   service_token: string;
 }
 
+export interface CoreActionChallenge {
+  id: string;
+  action_type: string;
+  action_digest: string;
+  required_permission: string;
+  risk: string;
+  requires_approval: boolean;
+  status: string;
+  expires_at: string;
+  delivery_hint: string;
+  grant_token?: string | null;
+}
+
 export interface CorePermission {
   id: string;
   codename: string;
@@ -104,6 +117,35 @@ export function createCoreClient(config: EtiosClientConfig) {
       etiosFetch<CoreServiceTokenResponse>(config, "/api/auth/service-token", {
         method: "POST",
       }),
+
+    requestActionChallenge: (
+      actionType: string,
+      actionDigest: string,
+    ): Promise<EtiosResult<CoreActionChallenge>> =>
+      etiosFetch(config, "/api/approvals/challenges", {
+        method: "POST",
+        body: {
+          action_type: actionType,
+          action_digest: actionDigest,
+        },
+      }),
+
+    approveActionChallengeWithPassword: (
+      challengeId: string,
+      managerEmail: string,
+      managerPassword: string,
+    ): Promise<EtiosResult<CoreActionChallenge>> =>
+      etiosFetch(
+        config,
+        `/api/approvals/challenges/${encodeURIComponent(challengeId)}/approve-with-password`,
+        {
+          method: "POST",
+          body: {
+            manager_email: managerEmail,
+            manager_password: managerPassword,
+          },
+        },
+      ),
 
     logout: (): Promise<EtiosResult<{ detail: string }>> =>
       etiosFetch(config, "/api/auth/logout", { method: "POST" }),

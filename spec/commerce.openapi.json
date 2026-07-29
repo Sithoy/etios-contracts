@@ -1550,6 +1550,43 @@
         ]
       }
     },
+    "/api/commerce/inventory/approval-digest": {
+      "post": {
+        "operationId": "commerce_api_create_inventory_approval_digest",
+        "summary": "Create Inventory Approval Digest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/POSApprovalDigestOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POSApprovalDigestSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/inventory/batches": {
       "get": {
         "operationId": "commerce_api_list_inventory_batches",
@@ -2561,6 +2598,332 @@
         ]
       }
     },
+    "/api/commerce/pos/approval-digest": {
+      "post": {
+        "operationId": "commerce_api_create_pos_approval_digest",
+        "summary": "Create Pos Approval Digest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/POSApprovalDigestOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POSApprovalDigestSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/availability": {
+      "get": {
+        "operationId": "commerce_api_get_pos_availability",
+        "summary": "Get Pos Availability",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/POSAvailabilitySchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/cash-drawer/open": {
+      "post": {
+        "operationId": "commerce_api_open_pos_cash_drawer",
+        "summary": "Open Pos Cash Drawer",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesShiftOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POSManagerActionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/held-sales": {
+      "get": {
+        "operationId": "commerce_api_list_pos_held_sales",
+        "summary": "List Pos Held Sales",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HeldSaleOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "commerce_api_create_pos_held_sale",
+        "summary": "Create Pos Held Sale",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeldSaleOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeldSaleCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/held-sales/{sale_id}": {
+      "delete": {
+        "operationId": "commerce_api_cancel_pos_held_sale",
+        "summary": "Cancel Pos Held Sale",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Sale Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeldSaleOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/held-sales/{sale_id}/resume": {
+      "post": {
+        "operationId": "commerce_api_resume_pos_held_sale",
+        "summary": "Resume Pos Held Sale",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Sale Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeldSaleOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/orders": {
+      "get": {
+        "operationId": "commerce_api_list_pos_online_orders",
+        "summary": "List Pos Online Orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/orders/{order_id}/actions": {
+      "post": {
+        "operationId": "commerce_api_apply_pos_online_order_action",
+        "summary": "Apply Pos Online Order Action",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POSOrderActionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/pos/sales": {
       "post": {
         "operationId": "commerce_api_create_pos_sale",
@@ -2586,6 +2949,239 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PhysicalSaleCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "commerce_api_list_current_shift_pos_sales",
+        "summary": "List Current Shift Pos Sales",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sales/{order_id}/cancel-completed": {
+      "post": {
+        "operationId": "commerce_api_cancel_completed_pos_sale_endpoint",
+        "summary": "Cancel Completed Pos Sale Endpoint",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POSManagerActionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sales/{order_id}/refund": {
+      "post": {
+        "operationId": "commerce_api_refund_completed_pos_sale",
+        "summary": "Refund Completed Pos Sale",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POSManagerActionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/shifts": {
+      "post": {
+        "operationId": "commerce_api_open_pos_shift",
+        "summary": "Open Pos Shift",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesShiftOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalesShiftOpenSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/shifts/current": {
+      "get": {
+        "operationId": "commerce_api_get_current_pos_shift",
+        "summary": "Get Current Pos Shift",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SalesShiftOutSchema"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/shifts/current/close": {
+      "post": {
+        "operationId": "commerce_api_close_current_pos_shift",
+        "summary": "Close Current Pos Shift",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesShiftOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalesShiftCloseSchema"
               }
             }
           },
@@ -2696,6 +3292,22 @@
                 }
               ],
               "title": "In Stock"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
             },
             "required": false
           }
@@ -2994,6 +3606,22 @@
               "title": "Sort"
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -3030,6 +3658,22 @@
               "type": "string"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -7766,6 +8410,31 @@
             "title": "Reference",
             "type": "string"
           },
+          "phone_number": {
+            "title": "Phone Number",
+            "type": "string"
+          },
+          "confirmation_status": {
+            "title": "Confirmation Status",
+            "type": "string"
+          },
+          "tendered_amount": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tendered Amount"
+          },
+          "change_amount": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Change Amount",
+            "type": "string"
+          },
           "created_at": {
             "title": "Created At",
             "type": "string"
@@ -7778,6 +8447,9 @@
           "method",
           "status",
           "reference",
+          "phone_number",
+          "confirmation_status",
+          "change_amount",
           "created_at"
         ],
         "title": "PaymentOutSchema",
@@ -8189,6 +8861,41 @@
         "title": "PaymentConfirmSchema",
         "type": "object"
       },
+      "POSOrderActionSchema": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Method"
+          },
+          "payment_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Reference"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "POSOrderActionSchema",
+        "type": "object"
+      },
       "PhysicalSaleCreateSchema": {
         "properties": {
           "idempotency_key": {
@@ -8229,6 +8936,41 @@
             ],
             "title": "Reference"
           },
+          "payments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PhysicalSalePaymentSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payments"
+          },
+          "discount": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "default": 0,
+            "title": "Discount"
+          },
+          "approval_grants": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Approval Grants",
+            "type": "object"
+          },
           "notes": {
             "anyOf": [
               {
@@ -8266,6 +9008,22 @@
             "exclusiveMinimum": 0,
             "title": "Quantity",
             "type": "integer"
+          },
+          "unit_price": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Price"
           }
         },
         "required": [
@@ -8273,6 +9031,645 @@
           "quantity"
         ],
         "title": "PhysicalSaleItemSchema",
+        "type": "object"
+      },
+      "PhysicalSalePaymentSchema": {
+        "properties": {
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "tendered_amount": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tendered Amount"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "phone_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Number"
+          },
+          "confirmation_status": {
+            "default": "manual",
+            "title": "Confirmation Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "amount"
+        ],
+        "title": "PhysicalSalePaymentSchema",
+        "type": "object"
+      },
+      "POSApprovalDigestOutSchema": {
+        "properties": {
+          "action_type": {
+            "title": "Action Type",
+            "type": "string"
+          },
+          "action_digest": {
+            "title": "Action Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_type",
+          "action_digest"
+        ],
+        "title": "POSApprovalDigestOutSchema",
+        "type": "object"
+      },
+      "POSApprovalDigestSchema": {
+        "properties": {
+          "action_type": {
+            "title": "Action Type",
+            "type": "string"
+          },
+          "context": {
+            "additionalProperties": true,
+            "title": "Context",
+            "type": "object"
+          }
+        },
+        "required": [
+          "action_type",
+          "context"
+        ],
+        "title": "POSApprovalDigestSchema",
+        "type": "object"
+      },
+      "SalesShiftOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "cashier_id": {
+            "title": "Cashier Id",
+            "type": "string"
+          },
+          "cashier_name": {
+            "title": "Cashier Name",
+            "type": "string"
+          },
+          "business_date": {
+            "format": "date",
+            "title": "Business Date",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "opening_cash": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Opening Cash",
+            "type": "string"
+          },
+          "expected_cash": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Expected Cash",
+            "type": "string"
+          },
+          "counted_cash": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counted Cash"
+          },
+          "cash_difference": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cash Difference"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "opened_at": {
+            "format": "date-time",
+            "title": "Opened At",
+            "type": "string"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "transaction_count": {
+            "title": "Transaction Count",
+            "type": "integer"
+          },
+          "total_sales": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Total Sales",
+            "type": "string"
+          },
+          "payment_totals": {
+            "additionalProperties": {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            "title": "Payment Totals",
+            "type": "object"
+          },
+          "expected_payment_totals": {
+            "additionalProperties": {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            "title": "Expected Payment Totals",
+            "type": "object"
+          },
+          "counted_payment_totals": {
+            "additionalProperties": {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            "title": "Counted Payment Totals",
+            "type": "object"
+          },
+          "payment_differences": {
+            "additionalProperties": {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            "title": "Payment Differences",
+            "type": "object"
+          },
+          "held_sales_count": {
+            "title": "Held Sales Count",
+            "type": "integer"
+          },
+          "cancelled_held_sales_count": {
+            "title": "Cancelled Held Sales Count",
+            "type": "integer"
+          },
+          "cancelled_sales_count": {
+            "title": "Cancelled Sales Count",
+            "type": "integer"
+          },
+          "refund_count": {
+            "title": "Refund Count",
+            "type": "integer"
+          },
+          "refund_total": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Refund Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "cashier_id",
+          "cashier_name",
+          "business_date",
+          "status",
+          "opening_cash",
+          "expected_cash",
+          "counted_cash",
+          "cash_difference",
+          "notes",
+          "opened_at",
+          "closed_at",
+          "transaction_count",
+          "total_sales",
+          "payment_totals",
+          "expected_payment_totals",
+          "counted_payment_totals",
+          "payment_differences",
+          "held_sales_count",
+          "cancelled_held_sales_count",
+          "cancelled_sales_count",
+          "refund_count",
+          "refund_total"
+        ],
+        "title": "SalesShiftOutSchema",
+        "type": "object"
+      },
+      "POSManagerActionSchema": {
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "grant_token": {
+            "title": "Grant Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "grant_token"
+        ],
+        "title": "POSManagerActionSchema",
+        "type": "object"
+      },
+      "POSAvailabilitySchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "available_stock": {
+            "title": "Available Stock",
+            "type": "integer"
+          },
+          "sellable_stock": {
+            "title": "Sellable Stock",
+            "type": "integer"
+          },
+          "reserved_stock": {
+            "title": "Reserved Stock",
+            "type": "integer"
+          },
+          "shelf_stock": {
+            "title": "Shelf Stock",
+            "type": "integer"
+          },
+          "warehouse_stock": {
+            "title": "Warehouse Stock",
+            "type": "integer"
+          },
+          "nearest_expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Expiry Date"
+          },
+          "nearest_expiry_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Expiry Days"
+          },
+          "near_expiry": {
+            "title": "Near Expiry",
+            "type": "boolean"
+          },
+          "expired_stock": {
+            "title": "Expired Stock",
+            "type": "integer"
+          },
+          "damaged_stock": {
+            "title": "Damaged Stock",
+            "type": "integer"
+          },
+          "low_stock": {
+            "title": "Low Stock",
+            "type": "boolean"
+          },
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocked Reason"
+          },
+          "warning_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warning Codes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "variant_id",
+          "available_stock",
+          "sellable_stock",
+          "reserved_stock",
+          "shelf_stock",
+          "warehouse_stock",
+          "near_expiry",
+          "expired_stock",
+          "damaged_stock",
+          "low_stock",
+          "warning_codes"
+        ],
+        "title": "POSAvailabilitySchema",
+        "type": "object"
+      },
+      "HeldSaleItemOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_price": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Unit Price",
+            "type": "string"
+          },
+          "total": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Total",
+            "type": "string"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "variant_name": {
+            "title": "Variant Name",
+            "type": "string"
+          },
+          "variant_sku": {
+            "title": "Variant Sku",
+            "type": "string"
+          },
+          "variant_image": {
+            "title": "Variant Image",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "variant_id",
+          "quantity",
+          "unit_price",
+          "total",
+          "product_name",
+          "variant_name",
+          "variant_sku",
+          "variant_image"
+        ],
+        "title": "HeldSaleItemOutSchema",
+        "type": "object"
+      },
+      "HeldSaleOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "shift_id": {
+            "format": "uuid",
+            "title": "Shift Id",
+            "type": "string"
+          },
+          "cashier_id": {
+            "title": "Cashier Id",
+            "type": "string"
+          },
+          "cashier_name": {
+            "title": "Cashier Name",
+            "type": "string"
+          },
+          "customer_name": {
+            "title": "Customer Name",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subtotal": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Subtotal",
+            "type": "string"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HeldSaleItemOutSchema"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "shift_id",
+          "cashier_id",
+          "cashier_name",
+          "customer_name",
+          "status",
+          "subtotal",
+          "notes",
+          "created_at",
+          "updated_at",
+          "items"
+        ],
+        "title": "HeldSaleOutSchema",
+        "type": "object"
+      },
+      "HeldSaleCreateSchema": {
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PhysicalSaleItemSchema"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "items"
+        ],
+        "title": "HeldSaleCreateSchema",
+        "type": "object"
+      },
+      "SalesShiftOpenSchema": {
+        "properties": {
+          "opening_cash": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "default": 0,
+            "title": "Opening Cash"
+          }
+        },
+        "title": "SalesShiftOpenSchema",
+        "type": "object"
+      },
+      "SalesShiftCloseSchema": {
+        "properties": {
+          "counted_cash": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Counted Cash"
+          },
+          "counted_payments": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Counted Payments",
+            "type": "object"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "required": [
+          "counted_cash"
+        ],
+        "title": "SalesShiftCloseSchema",
         "type": "object"
       },
       "DriverListSchema": {
@@ -8337,6 +9734,11 @@
             ],
             "default": "Manual adjustment",
             "title": "Reason"
+          },
+          "grant_token": {
+            "default": "",
+            "title": "Grant Token",
+            "type": "string"
           }
         },
         "required": [

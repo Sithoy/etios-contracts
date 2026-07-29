@@ -80,6 +80,53 @@
         ]
       }
     },
+    "/api/approvals/challenges/{challenge_id}/approve-with-password": {
+      "post": {
+        "operationId": "apps_core_approvals_api_approve_action_challenge_with_password",
+        "summary": "Approve Action Challenge With Password",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "challenge_id",
+            "schema": {
+              "title": "Challenge Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "approvals"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengePasswordApprovalSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/approvals/challenges/{challenge_id}/verify": {
       "post": {
         "operationId": "apps_core_approvals_api_verify_action_challenge",
@@ -2425,6 +2472,24 @@
           "action_digest"
         ],
         "title": "ChallengeCreateSchema",
+        "type": "object"
+      },
+      "ChallengePasswordApprovalSchema": {
+        "properties": {
+          "manager_email": {
+            "title": "Manager Email",
+            "type": "string"
+          },
+          "manager_password": {
+            "title": "Manager Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "manager_email",
+          "manager_password"
+        ],
+        "title": "ChallengePasswordApprovalSchema",
         "type": "object"
       },
       "ChallengeSchema": {

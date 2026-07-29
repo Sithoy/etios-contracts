@@ -488,6 +488,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/inventory/approval-digest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Inventory Approval Digest */
+        post: operations["commerce_api_create_inventory_approval_digest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/inventory/batches": {
         parameters: {
             query?: never;
@@ -835,7 +852,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/commerce/pos/sales": {
+    "/api/commerce/pos/approval-digest": {
         parameters: {
             query?: never;
             header?: never;
@@ -844,8 +861,231 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Create Pos Approval Digest */
+        post: operations["commerce_api_create_pos_approval_digest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Pos Availability */
+        get: operations["commerce_api_get_pos_availability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/cash-drawer/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open Pos Cash Drawer */
+        post: operations["commerce_api_open_pos_cash_drawer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/held-sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Pos Held Sales */
+        get: operations["commerce_api_list_pos_held_sales"];
+        put?: never;
+        /** Create Pos Held Sale */
+        post: operations["commerce_api_create_pos_held_sale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/held-sales/{sale_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel Pos Held Sale */
+        delete: operations["commerce_api_cancel_pos_held_sale"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/held-sales/{sale_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume Pos Held Sale */
+        post: operations["commerce_api_resume_pos_held_sale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Pos Online Orders */
+        get: operations["commerce_api_list_pos_online_orders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/orders/{order_id}/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Apply Pos Online Order Action */
+        post: operations["commerce_api_apply_pos_online_order_action"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Current Shift Pos Sales */
+        get: operations["commerce_api_list_current_shift_pos_sales"];
+        put?: never;
         /** Create Pos Sale */
         post: operations["commerce_api_create_pos_sale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sales/{order_id}/cancel-completed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Completed Pos Sale Endpoint */
+        post: operations["commerce_api_cancel_completed_pos_sale_endpoint"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sales/{order_id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refund Completed Pos Sale */
+        post: operations["commerce_api_refund_completed_pos_sale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open Pos Shift */
+        post: operations["commerce_api_open_pos_shift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/shifts/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Current Pos Shift */
+        get: operations["commerce_api_get_current_pos_shift"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/shifts/current/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close Current Pos Shift */
+        post: operations["commerce_api_close_current_pos_shift"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2578,6 +2818,14 @@ export interface components {
             status: string;
             /** Reference */
             reference: string;
+            /** Phone Number */
+            phone_number: string;
+            /** Confirmation Status */
+            confirmation_status: string;
+            /** Tendered Amount */
+            tendered_amount?: string | null;
+            /** Change Amount */
+            change_amount: string;
             /** Created At */
             created_at: string;
         };
@@ -2720,6 +2968,15 @@ export interface components {
              */
             reference: string | null;
         };
+        /** POSOrderActionSchema */
+        POSOrderActionSchema: {
+            /** Action */
+            action: string;
+            /** Payment Method */
+            payment_method?: string | null;
+            /** Payment Reference */
+            payment_reference?: string | null;
+        };
         /** PhysicalSaleCreateSchema */
         PhysicalSaleCreateSchema: {
             /** Idempotency Key */
@@ -2733,6 +2990,17 @@ export interface components {
             amount_tendered?: number | string | null;
             /** Reference */
             reference?: string | null;
+            /** Payments */
+            payments?: components["schemas"]["PhysicalSalePaymentSchema"][] | null;
+            /**
+             * Discount
+             * @default 0
+             */
+            discount: number | string;
+            /** Approval Grants */
+            approval_grants?: {
+                [key: string]: string;
+            };
             /** Notes */
             notes?: string | null;
             /** Items */
@@ -2747,6 +3015,243 @@ export interface components {
             variant_id: string;
             /** Quantity */
             quantity: number;
+            /** Unit Price */
+            unit_price?: number | string | null;
+        };
+        /** PhysicalSalePaymentSchema */
+        PhysicalSalePaymentSchema: {
+            /** Method */
+            method: string;
+            /** Amount */
+            amount: number | string;
+            /** Tendered Amount */
+            tendered_amount?: number | string | null;
+            /** Reference */
+            reference?: string | null;
+            /** Phone Number */
+            phone_number?: string | null;
+            /**
+             * Confirmation Status
+             * @default manual
+             */
+            confirmation_status: string;
+        };
+        /** POSApprovalDigestOutSchema */
+        POSApprovalDigestOutSchema: {
+            /** Action Type */
+            action_type: string;
+            /** Action Digest */
+            action_digest: string;
+        };
+        /** POSApprovalDigestSchema */
+        POSApprovalDigestSchema: {
+            /** Action Type */
+            action_type: string;
+            /** Context */
+            context: {
+                [key: string]: unknown;
+            };
+        };
+        /** SalesShiftOutSchema */
+        SalesShiftOutSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Cashier Id */
+            cashier_id: string;
+            /** Cashier Name */
+            cashier_name: string;
+            /**
+             * Business Date
+             * Format: date
+             */
+            business_date: string;
+            /** Status */
+            status: string;
+            /** Opening Cash */
+            opening_cash: string;
+            /** Expected Cash */
+            expected_cash: string;
+            /** Counted Cash */
+            counted_cash: string | null;
+            /** Cash Difference */
+            cash_difference: string | null;
+            /** Notes */
+            notes: string;
+            /**
+             * Opened At
+             * Format: date-time
+             */
+            opened_at: string;
+            /** Closed At */
+            closed_at: string | null;
+            /** Transaction Count */
+            transaction_count: number;
+            /** Total Sales */
+            total_sales: string;
+            /** Payment Totals */
+            payment_totals: {
+                [key: string]: string;
+            };
+            /** Expected Payment Totals */
+            expected_payment_totals: {
+                [key: string]: string;
+            };
+            /** Counted Payment Totals */
+            counted_payment_totals: {
+                [key: string]: string;
+            };
+            /** Payment Differences */
+            payment_differences: {
+                [key: string]: string;
+            };
+            /** Held Sales Count */
+            held_sales_count: number;
+            /** Cancelled Held Sales Count */
+            cancelled_held_sales_count: number;
+            /** Cancelled Sales Count */
+            cancelled_sales_count: number;
+            /** Refund Count */
+            refund_count: number;
+            /** Refund Total */
+            refund_total: string;
+        };
+        /** POSManagerActionSchema */
+        POSManagerActionSchema: {
+            /** Reason */
+            reason: string;
+            /** Grant Token */
+            grant_token: string;
+        };
+        /** POSAvailabilitySchema */
+        POSAvailabilitySchema: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Available Stock */
+            available_stock: number;
+            /** Sellable Stock */
+            sellable_stock: number;
+            /** Reserved Stock */
+            reserved_stock: number;
+            /** Shelf Stock */
+            shelf_stock: number;
+            /** Warehouse Stock */
+            warehouse_stock: number;
+            /** Nearest Expiry Date */
+            nearest_expiry_date?: string | null;
+            /** Nearest Expiry Days */
+            nearest_expiry_days?: number | null;
+            /** Near Expiry */
+            near_expiry: boolean;
+            /** Expired Stock */
+            expired_stock: number;
+            /** Damaged Stock */
+            damaged_stock: number;
+            /** Low Stock */
+            low_stock: boolean;
+            /** Blocked Reason */
+            blocked_reason?: string | null;
+            /** Warning Codes */
+            warning_codes: string[];
+        };
+        /** HeldSaleItemOutSchema */
+        HeldSaleItemOutSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Quantity */
+            quantity: number;
+            /** Unit Price */
+            unit_price: string;
+            /** Total */
+            total: string;
+            /** Product Name */
+            product_name: string;
+            /** Variant Name */
+            variant_name: string;
+            /** Variant Sku */
+            variant_sku: string;
+            /** Variant Image */
+            variant_image: string;
+        };
+        /** HeldSaleOutSchema */
+        HeldSaleOutSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Shift Id
+             * Format: uuid
+             */
+            shift_id: string;
+            /** Cashier Id */
+            cashier_id: string;
+            /** Cashier Name */
+            cashier_name: string;
+            /** Customer Name */
+            customer_name: string;
+            /** Status */
+            status: string;
+            /** Subtotal */
+            subtotal: string;
+            /** Notes */
+            notes: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Items */
+            items: components["schemas"]["HeldSaleItemOutSchema"][];
+        };
+        /** HeldSaleCreateSchema */
+        HeldSaleCreateSchema: {
+            /** Idempotency Key */
+            idempotency_key: string;
+            /** Customer Name */
+            customer_name?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Items */
+            items: components["schemas"]["PhysicalSaleItemSchema"][];
+        };
+        /** SalesShiftOpenSchema */
+        SalesShiftOpenSchema: {
+            /**
+             * Opening Cash
+             * @default 0
+             */
+            opening_cash: number | string;
+        };
+        /** SalesShiftCloseSchema */
+        SalesShiftCloseSchema: {
+            /** Counted Cash */
+            counted_cash: number | string;
+            /** Counted Payments */
+            counted_payments?: {
+                [key: string]: number | string;
+            };
+            /** Notes */
+            notes?: string | null;
         };
         /** DriverListSchema */
         DriverListSchema: {
@@ -2773,6 +3278,11 @@ export interface components {
              * @default Manual adjustment
              */
             reason: string | null;
+            /**
+             * Grant Token
+             * @default
+             */
+            grant_token: string;
         };
         /** InventoryBatchSchema */
         InventoryBatchSchema: {
@@ -4562,6 +5072,30 @@ export interface operations {
             };
         };
     };
+    commerce_api_create_inventory_approval_digest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["POSApprovalDigestSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["POSApprovalDigestOutSchema"];
+                };
+            };
+        };
+    };
     commerce_api_list_inventory_batches: {
         parameters: {
             query?: {
@@ -5094,6 +5628,228 @@ export interface operations {
             };
         };
     };
+    commerce_api_create_pos_approval_digest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["POSApprovalDigestSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["POSApprovalDigestOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_get_pos_availability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["POSAvailabilitySchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_open_pos_cash_drawer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["POSManagerActionSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesShiftOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_list_pos_held_sales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HeldSaleOutSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_create_pos_held_sale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HeldSaleCreateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HeldSaleOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_cancel_pos_held_sale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sale_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HeldSaleOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_resume_pos_held_sale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sale_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HeldSaleOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_list_pos_online_orders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderOutSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_apply_pos_online_order_action: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["POSOrderActionSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_list_current_shift_pos_sales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderOutSchema"][];
+                };
+            };
+        };
+    };
     commerce_api_create_pos_sale: {
         parameters: {
             query?: never;
@@ -5118,6 +5874,126 @@ export interface operations {
             };
         };
     };
+    commerce_api_cancel_completed_pos_sale_endpoint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["POSManagerActionSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_refund_completed_pos_sale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["POSManagerActionSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_open_pos_shift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalesShiftOpenSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesShiftOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_get_current_pos_shift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesShiftOutSchema"] | null;
+                };
+            };
+        };
+    };
+    commerce_api_close_current_pos_shift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalesShiftCloseSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesShiftOutSchema"];
+                };
+            };
+        };
+    };
     commerce_api_product_filter_counts: {
         parameters: {
             query?: {
@@ -5127,6 +6003,7 @@ export interface operations {
                 type?: string | null;
                 search?: string | null;
                 in_stock?: boolean | null;
+                channel?: string | null;
             };
             header?: never;
             path?: never;
@@ -5221,6 +6098,7 @@ export interface operations {
                 featured?: boolean | null;
                 in_stock?: boolean | null;
                 sort?: string | null;
+                channel?: string | null;
             };
             header?: never;
             path?: never;
@@ -5265,7 +6143,9 @@ export interface operations {
     };
     commerce_api_get_product: {
         parameters: {
-            query?: never;
+            query?: {
+                channel?: string | null;
+            };
             header?: never;
             path: {
                 slug: string;

@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/approvals/challenges/{challenge_id}/approve-with-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Action Challenge With Password */
+        post: operations["apps_core_approvals_api_approve_action_challenge_with_password"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/approvals/challenges/{challenge_id}/verify": {
         parameters: {
             query?: never;
@@ -1043,6 +1060,13 @@ export interface components {
             /** Draft Id */
             draft_id?: string | null;
         };
+        /** ChallengePasswordApprovalSchema */
+        ChallengePasswordApprovalSchema: {
+            /** Manager Email */
+            manager_email: string;
+            /** Manager Password */
+            manager_password: string;
+        };
         /** ChallengeSchema */
         ChallengeSchema: {
             /**
@@ -2003,6 +2027,32 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeSchema"];
+                };
+            };
+        };
+    };
+    apps_core_approvals_api_approve_action_challenge_with_password: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                challenge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChallengePasswordApprovalSchema"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
