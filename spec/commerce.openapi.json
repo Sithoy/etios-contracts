@@ -872,6 +872,45 @@
         ]
       }
     },
+    "/api/commerce/customers/{customer_id}": {
+      "get": {
+        "operationId": "commerce_api_get_customer",
+        "summary": "Get Customer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Customer Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDetailSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Single-customer detail for agent workspaces (ETIOS Desk Customer 360).\nMirrors the endpoint added to the legacy runtime in etios-core.",
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/dashboard": {
       "get": {
         "operationId": "commerce_api_dashboard",
@@ -2181,6 +2220,23 @@
           },
           {
             "in": "query",
+            "name": "customer_id",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer Id"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "anyOf": [
@@ -3038,6 +3094,44 @@
         ]
       }
     },
+    "/api/commerce/pos/sales/{order_id}/receipt": {
+      "get": {
+        "operationId": "commerce_api_get_pos_sale_receipt",
+        "summary": "Get Pos Sale Receipt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceiptOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
     "/api/commerce/pos/sales/{order_id}/refund": {
       "post": {
         "operationId": "commerce_api_refund_completed_pos_sale",
@@ -3224,6 +3318,186 @@
         "security": [
           {
             "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sync/bootstrap": {
+      "get": {
+        "operationId": "commerce_api_pos_sync_bootstrap",
+        "summary": "Pos Sync Bootstrap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sync/conflicts": {
+      "get": {
+        "operationId": "commerce_api_list_pos_sync_conflicts",
+        "summary": "List Pos Sync Conflicts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SyncConflictOutSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sync/conflicts/{conflict_id}/resolve": {
+      "post": {
+        "operationId": "commerce_api_resolve_pos_sync_conflict",
+        "summary": "Resolve Pos Sync Conflict",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conflict_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Conflict Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncConflictOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncConflictResolveSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "PermissionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sync/events": {
+      "post": {
+        "operationId": "commerce_api_ingest_pos_sync_events",
+        "summary": "Ingest Pos Sync Events",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncIngestOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncIngestSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ]
+      }
+    },
+    "/api/commerce/pos/sync/status": {
+      "get": {
+        "operationId": "commerce_api_get_pos_sync_status",
+        "summary": "Get Pos Sync Status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncStatusOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "security": [
+          {
+            "DeviceAuth": []
           }
         ]
       }
@@ -4037,6 +4311,64 @@
           {
             "PermissionAuth": []
           }
+        ]
+      }
+    },
+    "/api/commerce/restock-subscriptions": {
+      "post": {
+        "operationId": "commerce_api_create_restock_subscription",
+        "summary": "Create Restock Subscription",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestockSubscriptionOutSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "commerce"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestockSubscriptionCreateSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/commerce/restock-subscriptions/unsubscribe/{token}": {
+      "post": {
+        "operationId": "commerce_api_cancel_restock_subscription",
+        "summary": "Cancel Restock Subscription",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": {
+              "format": "uuid",
+              "title": "Token",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "commerce"
         ]
       }
     },
@@ -8153,6 +8485,57 @@
         "title": "FavoriteCreateSchema",
         "type": "object"
       },
+      "RestockSubscriptionOutSchema": {
+        "properties": {
+          "success": {
+            "default": true,
+            "title": "Success",
+            "type": "boolean"
+          },
+          "already_subscribed": {
+            "default": false,
+            "title": "Already Subscribed",
+            "type": "boolean"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "RestockSubscriptionOutSchema",
+        "type": "object"
+      },
+      "RestockSubscriptionCreateSchema": {
+        "properties": {
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "locale": {
+            "default": "pt",
+            "enum": [
+              "pt",
+              "en"
+            ],
+            "title": "Locale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "variant_id",
+          "email"
+        ],
+        "title": "RestockSubscriptionCreateSchema",
+        "type": "object"
+      },
       "OrderItemOutSchema": {
         "properties": {
           "id": {
@@ -8384,6 +8767,17 @@
             },
             "title": "Payments",
             "type": "array"
+          },
+          "receipt_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt Number"
           },
           "created_at": {
             "title": "Created At",
@@ -11379,6 +11773,101 @@
         "title": "CustomerListSchema",
         "type": "object"
       },
+      "CustomerDetailSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "customer_type": {
+            "title": "Customer Type",
+            "type": "string"
+          },
+          "loyalty_points": {
+            "title": "Loyalty Points",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "order_count": {
+            "title": "Order Count",
+            "type": "integer"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "phone",
+          "user_id",
+          "customer_type",
+          "loyalty_points",
+          "created_at",
+          "order_count"
+        ],
+        "title": "CustomerDetailSchema",
+        "type": "object"
+      },
       "UploadOutSchema": {
         "properties": {
           "url": {
@@ -11467,6 +11956,333 @@
           "msisdn"
         ],
         "title": "MpesaInitiateSchema",
+        "type": "object"
+      },
+      "ReceiptOutSchema": {
+        "properties": {
+          "receipt_number": {
+            "title": "Receipt Number",
+            "type": "string"
+          },
+          "sequence_number": {
+            "title": "Sequence Number",
+            "type": "integer"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "cashier_id": {
+            "title": "Cashier Id",
+            "type": "string"
+          },
+          "cashier_name": {
+            "title": "Cashier Name",
+            "type": "string"
+          },
+          "device_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "order": {
+            "$ref": "#/components/schemas/OrderOutSchema"
+          }
+        },
+        "required": [
+          "receipt_number",
+          "sequence_number",
+          "issued_at",
+          "cashier_id",
+          "cashier_name",
+          "order"
+        ],
+        "title": "ReceiptOutSchema",
+        "type": "object"
+      },
+      "SyncEventResultSchema": {
+        "properties": {
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Id"
+          },
+          "receipt_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt Number"
+          },
+          "conflicts": {
+            "default": 0,
+            "title": "Conflicts",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "SyncEventResultSchema",
+        "type": "object"
+      },
+      "SyncIngestOutSchema": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SyncEventResultSchema"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "conflicts_created": {
+            "title": "Conflicts Created",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "results",
+          "conflicts_created"
+        ],
+        "title": "SyncIngestOutSchema",
+        "type": "object"
+      },
+      "SyncEventInSchema": {
+        "properties": {
+          "event_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_type": {
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Event Type",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type"
+        ],
+        "title": "SyncEventInSchema",
+        "type": "object"
+      },
+      "SyncIngestSchema": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/SyncEventInSchema"
+            },
+            "title": "Events",
+            "type": "array"
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "title": "SyncIngestSchema",
+        "type": "object"
+      },
+      "SyncStatusOutSchema": {
+        "properties": {
+          "device_id": {
+            "format": "uuid",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "device_name": {
+            "title": "Device Name",
+            "type": "string"
+          },
+          "last_sync_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sync At"
+          },
+          "events_processed": {
+            "title": "Events Processed",
+            "type": "integer"
+          },
+          "events_failed": {
+            "title": "Events Failed",
+            "type": "integer"
+          },
+          "open_conflicts": {
+            "title": "Open Conflicts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "device_id",
+          "device_name",
+          "events_processed",
+          "events_failed",
+          "open_conflicts"
+        ],
+        "title": "SyncStatusOutSchema",
+        "type": "object"
+      },
+      "SyncConflictOutSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "device_name": {
+            "title": "Device Name",
+            "type": "string"
+          },
+          "sync_event_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sync Event Id"
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Id"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "resolution_note": {
+            "title": "Resolution Note",
+            "type": "string"
+          },
+          "resolved_by_name": {
+            "title": "Resolved By Name",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "device_id",
+          "device_name",
+          "type",
+          "status",
+          "details",
+          "resolution_note",
+          "resolved_by_name",
+          "created_at"
+        ],
+        "title": "SyncConflictOutSchema",
+        "type": "object"
+      },
+      "SyncConflictResolveSchema": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "title": "SyncConflictResolveSchema",
         "type": "object"
       },
       "VehicleSchema": {
@@ -12017,6 +12833,10 @@
         "scheme": "bearer"
       },
       "DriverAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "DeviceAuth": {
         "type": "http",
         "scheme": "bearer"
       }

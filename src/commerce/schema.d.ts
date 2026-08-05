@@ -260,6 +260,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/customers/{customer_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Customer
+         * @description Single-customer detail for agent workspaces (ETIOS Desk Customer 360).
+         *     Mirrors the endpoint added to the legacy runtime in etios-core.
+         */
+        get: operations["commerce_api_get_customer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/dashboard": {
         parameters: {
             query?: never;
@@ -1024,6 +1045,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/commerce/pos/sales/{order_id}/receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Pos Sale Receipt */
+        get: operations["commerce_api_get_pos_sale_receipt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/commerce/pos/sales/{order_id}/refund": {
         parameters: {
             query?: never;
@@ -1101,6 +1139,91 @@ export interface paths {
         };
         /** Get Latest Closed Pos Shift */
         get: operations["commerce_api_get_latest_closed_pos_shift"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sync/bootstrap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pos Sync Bootstrap */
+        get: operations["commerce_api_pos_sync_bootstrap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sync/conflicts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Pos Sync Conflicts */
+        get: operations["commerce_api_list_pos_sync_conflicts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sync/conflicts/{conflict_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Pos Sync Conflict */
+        post: operations["commerce_api_resolve_pos_sync_conflict"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sync/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ingest Pos Sync Events */
+        post: operations["commerce_api_ingest_pos_sync_events"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/pos/sync/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Pos Sync Status */
+        get: operations["commerce_api_get_pos_sync_status"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1280,6 +1403,40 @@ export interface paths {
         get: operations["commerce_api_reports"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/restock-subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Restock Subscription */
+        post: operations["commerce_api_create_restock_subscription"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commerce/restock-subscriptions/unsubscribe/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Restock Subscription */
+        post: operations["commerce_api_cancel_restock_subscription"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2732,6 +2889,37 @@ export interface components {
              */
             product_id: string;
         };
+        /** RestockSubscriptionOutSchema */
+        RestockSubscriptionOutSchema: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Already Subscribed
+             * @default false
+             */
+            already_subscribed: boolean;
+            /** Message */
+            message: string;
+        };
+        /** RestockSubscriptionCreateSchema */
+        RestockSubscriptionCreateSchema: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Email */
+            email: string;
+            /**
+             * Locale
+             * @default pt
+             * @enum {string}
+             */
+            locale: "pt" | "en";
+        };
         /** OrderItemOutSchema */
         OrderItemOutSchema: {
             /**
@@ -2812,6 +3000,8 @@ export interface components {
             items: components["schemas"]["OrderItemOutSchema"][];
             /** Payments */
             payments: components["schemas"]["PaymentOutSchema"][];
+            /** Receipt Number */
+            receipt_number?: string | null;
             /** Created At */
             created_at: string;
         };
@@ -3893,6 +4083,39 @@ export interface components {
             /** Order Count */
             order_count: number;
         };
+        /** CustomerDetailSchema */
+        CustomerDetailSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone: string;
+            /** User Id */
+            user_id: string | null;
+            /** Customer Type */
+            customer_type: string;
+            /** Loyalty Points */
+            loyalty_points: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Order Count */
+            order_count: number;
+            /** Address */
+            address?: string | null;
+            /** City */
+            city?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
         /** UploadOutSchema */
         UploadOutSchema: {
             /** Url */
@@ -3926,6 +4149,130 @@ export interface components {
             msisdn: string;
             /** Amount */
             amount?: number | string | null;
+        };
+        /** ReceiptOutSchema */
+        ReceiptOutSchema: {
+            /** Receipt Number */
+            receipt_number: string;
+            /** Sequence Number */
+            sequence_number: number;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
+            /** Cashier Id */
+            cashier_id: string;
+            /** Cashier Name */
+            cashier_name: string;
+            /** Device Name */
+            device_name?: string | null;
+            order: components["schemas"]["OrderOutSchema"];
+        };
+        /** SyncEventResultSchema */
+        SyncEventResultSchema: {
+            /** Event Id */
+            event_id?: string | null;
+            /** Status */
+            status: string;
+            /** Order Id */
+            order_id?: string | null;
+            /** Receipt Number */
+            receipt_number?: string | null;
+            /**
+             * Conflicts
+             * @default 0
+             */
+            conflicts: number;
+            /** Error */
+            error?: string | null;
+        };
+        /** SyncIngestOutSchema */
+        SyncIngestOutSchema: {
+            /** Results */
+            results: components["schemas"]["SyncEventResultSchema"][];
+            /** Conflicts Created */
+            conflicts_created: number;
+        };
+        /** SyncEventInSchema */
+        SyncEventInSchema: {
+            /** Event Id */
+            event_id: string;
+            /** Event Type */
+            event_type: string;
+            /** Payload */
+            payload?: {
+                [key: string]: unknown;
+            };
+        };
+        /** SyncIngestSchema */
+        SyncIngestSchema: {
+            /** Events */
+            events: components["schemas"]["SyncEventInSchema"][];
+        };
+        /** SyncStatusOutSchema */
+        SyncStatusOutSchema: {
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /** Device Name */
+            device_name: string;
+            /** Last Sync At */
+            last_sync_at?: string | null;
+            /** Events Processed */
+            events_processed: number;
+            /** Events Failed */
+            events_failed: number;
+            /** Open Conflicts */
+            open_conflicts: number;
+        };
+        /** SyncConflictOutSchema */
+        SyncConflictOutSchema: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /** Device Name */
+            device_name: string;
+            /** Sync Event Id */
+            sync_event_id?: string | null;
+            /** Order Id */
+            order_id?: string | null;
+            /** Type */
+            type: string;
+            /** Status */
+            status: string;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /** Resolution Note */
+            resolution_note: string;
+            /** Resolved By Name */
+            resolved_by_name: string;
+            /** Resolved At */
+            resolved_at?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** SyncConflictResolveSchema */
+        SyncConflictResolveSchema: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
         };
         /** VehicleSchema */
         VehicleSchema: {
@@ -4651,6 +4998,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomerListSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_get_customer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerDetailSchema"];
                 };
             };
         };
@@ -5419,6 +5788,7 @@ export interface operations {
                 status?: string | null;
                 payment_status?: string | null;
                 delivery_type?: string | null;
+                customer_id?: string | null;
                 search?: string | null;
                 from_date?: string | null;
                 to_date?: string | null;
@@ -5925,6 +6295,28 @@ export interface operations {
             };
         };
     };
+    commerce_api_get_pos_sale_receipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceiptOutSchema"];
+                };
+            };
+        };
+    };
     commerce_api_refund_completed_pos_sale: {
         parameters: {
             query?: never;
@@ -6035,6 +6427,116 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SalesShiftOutSchema"] | null;
+                };
+            };
+        };
+    };
+    commerce_api_pos_sync_bootstrap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    commerce_api_list_pos_sync_conflicts: {
+        parameters: {
+            query?: {
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncConflictOutSchema"][];
+                };
+            };
+        };
+    };
+    commerce_api_resolve_pos_sync_conflict: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conflict_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncConflictResolveSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncConflictOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_ingest_pos_sync_events: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncIngestSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncIngestOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_get_pos_sync_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncStatusOutSchema"];
                 };
             };
         };
@@ -6372,6 +6874,50 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReportOutSchema"];
                 };
+            };
+        };
+    };
+    commerce_api_create_restock_subscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestockSubscriptionCreateSchema"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockSubscriptionOutSchema"];
+                };
+            };
+        };
+    };
+    commerce_api_cancel_restock_subscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
