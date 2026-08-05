@@ -842,6 +842,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/inquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Inquiries */
+        get: operations["apps_core_users_platform_api_list_inquiries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/inquiries/{inquiry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Inquiry */
+        get: operations["apps_core_users_platform_api_get_inquiry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Inquiry */
+        patch: operations["apps_core_users_platform_api_update_inquiry"];
+        trace?: never;
+    };
     "/api/platform/modules": {
         parameters: {
             query?: never;
@@ -1161,6 +1196,16 @@ export interface components {
             action_type: string;
             /** Action Digest */
             action_digest: string;
+        };
+        /** InquiryUpdateSchema */
+        InquiryUpdateSchema: {
+            /** Workflow Status */
+            workflow_status: string;
+            /**
+             * Internal Notes
+             * @default
+             */
+            internal_notes: string;
         };
         /** InternalSendSchema */
         InternalSendSchema: {
@@ -3168,6 +3213,71 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    apps_core_users_platform_api_list_inquiries: {
+        parameters: {
+            query?: {
+                q?: string;
+                workflow?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    apps_core_users_platform_api_get_inquiry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    apps_core_users_platform_api_update_inquiry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InquiryUpdateSchema"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {

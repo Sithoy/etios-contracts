@@ -1906,6 +1906,117 @@
         ]
       }
     },
+    "/api/platform/inquiries": {
+      "get": {
+        "operationId": "apps_core_users_platform_api_list_inquiries",
+        "summary": "List Inquiries",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "workflow",
+            "schema": {
+              "default": "",
+              "title": "Workflow",
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "platform"
+        ],
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/platform/inquiries/{inquiry_id}": {
+      "get": {
+        "operationId": "apps_core_users_platform_api_get_inquiry",
+        "summary": "Get Inquiry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiry_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Inquiry Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "platform"
+        ],
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "apps_core_users_platform_api_update_inquiry",
+        "summary": "Update Inquiry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiry_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Inquiry Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "platform"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InquiryUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "TokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/platform/modules": {
       "get": {
         "operationId": "apps_core_users_platform_api_list_modules",
@@ -2705,6 +2816,24 @@
           "action_digest"
         ],
         "title": "GrantConsumeSchema",
+        "type": "object"
+      },
+      "InquiryUpdateSchema": {
+        "properties": {
+          "workflow_status": {
+            "title": "Workflow Status",
+            "type": "string"
+          },
+          "internal_notes": {
+            "default": "",
+            "title": "Internal Notes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workflow_status"
+        ],
+        "title": "InquiryUpdateSchema",
         "type": "object"
       },
       "InternalSendSchema": {

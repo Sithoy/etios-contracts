@@ -4,12 +4,12 @@
   "services": {
     "commerce": {
       "api_version": "1.0.0",
-      "sha256": "f689c38f1f7e51920e609018c22abcf5d75a03b72de1246139f0bea7fc6ad537",
+      "sha256": "191ee4e32330b48a1e82562a9f5291b7da2723e5cb8b3f2d8b27dfa0ae80c218",
       "spec": "commerce.openapi.json"
     },
     "core": {
       "api_version": "1.0.0",
-      "sha256": "6a08ee07be7c8053538d328b8c2a86bf1cbe7c47aed157b9ff762a7cf6f934b0",
+      "sha256": "cbd1e1324e5eb7dae110b5ba24b59b8da6b3c7fd0d92236b769c1ab98a5faf9c",
       "spec": "core.openapi.json"
     }
   }
