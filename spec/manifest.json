@@ -4,7 +4,7 @@
   "services": {
     "commerce": {
       "api_version": "1.0.0",
-      "sha256": "191ee4e32330b48a1e82562a9f5291b7da2723e5cb8b3f2d8b27dfa0ae80c218",
+      "sha256": "795808e0c10ef3cffbdd6181a6b18ccaca32db9a87a862f1ee09e13330f6db32",
       "spec": "commerce.openapi.json"
     },
     "core": {

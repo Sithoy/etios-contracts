@@ -270,7 +270,6 @@ export interface paths {
         /**
          * Get Customer
          * @description Single-customer detail for agent workspaces (ETIOS Desk Customer 360).
-         *     Mirrors the endpoint added to the legacy runtime in etios-core.
          */
         get: operations["commerce_api_get_customer"];
         put?: never;
@@ -2495,6 +2494,10 @@ export interface components {
             image: string;
             /** Supplier */
             supplier: string;
+            /** Metadata */
+            metadata: {
+                [key: string]: unknown;
+            };
             /** Is Active */
             is_active: boolean;
             /** Category Id */
@@ -2584,6 +2587,10 @@ export interface components {
             image?: string | null;
             /** Supplier */
             supplier?: string | null;
+            /** Metadata */
+            metadata?: {
+                [key: string]: unknown;
+            } | null;
             /**
              * Requires Expiry Tracking
              * @default false
@@ -2679,6 +2686,10 @@ export interface components {
             image: string;
             /** Supplier */
             supplier: string;
+            /** Metadata */
+            metadata: {
+                [key: string]: unknown;
+            };
             /** Is Active */
             is_active: boolean;
             /** Category Id */
@@ -2722,6 +2733,10 @@ export interface components {
             image?: string | null;
             /** Supplier */
             supplier?: string | null;
+            /** Metadata */
+            metadata?: {
+                [key: string]: unknown;
+            } | null;
             /** Requires Expiry Tracking */
             requires_expiry_tracking?: boolean | null;
             /** Is Active */

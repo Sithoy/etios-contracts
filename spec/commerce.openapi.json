@@ -900,7 +900,7 @@
             }
           }
         },
-        "description": "Single-customer detail for agent workspaces (ETIOS Desk Customer 360).\nMirrors the endpoint added to the legacy runtime in etios-core.",
+        "description": "Single-customer detail for agent workspaces (ETIOS Desk Customer 360).",
         "tags": [
           "commerce"
         ],
@@ -7008,6 +7008,11 @@
             "title": "Supplier",
             "type": "string"
           },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
           "is_active": {
             "title": "Is Active",
             "type": "boolean"
@@ -7142,6 +7147,7 @@
           "type",
           "image",
           "supplier",
+          "metadata",
           "is_active",
           "category_id",
           "category_name",
@@ -7342,6 +7348,18 @@
               }
             ],
             "title": "Supplier"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
           },
           "requires_expiry_tracking": {
             "default": false,
@@ -7586,6 +7604,11 @@
             "title": "Supplier",
             "type": "string"
           },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
           "is_active": {
             "title": "Is Active",
             "type": "boolean"
@@ -7732,6 +7755,7 @@
           "type",
           "image",
           "supplier",
+          "metadata",
           "is_active",
           "category_id",
           "category_name",
@@ -7827,6 +7851,18 @@
               }
             ],
             "title": "Supplier"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
           },
           "requires_expiry_tracking": {
             "anyOf": [

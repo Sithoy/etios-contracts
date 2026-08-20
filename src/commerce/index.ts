@@ -58,6 +58,7 @@ export interface CommerceProduct {
   type: string;
   image: string;
   supplier: string;
+  metadata: Record<string, unknown>;
   is_active: boolean;
   category_id: string | null;
   category_name: string | null;
